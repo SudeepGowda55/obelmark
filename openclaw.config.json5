@@ -18,6 +18,12 @@
         api: "openai-completions",
         models: [{ id: "global.moonshotai.kimi-k3.1", name: "Kimi K3.1", reasoning: true, contextWindow: 131072, maxTokens: 8000 }],
       },
+      mantle: {
+        baseUrl: "https://bedrock-mantle.ap-southeast-2.api.aws/v1",
+        apiKey: "${AWS_BEARER_TOKEN_BEDROCK}",
+        api: "openai-completions",
+        models: [{ id: "moonshotai.kimi-k2.5", name: "Kimi K2.5", contextWindow: 131072, maxTokens: 8000 }],
+      },
     },
   },
   agents: {

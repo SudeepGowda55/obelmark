@@ -1,0 +1,285 @@
+{
+ "case": "mullvad",
+ "run": 1,
+ "message": "https://mullvad.net/en/pricing I want to pay with Bitcoin, and I want my money back if it does not suit me.",
+ "at": "2026-12-22T17:13:49.131Z",
+ "seconds": 40,
+ "ok": true,
+ "model": "moonshotai.kimi-k2.5",
+ "usage": {
+  "usageReport": {
+   "state": "unavailable"
+  },
+  "contextUsage": {
+   "state": "unavailable"
+  }
+ },
+ "turns": 10,
+ "tools": {
+  "calls": 12,
+  "tools": [
+   "obelmark_start",
+   "obelmark_search",
+   "obelmark_open",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 1
+ },
+ "replyMatchesReport": true,
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I want to pay with Bitcoin, and I want my money back if it does not suit me.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "pay with Bitcoin",
+    "why": "The pricing page mentions only cash payments are excluded from the 14-day money back guarantee, but the Terms of Service also exclude cryptocurrency payments. A Bitcoin user reading only the pricing page would not know their payment method is excluded from refunds.",
+    "ask": "Are cryptocurrency payments like Bitcoin eligible for the 14-day money back guarantee?",
+    "limitWords": [
+     "crypto payments"
+    ],
+    "stems": [
+     "paymen"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "But if you're not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).",
+    "publicPassage": "But if you’re not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).",
+    "bindingDoc": "doc2",
+    "bindingQuote": "We do not offer refunds for cash and crypto payments.",
+    "bindingPassage": "We do not offer refunds for cash and crypto payments.",
+    "publicMentions": [
+     "We love a good deal, but we don't want to lock you (and your money) into a long-term payment scheme. Feel free to top up your VPN account for an entire year, or just pay month to month for the exact same rate.",
+     "But if you’re not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).",
+     "We're always aiming to improve our service. With a sustainable payment model, we can invest in quality development and bandwidth. No €1/month rate or lifetime membership could ever support that.",
+     "Which payment methods do you accept?",
+     "You bet, and please! Stay anonymous all the way. Just put your cash and payment token (randomly generated on our website) in an envelope and send it to us. We accept the following currencies: EUR, USD, GBP, SEK, NOK, CHF, CAD, AUD, NZD."
+    ],
+    "disclosedNote": "The public page mentions cash is excluded from refunds but does not mention cryptocurrency. A reader would reasonably assume Bitcoin qualifies for the guarantee since only cash is listed as excluded."
+   },
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "pay with Bitcoin",
+    "why": "The pricing page lists only cash as excluded from the refund guarantee, but the Refunds page explicitly states no refunds are issued for cryptocurrency payments. This leaves Bitcoin users unaware they cannot get a refund.",
+    "ask": "Are cryptocurrency payments like Bitcoin eligible for the 14-day money back guarantee?",
+    "limitWords": [
+     "cryptocurrency"
+    ],
+    "stems": [
+     "crypto"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "But if you're not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).",
+    "publicPassage": "But if you’re not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).",
+    "bindingDoc": "doc3",
+    "bindingQuote": "We don't issue refunds for cryptocurrency payments.",
+    "bindingPassage": "We don't issue refunds for cryptocurrency payments.",
+    "publicMentions": [
+     "Yes. Our accepted cryptocurrencies are discounted at 10% due to lower fees and less administration. You can also buy from resellers that offer Mullvad VPN at different price models than ours."
+    ],
+    "disclosedNote": "The public page mentions cash is excluded but does not mention cryptocurrency or Bitcoin, so readers would not know Bitcoin payments are non-refundable."
+   }
+  ],
+  "dropped": [],
+  "consistent": [
+   "Bitcoin accepted as payment method"
+  ],
+  "rejectedByCode": 0,
+  "heldByCode": 1,
+  "seconds": 22,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "Pricing",
+    "url": "https://mullvad.net/en/pricing",
+    "words": 648,
+    "passages": 129,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:13:58.673Z",
+    "sha256": "ef75bc995d81e9df06832d355621c7f5ac6719e98dd8bb47b3463359df12c0c9"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "Terms of service",
+    "url": "https://mullvad.net/en/help/terms-service",
+    "words": 941,
+    "passages": 116,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:14:02.237Z",
+    "sha256": "58a16cc1eb99786820f01d3bb3529a3c760fdfacef41cd7c09e5a8b0f0002584"
+   },
+   {
+    "id": "doc3",
+    "side": "binding",
+    "title": "Refunds",
+    "url": "https://mullvad.net/en/help/refunds",
+    "words": 532,
+    "passages": 127,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:14:02.237Z",
+    "sha256": "30879453a13ab0660b0fe74298bbf946ebc919eaa484597999c291a60e272d8b"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T17:13:59.608Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://mullvad.net/en/pricing"
+    ],
+    "about_me": "I want to pay with Bitcoin, and I want my money back if it does not suit me.",
+    "binding_pages": []
+   },
+   "answer": "doc1 = public document \"Pricing\" https://mullvad.net/en/pricing (648 words, 129 passages)\nLinks on it that may hold rules:\n- FAQ: https://mullvad.net/en/help/faq\n- 14-day money back guarantee: https://mullvad.net/en/help/refunds\n- Policies: https://mullvad.net/en/policies\n- Privacy policy: https://mullvad.net/en/help/privacy-policy\n- Cookies: https://mullvad.net/en/help/cookie-policy\n- Terms of service: https://mullvad.net/en/help/terms-service\n- Reviews, ads and affiliates: https://mullvad.net/en/help/policy-reviews-advertising-and-affiliates"
+  },
+  {
+   "at": "2026-12-22T17:14:02.237Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Bitcoin",
+     "refund",
+     "money back",
+     "guarantee",
+     "payment"
+    ]
+   },
+   "answer": "[doc1 #44] But if you’re not satisfied with our VPN service, we offer a 14-day money back guarantee (except fo [cut in this transcript]\n[doc1 #63] We hope you'll give our in-house Support Team (support@mullvadvpn.net) a chance to solve any proble [cut in this transcript]\n[doc1 #43] We love a good deal, but we don't want to lock you (and your money) into a long-term payment scheme [cut in this transcript]\n[doc1 #48] We're always aiming to improve our service. With a sustainable payment model, we can invest in qual [cut in this transcript]\n[doc1 #50] Which payment methods do you accept?\n[doc1 #51] We accept cash, Bitcoin, Bitcoin Cash, Monero, bank wire, credit card, PayPal, Swish, Eps transfer, [cut in this transcript]\n[doc1 #53] You bet, and please! Stay anonymous all the way. Just put your cash and payment token (randomly gen [cut in this transcript]\n[doc1 #56] I can’t find your payment page. Where is it?\n[doc1 #57] Start with one click to generate an account. You’ll immediately get an account number and be able t [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:14:02.852Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://mullvad.net/en/help/terms-service"
+   },
+   "answer": "doc2 = binding document \"Terms of service\" https://mullvad.net/en/help/terms-service (941 words, 116 passages)\nLinks on it that may hold rules:\n- Skip to main content: https://mullvad.net/en/help/terms-service\n- FAQ: https://mullvad.net/en/help/faq\n- Policies: https://mullvad.net/en/help?Topic=policies\n- https://mullvad.net/help/refunds/: https://mullvad.net/help/refunds/\n- https://mullvad.net/help/privacy-policy/: https://mullvad.net/help/privacy-policy/\n- Policies: https://mullvad.net/en/policies\n- Privacy policy: https://mullvad.net/en/help/privacy-policy\n- Cookies: https://mullvad.net/en/help/cookie-policy\n- Reviews, ads and affiliates: https://mullvad.net/en/help/policy-reviews-advertising-and-affiliates"
+  },
+  {
+   "at": "2026-12-22T17:14:03.176Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://mullvad.net/en/help/refunds"
+   },
+   "answer": "doc3 = binding document \"Refunds\" https://mullvad.net/en/help/refunds (532 words, 127 passages)\nLinks on it that may hold rules:\n- Skip to main content: https://mullvad.net/en/help/refunds\n- FAQ: https://mullvad.net/en/help/faq\n- Policies: https://mullvad.net/en/policies\n- Privacy policy: https://mullvad.net/en/help/privacy-policy\n- Cookies: https://mullvad.net/en/help/cookie-policy\n- Terms of service: https://mullvad.net/en/help/terms-service\n- Reviews, ads and affiliates: https://mullvad.net/en/help/policy-reviews-advertising-and-affiliates"
+  },
+  {
+   "at": "2026-12-22T17:14:05.484Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "Bitcoin",
+     "cryptocurrency",
+     "crypto",
+     "refund",
+     "cash",
+     "exception"
+    ]
+   },
+   "answer": "[doc3 #45] We don't issue refunds for cryptocurrency payments.\n[doc3 #30] - Cryptocurrency\n[doc3 #43] We can't make refunds for cash payments due to anti-money laundering regulations.\n[doc3 #23] Refunds\n[doc3 #29] - Cash\n[doc3 #40] Refunds for payments made in the App Store are handled entirely by Apple. We are unable to help you [cut in this transcript]\n[doc3 #41] Follow Apple’s instructions on how to request a refund.\n[doc3 #42] Cash\n[doc3 #44] Crypto payments (BTC/BCH/XMR)\n[doc3 #47] Refunds for payments made for vouchers are handled by the store/reseller. We do not have any paymen [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:14:05.484Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "Bitcoin",
+     "cryptocurrency",
+     "refund",
+     "payment"
+    ]
+   },
+   "answer": "[doc2 #36] We accept payment by cash in bills (EUR, USD, GBP, SEK, NOK, CHF, CAD, AUD, NZD) sent by regular ma [cut in this transcript]\n[doc2 #38] We offer users a 14-day money-back guarantee. The 14-day period starts when your payment is made. I [cut in this transcript]\n[doc2 #40] We do not offer refunds for cash and crypto payments.\n[doc2 #26] By using or paying for Mullvad VPN AB’s Mullvad VPN service, you agree to these terms. Any material [cut in this transcript]\n[doc2 #34] The cost for the service is €5 per month. An account can be used on up to 5 devices. You are prohib [cut in this transcript]\n[doc2 #35] Payment\n[doc2 #37] Refund policy / Complaints\n[doc2 #41] Refund requests for purchases made through the App Store or a reseller must be made directly with t [cut in this transcript]\n[doc2 #44] However, when using our payment alternatives Bank wire, PayPal, Swish and Stripe, your bank/these p [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:14:09.062Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "binding_doc": "doc2",
+    "public_quote": "We accept cash, Bitcoin, Bitcoin Cash, Monero, bank wire, credit card, PayPal, Swish, Eps transfer, Bancontact, iDEAL | Wero, and Przelewy24.",
+    "binding_quote": "We do not offer refunds for cash and crypto payments.",
+    "kind": "contradicts",
+    "limit_words": [
+     "crypto payments"
+    ],
+    "why": "The pricing page promotes Bitcoin as a payment option alongside the 14-day money back guarantee, but the Terms of Service explicitly exclude crypto payments from refunds. A Bitcoin payer expects the advertised refund guarantee but would be denied.",
+    "affects_me": "yes",
+    "my_words": "pay with Bitcoin",
+    "ask": "Are cryptocurrency payments like Bitcoin eligible for the 14-day money back guarantee?",
+    "disclosed_note": ""
+   },
+   "answer": "HOLD: both quotes are real, but doc1 does mention paymen:\n- We love a good deal, but we don't want to lock you (and your money) into a long-term payment scheme. Feel free to top up your VPN account for an entire year, or just pay month to month for the exact same rate.\n- But if you’re not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).\n- We're always aiming to improve our service. With a sustainable payment model, we can invest in quality development and bandwidth. No €1/month rate or lifetime membership could ever support that.\n- Which payment methods do you accept?\n- You bet, and please! Stay anonymous all the way. Just put your cash and payment token (randomly generated on our website) in an envelope and send it to us. We accept the following currencies: EUR, USD, GBP, SEK, NOK, CHF, CAD, AUD, NZD.\nIf that already tells the reader about the limit, drop this gap. If it does not, call again with disclosed_note."
+  },
+  {
+   "at": "2026-12-22T17:14:13.450Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "binding_doc": "doc2",
+    "public_quote": "But if you're not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).",
+    "binding_quote": "We do not offer refunds for cash and crypto payments.",
+    "kind": "narrows",
+    "limit_words": [
+     "crypto payments"
+    ],
+    "why": "The pricing page mentions only cash payments are excluded from the 14-day money back guarantee, but the Terms of Service also exclude cryptocurrency payments. A Bitcoin user reading only the pricing page would not know their payment method is excluded from refunds.",
+    "affects_me": "yes",
+    "my_words": "pay with Bitcoin",
+    "ask": "Are cryptocurrency payments like Bitcoin eligible for the 14-day money back guarantee?",
+    "disclosed_note": "The public page mentions cash is excluded from refunds but does not mention cryptocurrency. A reader would reasonably assume Bitcoin qualifies for the guarantee since only cash is listed as excluded."
+   },
+   "answer": "ACCEPTED as gap 1. The report will show those passages too."
+  },
+  {
+   "at": "2026-12-22T17:14:17.197Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "binding_doc": "doc3",
+    "public_quote": "But if you're not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).",
+    "binding_quote": "We don't issue refunds for cryptocurrency payments.",
+    "kind": "narrows",
+    "limit_words": [
+     "cryptocurrency"
+    ],
+    "why": "The pricing page lists only cash as excluded from the refund guarantee, but the Refunds page explicitly states no refunds are issued for cryptocurrency payments. This leaves Bitcoin users unaware they cannot get a refund.",
+    "affects_me": "yes",
+    "my_words": "pay with Bitcoin",
+    "ask": "Are cryptocurrency payments like Bitcoin eligible for the 14-day money back guarantee?",
+    "disclosed_note": "The public page mentions cash is excluded but does not mention cryptocurrency or Bitcoin, so readers would not know Bitcoin payments are non-refundable."
+   },
+   "answer": "ACCEPTED as gap 2. The report will show those passages too."
+  },
+  {
+   "at": "2026-12-22T17:14:18.505Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "Bitcoin accepted as payment method"
+    ]
+   },
+   "answer": "REVIEW these marks as a sceptic, then call obelmark_finish again and list the ones to drop.\nThe person said: \"I want to pay with Bitcoin, and I want my money back if it does not suit me.\"\n1. Public: \"But if you're not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).\" / Binding: \"We do not offer refunds for cash and crypto payments.\" / affects: yes\n2. Public: \"But if you're not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).\" / Binding: \"We don't issue refunds for cryptocurrency payments.\" / affects: yes\nKeep a mark only if the public line promises something and the binding line takes some of that same thing away, so that somebody who relied on the public line would be worse off. Drop rules on another subject, such as tax, paperwork, publicity or licences."
+  },
+  {
+   "at": "2026-12-22T17:14:20.461Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "Bitcoin accepted as payment method"
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T171358-02e147ef. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"pay with Bitcoin\")\n- Public page: \"But if you're not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).\" (https://mullvad.net/en/pricing)\n- Binding text: \"We do not offer refunds for cash and crypto payments.\" (https://mullvad.net/en/help/terms-service)\n- The public page does mention \"paymen…\": \"We love a good deal, but we don't want to lock you (and your money) into a long-term payment scheme. Feel free to top up your VPN account for an entire year, or just pay month to month for the exact s\"\n- The pricing page mentions only cash payments are excluded from the 14-day money back guarantee, but the Terms of Service also exclude cryptocurrency payments. A Bitcoin user reading only the pricing page would not know their payment method is excluded from refunds.\n- Ask them: Are cryptocurrency payments like Bitcoin eligible for the 14-day money back guarantee?\n\n**† 2. The terms narrow this** (affects you: yes, you said \"pay with Bitcoin\")\n- Public page: \"But if you're not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).\" (https://mullvad.net/en/pricing)\n- Binding text: \"We don't issue refunds for cryptocurrency payments.\" (https://mullvad.net/en/help/refunds)\n- The public page does mention \"crypto…\": \"Yes. Our accepted cryptocurrencies are discounted at 10% due to lower fees and less administration. You can also buy from resellers that offer Mullvad VPN at different price models than ours.\"\n- The pricing page lists only cash as excluded from the refund guarantee, but the Refunds page explicitly states no refunds are issued for cryptocurrency payments. This leaves Bitcoin users unaware they cannot get a refund.\n- Ask them: Are cryptocurrency payments like Bitcoin eligible for the 14-day money back guarantee?\n\nCompared, no gap marked: Bitcoin accepted as payment method.\n\nRead: https://mullvad.net/en/pricing (648 words, 2026-12-22T17:13Z); https://mullvad.net/en/help/terms-service (941 words, 2026-12-22T17:14Z); https://mullvad.net/en/help/refunds (532 words, 2026-12-22T17:14Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

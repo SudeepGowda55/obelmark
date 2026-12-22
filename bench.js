@@ -1,7 +1,7 @@
 // Runs every case in cases/cases.json through OpenClaw and records what happened, good or bad.
-// Usage: node bench.js <runs per case> [case id]
+// Usage: node bench.js <runs per case> [case id]. A recording that already exists is kept, so results cannot be picked by re-rolling.
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const cases = JSON.parse(readFileSync("cases/cases.json", "utf8")).filter((c) => !process.argv[3] || c.id === process.argv[3]);
 mkdirSync("runs", { recursive: true });
@@ -10,6 +10,7 @@ const trim = (e) => e.tool !== "obelmark_search" ? e : { ...e, answer: e.answer.
 
 for (const c of cases)
   for (let n = 1; n <= Number(process.argv[2] ?? 1); n++) {
+    if (existsSync(`runs/${c.id}-${n}.json`)) continue;
     const started = Date.now();
     const p = spawnSync("./obelmark", [c.message], { env: { ...process.env, OBELMARK_JSON: "1" }, encoding: "utf8", maxBuffer: 1e8 });
     const seconds = Math.round((Date.now() - started) / 1000);
