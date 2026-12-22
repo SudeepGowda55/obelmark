@@ -58,7 +58,7 @@ const byCase = [`| Case | ${ROUNDS.map((r) => r.name).join(" | ")} |`, `|---|${R
   ...cases.map((c) => `| ${c.title} | ${ROUNDS.map((r) => r.rows.filter((x) => x.c === c).map((x) => x.right).join("; ") || "not run").join(" | ")} |`)].join("\n");
 const fill = (file, tag, text) => writeFileSync(file, readFileSync(file, "utf8").replace(new RegExp(`(<!-- ${tag} -->)[\\s\\S]*(<!-- /${tag} -->)`), (_, a, b) => `${a}\n${text}\n${b}`));
 fill("README.md", "results", `${summary}\n\n${byCase}`);
-fill("submission.md", "results", summary);
+
 const htmlTable = (md) => {
   const [head, , ...body] = md.split("\n").map((l) => l.slice(1, -1).split("|").map((x) => esc(x.trim())));
   return `<table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${body.map(([h, ...cells]) => `<tr><th scope="row">${h}</th>${cells.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;

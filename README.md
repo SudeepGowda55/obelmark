@@ -2,6 +2,8 @@
 
 **The page makes the promise. The terms decide what you get.** Obelmark is an [OpenClaw](https://openclaw.ai) plugin that reads both before you commit, and marks the lines that disagree.
 
+**[See the recorded runs, step by step](https://obelmark.vercel.app)** (nothing to install)
+
 An obelus (†) is the mark editors once put beside a doubtful line. This puts one beside a doubtful promise.
 
 ![Obelmark: a public promise beside the line in the terms that limits it](site/og.png)
@@ -121,6 +123,6 @@ The committed transcripts cut other people's page text to the start of each pass
 
 ## Credits
 
-[OpenClaw](https://github.com/openclaw/openclaw) 2026.12.17 (MIT), installed from npm and not included here. Fonts on the static page: Piazzolla and Asap (SIL Open Font License). The plugin has no other dependencies. Built with AI assistance from Claude Code. Not connected with any company quoted here.
+[OpenClaw](https://github.com/openclaw/openclaw) 2026.12.17 (MIT), installed from npm and not included here. Fonts on the static page: Piazzolla and Asap (SIL Open Font License). The plugin has no other dependencies. Built with AI assistance. Not connected with any company quoted here.
 
 MIT licence.
