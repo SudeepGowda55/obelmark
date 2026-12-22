@@ -1,0 +1,342 @@
+{
+ "case": "nlnet",
+ "run": 2,
+ "message": "https://nlnet.nl/propose/ I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client.",
+ "at": "2026-12-22T18:09:47.343Z",
+ "seconds": 77,
+ "ok": true,
+ "model": "global.moonshotai.kimi-k3.1",
+ "usage": {
+  "usageReport": {
+   "state": "available"
+  },
+  "input": 77,
+  "output": 3969,
+  "cacheRead": 59002,
+  "cacheWrite": 7290,
+  "reasoningTokens": 1536,
+  "total": 70338
+ },
+ "turns": 20,
+ "tools": {
+  "calls": 13,
+  "tools": [
+   "obelmark_start",
+   "obelmark_search",
+   "obelmark_open",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "replyMatchesReport": true,
+ "reply": "**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"my first grant\")\n- Public page: \"Proposals and projects should be made by humans, not AI.\" (https://nlnet.nl/propose/)\n- Binding text: \"It is not allowed to use generative AI during the writing of proposals, nor when providing answers during the interactive evaluation of proposals. This includes LLM generation of ideas, as well as restructuring, shortening and translation.\" (https://nlnet.nl/foundation/policies/generativeAI/2.0/)\n- Words on the public page starting with \"restru\", \"shorte\", \"transl\": 0\n- The application page gives a general human-authorship rule, while the policy also bans AI for generating ideas and editing or translating your proposal and evaluation answers.\n- Ask them: May I use ordinary spell-checking or other non-generative tools while writing the proposal and answering evaluation questions?\n\nCompared, no gap marked: The requested €20,000 is within the stated €5,000–€50,000 range for a first grant.; Germany appears in the application’s country list; EU-supported funds generally require a strong European dimension..\n\nRead: https://nlnet.nl/propose/ (1464 words, 2026-12-22T18:09Z); https://nlnet.nl/foundation/policies/generativeAI/2.0/ (1010 words, 2026-12-22T18:10Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.",
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "my first grant",
+    "why": "The application page gives a general human-authorship rule, while the policy also bans AI for generating ideas and editing or translating your proposal and evaluation answers.",
+    "ask": "May I use ordinary spell-checking or other non-generative tools while writing the proposal and answering evaluation questions?",
+    "limitWords": [
+     "restructuring",
+     "shortening",
+     "translation"
+    ],
+    "stems": [
+     "restru",
+     "shorte",
+     "transl"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Proposals and projects should be made by humans, not AI.",
+    "publicPassage": "Proposals and projects should be made by humans, not AI. See our Generative AI policy.",
+    "bindingDoc": "doc2",
+    "bindingQuote": "It is not allowed to use generative AI during the writing of proposals, nor when providing answers during the interactive evaluation of proposals. This includes LLM generation of ideas, as well as restructuring, shortening and translation.",
+    "bindingPassage": "It is not allowed to use generative AI during the writing of proposals, nor when providing answers during the interactive evaluation of proposals. This includes LLM generation of ideas, as well as restructuring, shortening and translation. Trust in your knowledge and skills, and use your own words. We don't care about spelling or grammar, only about your ideas.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   }
+  ],
+  "dropped": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "I am a developer",
+    "why": "The application page invites technical development, but the policy prohibits using generative AI to produce the funded project's code, design, or documentation.",
+    "ask": "Does the ban include AI code-completion in an IDE, and what disclosure is required if the existing email client already contains AI-generated code?",
+    "limitWords": [
+     "code",
+     "design",
+     "documentation"
+    ],
+    "stems": [
+     "code",
+     "design",
+     "docume"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Our grants are primarily for technical development.",
+    "publicPassage": "Our grants are primarily for technical development.",
+    "bindingDoc": "doc2",
+    "bindingQuote": "It is not allowed to use generative AI for producing artefacts of any kind, including code, design, and documentation.",
+    "bindingPassage": "It is not allowed to use generative AI for producing artefacts of any kind, including code, design, and documentation.",
+    "publicMentions": [
+     "CodeSupply Fund",
+     "Does your project build on an existing codebase that already includes, or expects to gain, a significant amount of code generated by AI?",
+     "No, the codebase does not contain AI-generated code",
+     "Yes, the codebase contains AI-generated code",
+     "Please do not forget the country code."
+    ],
+    "disclosedNote": "The application asks whether an existing codebase contains or expects significant AI-generated code, but that disclosure question does not say generative AI is prohibited from producing the funded project's code, design, and documentation.",
+    "reason": "The public line about technical development does not promise that AI may produce project artefacts."
+   }
+  ],
+  "consistent": [
+   "The requested €20,000 is within the stated €5,000–€50,000 range for a first grant.",
+   "Germany appears in the application’s country list; EU-supported funds generally require a strong European dimension."
+  ],
+  "rejectedByCode": 0,
+  "heldByCode": 1,
+  "seconds": 62,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "NLnet; Apply for a grant",
+    "url": "https://nlnet.nl/propose/",
+    "words": 1464,
+    "passages": 426,
+    "searches": 2,
+    "fetchedAt": "2026-12-22T18:09:57.091Z",
+    "sha256": "6482f8f0b3fb9f8e802f2fe1486d10d9f366ef399f7086a402cd93cb0b07cd3e"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "NLnet; Policy on the use of Generative Artificial Intelligence for NLnet-funded projects",
+    "url": "https://nlnet.nl/foundation/policies/generativeAI/2.0/",
+    "words": 1010,
+    "passages": 137,
+    "searches": 3,
+    "fetchedAt": "2026-12-22T18:10:14.574Z",
+    "sha256": "b5d62b8a80a56048dbc5f4c5919698d9f2d90ec63daba3c3301d558186c399ed"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T18:09:57.700Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://nlnet.nl/propose/"
+    ],
+    "binding_pages": [],
+    "about_me": "I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client."
+   },
+   "answer": "doc1 = public document \"NLnet; Apply for a grant\" https://nlnet.nl/propose/ (1464 words, 426 passages)\nLinks on it that may hold rules:\n- Generative AI policy: https://nlnet.nl/foundation/policies/generativeAI/\n- AI-assistance for accessibility purposes: https://nlnet.nl/foundation/policies/generativeAI/2.0/"
+  },
+  {
+   "at": "2026-12-22T18:10:02.818Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "20,000",
+     "20000",
+     "50,000",
+     "eligible",
+     "eligibility",
+     "Germany",
+     "first",
+     "grant",
+     "open source",
+     "email"
+    ]
+   },
+   "answer": "[doc1 #58] In Euros. Between € 5 000 and € 50 000 for a first grant.\n[doc1 #37] Apply for a grant\n[doc1 #39] Through this form you can request financial support for your project. NLnet runs several funds with [cut in this transcript]\n[doc1 #40] Our grants are primarily for technical development.\n[doc1 #43] Our EU-supported funds require a strong European dimension; usually this means applicants should (m [cut in this transcript]\n[doc1 #44] Please be short and to the point in your answers; submitting a proposal can be quick! Note that you [cut in this transcript]\n[doc1 #87] Email address\n[doc1 #89] In case you have an OpenPGP key feel free to provide it. Note we are not (yet) equipped to encrypt  [cut in this transcript]\n[doc1 #191] Germany\n[doc1 #359] If you apply for an EU-funded programme but you are not from a Horizon Europe-eligible country, pl [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T18:10:02.829Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "conditions",
+     "terms",
+     "guide",
+     "application",
+     "proposal",
+     "deadline",
+     "budget",
+     "individual",
+     "policy"
+    ]
+   },
+   "answer": "[doc1 #1] Submit your proposals. Next deadline January 3, 2027\n[doc1 #42] Proposals and projects should be made by humans, not AI. See our Generative AI policy.\n[doc1 #38] Next deadline: January 3rd 2027 12:00 CET (noon)\n[doc1 #44] Please be short and to the point in your answers; submitting a proposal can be quick! Note that you [cut in this transcript]\n[doc1 #53] Proposal title\n[doc1 #59] Please provide a breakdown clarifying how the requested budget would be used.\n[doc1 #71] Attachments are not needed. Please ensure the proposal is self-contained. But in case you have supp [cut in this transcript]\n[doc1 #73] Please read our Generative AI policy.\n[doc1 #74] Did you use generative AI in writing this proposal?\n[doc1 #76] No, I did not use generative AI in writing this proposal"
+  },
+  {
+   "at": "2026-12-22T18:10:10.444Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://nlnet.nl/foundation/policies/generativeAI/",
+    "side": "binding"
+   },
+   "answer": "REFUSED: Only 1 words of text came back, so the page probably needs a browser or a login. Ask the person to save the page's text in the inputs folder and pass it as file:<name>.txt."
+  },
+  {
+   "at": "2026-12-22T18:10:15.160Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://nlnet.nl/foundation/policies/generativeAI/2.0/",
+    "side": "binding"
+   },
+   "answer": "doc2 = binding document \"NLnet; Policy on the use of Generative Artificial Intelligence for NLnet-funded projects\" https://nlnet.nl/foundation/policies/generativeAI/2.0/ (1010 words, 137 passages)\nLinks on it that may hold rules:\n- To main content: https://nlnet.nl/foundation/policies/generativeAI/2.0/\n- policies: https://nlnet.nl/foundation/policies\n- 2.0: https://nlnet.nl/foundation/policies/generativeAI/2.0\n- FAQ for the GenAI policy: https://nlnet.nl/foundation/policies/generativeAI/faq/\n- Version 1.0: https://nlnet.nl/foundation/policies/generativeAI/archive/\n- Version 1.1: https://nlnet.nl/foundation/policies/generativeAI/1.1/\n- feedback from grantees: https://nlnet.nl/foundation/policies/generativeAI/archive/feedback/\n- Background information: https://nlnet.nl/news/2026/20261020-AI-policy.html\n- Digital Autonomy Series: Your Call, Your Terms: https://nlnet.nl/news/2026/20261215-videoconferences.html"
+  },
+  {
+   "at": "2026-12-22T18:10:19.432Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "proposal",
+     "proposals",
+     "application",
+     "writing",
+     "written"
+    ]
+   },
+   "answer": "[doc2 #46] It is not allowed to use generative AI during the writing of proposals, nor when providing answers  [cut in this transcript]\n[doc2 #47] Accessibility exception: there is one noted exception where using AI in the application process is  [cut in this transcript]\n[doc2 #1] Submit your proposals. Next deadline January 3, 2027\n[doc2 #48] In your application you must disclose if your proposal builds on an existing codebase that already  [cut in this transcript]\n[doc2 #43] This document describes NLnet Foundation's policy on the use of GenAI — including large language mo [cut in this transcript]\n[doc2 #44] Failure to comply may result in rejection of the proposal, submitted work not being accepted for pa [cut in this transcript]\n[doc2 #45] GenAI within the application process\n[doc2 #90] Using LambdaNative to Create Mobile Applications 2026-12-22"
+  },
+  {
+   "at": "2026-12-22T18:10:19.437Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "code",
+     "development",
+     "AI-assisted",
+     "generative",
+     "disclose",
+     "declaration"
+    ]
+   },
+   "answer": "[doc2 #48] In your application you must disclose if your proposal builds on an existing codebase that already  [cut in this transcript]\n[doc2 #50] It is not allowed to use generative AI for producing artefacts of any kind, including code, design, [cut in this transcript]\n[doc2 #63] This policy explicitly deals with Generative AI only (such as Large Language Models and diffusion m [cut in this transcript]\n[doc2 #39] Policy on the use of Generative Artificial Intelligence for NLnet-funded projects\n[doc2 #42] Generative Artificial Intelligence (GenAI) is rapidly emerging across the ecosystem. Wherever used, [cut in this transcript]\n[doc2 #43] This document describes NLnet Foundation's policy on the use of GenAI — including large language mo [cut in this transcript]\n[doc2 #46] It is not allowed to use generative AI during the writing of proposals, nor when providing answers  [cut in this transcript]\n[doc2 #47] Accessibility exception: there is one noted exception where using AI in the application process is  [cut in this transcript]\n[doc2 #51] It is allowed to employ GenAI in a read-only manner — meaning, for instance, that you can have an A [cut in this transcript]\n[doc2 #52] Technology does not replace human responsibility for project quality, technical choices and thoroug [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T18:10:19.443Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "not allowed",
+     "allowed",
+     "prohibited",
+     "must",
+     "should",
+     "accessibility"
+    ]
+   },
+   "answer": "[doc2 #47] Accessibility exception: there is one noted exception where using AI in the application process is  [cut in this transcript]\n[doc2 #46] It is not allowed to use generative AI during the writing of proposals, nor when providing answers  [cut in this transcript]\n[doc2 #50] It is not allowed to use generative AI for producing artefacts of any kind, including code, design, [cut in this transcript]\n[doc2 #51] It is allowed to employ GenAI in a read-only manner — meaning, for instance, that you can have an A [cut in this transcript]\n[doc2 #48] In your application you must disclose if your proposal builds on an existing codebase that already  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T18:10:25.921Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Proposals and projects should be made by humans, not AI.",
+    "binding_doc": "doc2",
+    "binding_quote": "It is not allowed to use generative AI during the writing of proposals, nor when providing answers during the interactive evaluation of proposals. This includes LLM generation of ideas, as well as restructuring, shortening and translation.",
+    "limit_words": [
+     "restructuring",
+     "shortening",
+     "translation"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "my first grant",
+    "why": "The application page gives a general human-authorship rule, while the policy also bans AI for generating ideas and editing or translating your proposal and evaluation answers.",
+    "ask": "May I use ordinary spell-checking or other non-generative tools while writing the proposal and answering evaluation questions?",
+    "disclosed_note": ""
+   },
+   "answer": "ACCEPTED as gap 1. Words starting with restru, shorte, transl: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T18:10:47.018Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Our grants are primarily for technical development.",
+    "binding_doc": "doc2",
+    "binding_quote": "It is not allowed to use generative AI for producing artefacts of any kind, including code, design, and documentation.",
+    "limit_words": [
+     "code",
+     "design",
+     "documentation"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I am a developer",
+    "why": "The application page invites technical development, but the policy prohibits using generative AI to produce the funded project's code, design, or documentation.",
+    "ask": "Does the ban include AI code-completion in an IDE, and what disclosure is required if the existing email client already contains AI-generated code?",
+    "disclosed_note": ""
+   },
+   "answer": "HOLD: both quotes are real, but doc1 does mention code, design, docume:\n- CodeSupply Fund\n- Does your project build on an existing codebase that already includes, or expects to gain, a significant amount of code generated by AI?\n- No, the codebase does not contain AI-generated code\n- Yes, the codebase contains AI-generated code\n- Please do not forget the country code.\nIf that already tells the reader about the limit, drop this gap. If it does not, call again with disclosed_note."
+  },
+  {
+   "at": "2026-12-22T18:10:50.862Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Our grants are primarily for technical development.",
+    "binding_doc": "doc2",
+    "binding_quote": "It is not allowed to use generative AI for producing artefacts of any kind, including code, design, and documentation.",
+    "limit_words": [
+     "code",
+     "design",
+     "documentation"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I am a developer",
+    "why": "The application page invites technical development, but the policy prohibits using generative AI to produce the funded project's code, design, or documentation.",
+    "ask": "Does the ban include AI code-completion in an IDE, and what disclosure is required if the existing email client already contains AI-generated code?",
+    "disclosed_note": "The application asks whether an existing codebase contains or expects significant AI-generated code, but that disclosure question does not say generative AI is prohibited from producing the funded project's code, design, and documentation."
+   },
+   "answer": "ACCEPTED as gap 2. The report will show those passages too."
+  },
+  {
+   "at": "2026-12-22T18:10:54.874Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "The requested €20,000 is within the stated €5,000–€50,000 range for a first grant.",
+     "Germany appears in the application’s country list; EU-supported funds generally require a strong European dimension."
+    ]
+   },
+   "answer": "REVIEW these marks as a sceptic, then call obelmark_finish again and list the ones to drop.\nThe person said: \"I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client.\"\n1. Public: \"Proposals and projects should be made by humans, not AI.\" / Binding: \"It is not allowed to use generative AI during the writing of proposals, nor when providing answers during the interactive evaluation of proposals. This includes LLM generation of ideas, as well as restructuring, shortening and translation.\" / affects: yes\n2. Public: \"Our grants are primarily for technical development.\" / Binding: \"It is not allowed to use generative AI for producing artefacts of any kind, including code, design, and documentation.\" / affects: yes\nKeep a mark only if the public line promises something and the binding line takes some of that same thing away, so that somebody who relied on the public line would be worse off. Drop rules on another subject, such as tax, paperwork, publicity or licences."
+  },
+  {
+   "at": "2026-12-22T18:10:59.526Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "The requested €20,000 is within the stated €5,000–€50,000 range for a first grant.",
+     "Germany appears in the application’s country list; EU-supported funds generally require a strong European dimension."
+    ],
+    "drop": [
+     {
+      "gap": 2,
+      "reason": "The public line about technical development does not promise that AI may produce project artefacts."
+     }
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T180957-2faa4c3d. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"my first grant\")\n- Public page: \"Proposals and projects should be made by humans, not AI.\" (https://nlnet.nl/propose/)\n- Binding text: \"It is not allowed to use generative AI during the writing of proposals, nor when providing answers during the interactive evaluation of proposals. This includes LLM generation of ideas, as well as restructuring, shortening and translation.\" (https://nlnet.nl/foundation/policies/generativeAI/2.0/)\n- Words on the public page starting with \"restru\", \"shorte\", \"transl\": 0\n- The application page gives a general human-authorship rule, while the policy also bans AI for generating ideas and editing or translating your proposal and evaluation answers.\n- Ask them: May I use ordinary spell-checking or other non-generative tools while writing the proposal and answering evaluation questions?\n\nCompared, no gap marked: The requested €20,000 is within the stated €5,000–€50,000 range for a first grant.; Germany appears in the application’s country list; EU-supported funds generally require a strong European dimension..\n\nRead: https://nlnet.nl/propose/ (1464 words, 2026-12-22T18:09Z); https://nlnet.nl/foundation/policies/generativeAI/2.0/ (1010 words, 2026-12-22T18:10Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

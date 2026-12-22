@@ -1,0 +1,327 @@
+{
+ "case": "render",
+ "run": 1,
+ "message": "https://render.com/pricing I want a free Postgres database for my club's website and it has to run for a year.",
+ "at": "2026-12-22T17:56:36.158Z",
+ "seconds": 396,
+ "ok": true,
+ "model": "global.moonshotai.kimi-k3.1",
+ "usage": {
+  "usageReport": {
+   "state": "available"
+  },
+  "input": 91,
+  "output": 4784,
+  "cacheRead": 90068,
+  "cacheWrite": 8721,
+  "reasoningTokens": 2724,
+  "total": 103664
+ },
+ "turns": 38,
+ "tools": {
+  "calls": 15,
+  "tools": [
+   "obelmark_start",
+   "obelmark_search",
+   "obelmark_open",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "replyMatchesReport": true,
+ "reply": "**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"it has to run for a year\")\n- Public page: \"Free (limitations apply)\" (https://render.com/pricing)\n- Binding text: \"Free Render Postgres databases expire 30 days after creation.\" (https://render.com/docs/free)\n- The public page does mention \"expire…\", \"days…\": \"3 days\"\n- Render’s free Postgres database expires after 30 days, so one free database cannot meet your one-year requirement.\n- Ask them: Can Render provide a free Postgres database that remains available for one full year instead of expiring 30 days after creation?\n\nRead: https://render.com/pricing (2896 words, 2026-12-22T17:56Z); https://render.com/terms (6419 words, 2026-12-22T17:57Z); https://render.com/docs/free (1832 words, 2026-12-22T17:57Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.",
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I want a free Postgres database for my club's website and it has to run for a year.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "it has to run for a year",
+    "why": "Render’s free Postgres database expires after 30 days, so one free database cannot meet your one-year requirement.",
+    "ask": "Can Render provide a free Postgres database that remains available for one full year instead of expiring 30 days after creation?",
+    "limitWords": [
+     "expire",
+     "30 days"
+    ],
+    "stems": [
+     "expire",
+     "days"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Free (limitations apply)",
+    "publicPassage": "Free (limitations apply)",
+    "bindingDoc": "doc3",
+    "bindingQuote": "Free Render Postgres databases expire 30 days after creation.",
+    "bindingPassage": "Note that Free Render Postgres databases expire 30 days after creation.",
+    "publicMentions": [
+     "3 days",
+     "7 days",
+     "14 days",
+     "30 days"
+    ],
+    "disclosedNote": "The pricing page shows isolated entries such as “30 days” and “14 days,” but the passages shown do not connect them to free Postgres expiration or deletion; the explicit 30-day expiration rule appears in the free-tier documentation."
+   }
+  ],
+  "dropped": [],
+  "consistent": [],
+  "rejectedByCode": 0,
+  "heldByCode": 1,
+  "seconds": 377,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "Pricing | Render",
+    "url": "https://render.com/pricing",
+    "words": 2896,
+    "passages": 1367,
+    "searches": 5,
+    "fetchedAt": "2026-12-22T17:56:47.415Z",
+    "sha256": "71b9c658e1848b419df9de47d7e76333a7dbcf2ccd916f7cb363d5f14fe44107"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "Terms of Service | Render",
+    "url": "https://render.com/terms",
+    "words": 6419,
+    "passages": 240,
+    "searches": 2,
+    "fetchedAt": "2026-12-22T17:57:00.723Z",
+    "sha256": "2fce66dde5ef2a3f82c70fa846904ca966170b2ada7696c8ab6e5306e3f0f069"
+   },
+   {
+    "id": "doc3",
+    "side": "binding",
+    "title": "Deploy for Free – Render Docs",
+    "url": "https://render.com/docs/free",
+    "words": 1832,
+    "passages": 332,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:57:17.379Z",
+    "sha256": "3ae236f6404af5e42e50e650e1f9a1bb0a3ea2abf1b89e65bea7aff98780c870"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T17:56:47.983Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://render.com/pricing"
+    ],
+    "binding_pages": [],
+    "about_me": "I want a free Postgres database for my club's website and it has to run for a year."
+   },
+   "answer": "doc1 = public document \"Pricing | Render\" https://render.com/pricing (2896 words, 1367 passages)\nLinks on it that may hold rules:\n- Heroku Migration Guide: https://render.com/docs/migrate-from-heroku\n- Railway Migration Guide: https://render.com/docs/migrate-from-railway\n- Privacy Policy: https://render.com/privacy\n- Terms of Use: https://render.com/terms\n- DMCA Policy: https://render.com/dmca-policy\n- Acceptable Use: https://render.com/acceptable-use\n- Run state retention: https://render.com/docs/workflows-limits\n- on request: https://render.com/docs/sandboxes-limits"
+  },
+  {
+   "at": "2026-12-22T17:57:00.719Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Postgres",
+     "free",
+     "expire",
+     "90 days",
+     "database",
+     "year"
+    ]
+   },
+   "answer": "[doc1 #268] PostgresScale up to 128 CPU and 1024 GB of RAMStart for free\n[doc1 #635] Postgres databases\n[doc1 #18] Deploy websites for free, forever\n[doc1 #22] Postgres DBs\n[doc1 #88] Render Postgres\n[doc1 #152] Deploy for freeDeploy for free\n[doc1 #202] Deploy for free, then scale compute as you need it.\n[doc1 #205] Services and workersScale up to 12 CPU and 96 GB of RAMStart for free\n[doc1 #216] Free (limitations apply)\n[doc1 #218] free"
+  },
+  {
+   "at": "2026-12-22T17:57:01.638Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://render.com/terms",
+    "side": "binding"
+   },
+   "answer": "doc2 = binding document \"Terms of Service | Render\" https://render.com/terms (6419 words, 240 passages)\nLinks on it that may hold rules:\n- Heroku Migration Guide: https://render.com/docs/migrate-from-heroku\n- Railway Migration Guide: https://render.com/docs/migrate-from-railway\n- Privacy Policy: https://render.com/privacy\n- Terms of Use: https://render.com/terms\n- DMCA Policy: https://render.com/dmca-policy\n- Acceptable Use: https://render.com/acceptable-use\n- https://stripe.com/us/legal: https://stripe.com/us/legal"
+  },
+  {
+   "at": "2026-12-22T17:57:07.039Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "30",
+     "limitations",
+     "expires",
+     "deleted",
+     "trial",
+     "90"
+    ]
+   },
+   "answer": "[doc1 #216] Free (limitations apply)\n[doc1 #251] $300/month\n[doc1 #272] Expandable storage ($0.30/GB)\n[doc1 #566] $0.304/hour for provisioned memory\n[doc1 #641] $0.30 per GB\n[doc1 #802] $30 per month\n[doc1 #926] 30 builds retained\n[doc1 #972] 30 days"
+  },
+  {
+   "at": "2026-12-22T17:57:07.044Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "free",
+     "discontinue",
+     "termination",
+     "delete",
+     "data",
+     "services"
+    ]
+   },
+   "answer": "[doc2 #144, part of a longer passage] Welcome to Render, the website and online service of Render Services, In [cut in this transcript]\n[doc2 #158, part of a longer passage] User submits, posts, displays, provides, or otherwise makes available on [cut in this transcript]\n[doc2 #168, part of a longer passage] The Service contains data, information, and other content not owned by y [cut in this transcript]\n[doc2 #171] No Refunds. You may cancel your User Account at any time; however, there are no refunds for cancel [cut in this transcript]\n[doc2 #181] We care about the privacy of our Users. You understand that by using the Services you consent to t [cut in this transcript]\n[doc2 #183, part of a longer passage] roper purposes. You acknowledge that you provide your personal informati [cut in this transcript]\n[doc2 #207, part of a longer passage] rvice will meet your requirements; that the Service will be available at [cut in this transcript]\n[doc2 #9] Web services\n[doc2 #11] Private services\n[doc2 #18] Deploy websites for free, forever"
+  },
+  {
+   "at": "2026-12-22T17:57:10.911Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "expiration",
+     "expire after",
+     "one month",
+     "month",
+     "retention",
+     "limitations apply",
+     "PostgreSQL"
+    ]
+   },
+   "answer": "[doc1 #183] Extended metrics retention\n[doc1 #211] SSDs for $0.25/GB per month\n[doc1 #216] Free (limitations apply)\n[doc1 #219] $0/month\n[doc1 #223] $7/month\n[doc1 #227] $25/month\n[doc1 #231] $85/month\n[doc1 #234] $135/month\n[doc1 #237] $200/month\n[doc1 #241] $175/month"
+  },
+  {
+   "at": "2026-12-22T17:57:10.923Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "at any time",
+     "without notice",
+     "modify",
+     "suspend",
+     "discontinued",
+     "free tier",
+     "free services"
+    ]
+   },
+   "answer": "[doc2 #168, part of a longer passage] e right governed solely by the terms of this Agreement and available for [cut in this transcript]\n[doc2 #152, part of a longer passage] ny Authorized Third-Party Tool, and you agree to indemnify Render in acc [cut in this transcript]\n[doc2 #154] Changes to the Service We may, without prior notice, change the Service; stop providing the Servic [cut in this transcript]\n[doc2 #171] No Refunds. You may cancel your User Account at any time; however, there are no refunds for cancel [cut in this transcript]\n[doc2 #148] Limited License Subject to the terms and conditions of this Agreement, you are hereby granted a no [cut in this transcript]\n[doc2 #166, part of a longer passage] vice). Except as explicitly provided herein, nothing in this Agreement s [cut in this transcript]\n[doc2 #170, part of a longer passage] , you agree to our Pricing and Payment Terms as we may update them from  [cut in this transcript]\n[doc2 #174] Payment Terms. Invoices issued by Render pursuant to this Agreement are due and payable upon recei [cut in this transcript]\n[doc2 #176] Payment Method Requirements. You must maintain a current, valid payment method on file with Render [cut in this transcript]\n[doc2 #183, part of a longer passage] al repositories, including through the use of third-party services, and  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:57:17.971Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://render.com/docs/free",
+    "side": "binding"
+   },
+   "answer": "doc3 = binding document \"Deploy for Free – Render Docs\" https://render.com/docs/free (1832 words, 332 passages)\nLinks on it that may hold rules:\n- spend limit: https://render.com/docs/build-pipeline\n- FAQ: https://render.com/docs/faq\n- Limits & pricing: https://render.com/docs/sandboxes-limits\n- Limits & pricing: https://render.com/docs/workflows-limits\n- Inbound IP rules: https://render.com/docs/inbound-ip-rules\n- Connection limits: https://render.com/docs/outbound-connections\n- Pentest policy: https://render.com/docs/penetration-testing"
+  },
+  {
+   "at": "2026-12-22T17:57:22.067Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "Postgres",
+     "30 days",
+     "expire",
+     "delete",
+     "free",
+     "year"
+    ]
+   },
+   "answer": "[doc3 #52] Note that Free Render Postgres databases expire 30 days after creation.\n[doc3 #100] Free Render Postgres databases expire 30 days after creation. An expired Free database is inaccess [cut in this transcript]\n[doc3 #101] After a Free database expires, you have a grace period of 14 days to upgrade it to a paid compute  [cut in this transcript]\n[doc3 #51] Paid and Free services can persist relational data in a Render Postgres database.\n[doc3 #93] Free Postgres\n[doc3 #94] The limitations below are specific to Render Postgres databases on the Free compute plan. To avoid  [cut in this transcript]\n[doc3 #96] Only one Free Render Postgres database can be active for any given workspace.\n[doc3 #98] Free Render Postgres databases have a fixed storage capacity of 1 GB.\n[doc3 #104] Render might perform maintenance on a Free Render Postgres database at any time. Your database is  [cut in this transcript]\n[doc3 #105] Render might restart a Free Render Postgres database at any time."
+  },
+  {
+   "at": "2026-12-22T17:57:29.199Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Free (limitations apply)",
+    "binding_doc": "doc3",
+    "binding_quote": "Free Render Postgres databases expire 30 days after creation.",
+    "limit_words": [
+     "expire",
+     "30 days"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "it has to run for a year",
+    "why": "Render’s free Postgres database expires after 30 days, so one free database cannot meet your one-year requirement.",
+    "ask": "Can Render provide a free Postgres database that remains available for one full year instead of expiring 30 days after creation?",
+    "disclosed_note": ""
+   },
+   "answer": "HOLD: both quotes are real, but doc1 does mention expire, days:\n- 3 days\n- 7 days\n- 14 days\n- 30 days\nIf that already tells the reader about the limit, drop this gap. If it does not, call again with disclosed_note."
+  },
+  {
+   "at": "2026-12-22T17:57:32.889Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "expire",
+     "30 days after creation",
+     "Free Render Postgres",
+     "14 days"
+    ]
+   },
+   "answer": "[doc1 #971] 14 days"
+  },
+  {
+   "at": "2026-12-22T18:00:48.129Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "1 GB",
+     "grace period",
+     "database expires",
+     "one Free",
+     "expires 30",
+     "30 days"
+    ]
+   },
+   "answer": "[doc1 #290] 1 GB\n[doc1 #972] 30 days"
+  },
+  {
+   "at": "2026-12-22T18:00:57.054Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Free (limitations apply)",
+    "binding_doc": "doc3",
+    "binding_quote": "Free Render Postgres databases expire 30 days after creation.",
+    "limit_words": [
+     "expire",
+     "30 days"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "it has to run for a year",
+    "why": "Render’s free Postgres database expires after 30 days, so one free database cannot meet your one-year requirement.",
+    "ask": "Can Render provide a free Postgres database that remains available for one full year instead of expiring 30 days after creation?",
+    "disclosed_note": "The pricing page shows isolated entries such as “30 days” and “14 days,” but the passages shown do not connect them to free Postgres expiration or deletion; the explicit 30-day expiration rule appears in the free-tier documentation."
+   },
+   "answer": "ACCEPTED as gap 1. The report will show those passages too."
+  },
+  {
+   "at": "2026-12-22T18:01:03.155Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": []
+   },
+   "answer": "REVIEW these marks as a sceptic, then call obelmark_finish again and list the ones to drop.\nThe person said: \"I want a free Postgres database for my club's website and it has to run for a year.\"\n1. Public: \"Free (limitations apply)\" / Binding: \"Free Render Postgres databases expire 30 days after creation.\" / affects: yes\nKeep a mark only if the public line promises something and the binding line takes some of that same thing away, so that somebody who relied on the public line would be worse off. Drop rules on another subject, such as tax, paperwork, publicity or licences."
+  },
+  {
+   "at": "2026-12-22T18:03:03.948Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [],
+    "drop": []
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T175647-74c12371. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"it has to run for a year\")\n- Public page: \"Free (limitations apply)\" (https://render.com/pricing)\n- Binding text: \"Free Render Postgres databases expire 30 days after creation.\" (https://render.com/docs/free)\n- The public page does mention \"expire…\", \"days…\": \"3 days\"\n- Render’s free Postgres database expires after 30 days, so one free database cannot meet your one-year requirement.\n- Ask them: Can Render provide a free Postgres database that remains available for one full year instead of expiring 30 days after creation?\n\nRead: https://render.com/pricing (2896 words, 2026-12-22T17:56Z); https://render.com/terms (6419 words, 2026-12-22T17:57Z); https://render.com/docs/free (1832 words, 2026-12-22T17:57Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

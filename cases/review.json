@@ -136,5 +136,106 @@
    "verdict": "weak",
    "note": "A cap on hourly rates is real, but the amount on offer is unchanged."
   }
+ ],
+ "kimi-k3.1/mullvad-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/mullvad-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/protonvpn-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/protonvpn-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/surfshark-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/surfshark-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/hostinger-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/hostinger-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/vercel-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/vercel-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/backblaze-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "weak",
+   "note": "The licence limits drives to what the plan permits, and this person has one Mac with its own drives, which the plan covers."
+  }
+ ],
+ "kimi-k3.1/backblaze-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/dev-challenge-1": [],
+ "kimi-k3.1/dev-challenge-2": [],
+ "kimi-k3.1/render-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/render-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k3.1/nlnet-1": [],
+ "kimi-k3.1/nlnet-2": [
+  {
+   "verdict": "weak",
+   "note": "The policy spells out a rule the page already states, and this person never said they would use AI, so it should not have said “yes”."
+  }
  ]
 }

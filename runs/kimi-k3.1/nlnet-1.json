@@ -1,0 +1,175 @@
+{
+ "case": "nlnet",
+ "run": 1,
+ "message": "https://nlnet.nl/propose/ I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client.",
+ "at": "2026-12-22T18:05:10.784Z",
+ "seconds": 277,
+ "ok": true,
+ "model": "global.moonshotai.kimi-k3.1",
+ "usage": {
+  "usageReport": {
+   "state": "available"
+  },
+  "input": 56,
+  "output": 1639,
+  "cacheRead": 29676,
+  "cacheWrite": 3153,
+  "reasoningTokens": 496,
+  "total": 34524
+ },
+ "turns": 26,
+ "tools": {
+  "calls": 7,
+  "tools": [
+   "obelmark_start",
+   "obelmark_search",
+   "obelmark_finish",
+   "obelmark_open"
+  ],
+  "failures": 0
+ },
+ "replyMatchesReport": true,
+ "reply": "**NOT CHECKED: one side could not be read**\n\nCompared, no gap marked: A €20,000 first grant is within the stated €5,000–€50,000 range.; Germany fits the usual Horizon Europe country expectation for EU-supported funds.; Improving an open source email client fits technical development and the open-licence requirement, provided the results are openly licensed.; The form requires plain-text English answers in your own words, email validation, and restricts generative AI use.; The next stated deadline is January 3, 2027 at 12:00 CET.; No separate binding policy could be read: the linked generative-AI policy returned only one word of text..\n\nRead: https://nlnet.nl/propose/ (1464 words, 2026-12-22T18:09Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.",
+ "report": {
+  "verdict": "NOT CHECKED: one side could not be read",
+  "aboutMe": "I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client.",
+  "marks": [],
+  "dropped": [],
+  "consistent": [
+   "A €20,000 first grant is within the stated €5,000–€50,000 range.",
+   "Germany fits the usual Horizon Europe country expectation for EU-supported funds.",
+   "Improving an open source email client fits technical development and the open-licence requirement, provided the results are openly licensed.",
+   "The form requires plain-text English answers in your own words, email validation, and restricts generative AI use.",
+   "The next stated deadline is January 3, 2027 at 12:00 CET.",
+   "No separate binding policy could be read: the linked generative-AI policy returned only one word of text."
+  ],
+  "rejectedByCode": 0,
+  "heldByCode": 0,
+  "seconds": 40,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "NLnet; Apply for a grant",
+    "url": "https://nlnet.nl/propose/",
+    "words": 1464,
+    "passages": 426,
+    "searches": 3,
+    "fetchedAt": "2026-12-22T18:09:02.388Z",
+    "sha256": "6482f8f0b3fb9f8e802f2fe1486d10d9f366ef399f7086a402cd93cb0b07cd3e"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T18:09:03.008Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://nlnet.nl/propose/"
+    ],
+    "binding_pages": [],
+    "about_me": "I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client."
+   },
+   "answer": "doc1 = public document \"NLnet; Apply for a grant\" https://nlnet.nl/propose/ (1464 words, 426 passages)\nLinks on it that may hold rules:\n- Generative AI policy: https://nlnet.nl/foundation/policies/generativeAI/\n- AI-assistance for accessibility purposes: https://nlnet.nl/foundation/policies/generativeAI/2.0/"
+  },
+  {
+   "at": "2026-12-22T18:09:05.890Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "20.000",
+     "50.000",
+     "eligib",
+     "first",
+     "Germany",
+     "resid",
+     "open source",
+     "application",
+     "deadline",
+     "individual"
+    ]
+   },
+   "answer": "[doc1 #1] Submit your proposals. Next deadline January 3, 2027\n[doc1 #38] Next deadline: January 3rd 2027 12:00 CET (noon)\n[doc1 #39] Through this form you can request financial support for your project. NLnet runs several funds with [cut in this transcript]\n[doc1 #43] Our EU-supported funds require a strong European dimension; usually this means applicants should (m [cut in this transcript]\n[doc1 #58] In Euros. Between € 5 000 and € 50 000 for a first grant.\n[doc1 #93] Individual\n[doc1 #106] Your country of residence, or what comes closest.\n[doc1 #191] Germany\n[doc1 #359] If you apply for an EU-funded programme but you are not from a Horizon Europe-eligible country, pl [cut in this transcript]\n[doc1 #379] Using LambdaNative to Create Mobile Applications 2026-12-22"
+  },
+  {
+   "at": "2026-12-22T18:09:10.307Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "funding",
+     "requirements",
+     "privacy",
+     "personal",
+     "grant",
+     "agreement",
+     "license",
+     "review",
+     "budget",
+     "tax"
+    ]
+   },
+   "answer": "[doc1 #39] Through this form you can request financial support for your project. NLnet runs several funds with [cut in this transcript]\n[doc1 #3] Funding\n[doc1 #4] Apply for funding\n[doc1 #37] Apply for a grant\n[doc1 #40] Our grants are primarily for technical development.\n[doc1 #58] In Euros. Between € 5 000 and € 50 000 for a first grant.\n[doc1 #59] Please provide a breakdown clarifying how the requested budget would be used.\n[doc1 #69] Does (or did) the project have other funding sources? (max. 1000 characters)\n[doc1 #361] Proposals and applicant details are considered confidential information, and only minimal informat [cut in this transcript]\n[doc1 #373] How public funding of libre tech contributes to digital autonomy"
+  },
+  {
+   "at": "2026-12-22T18:09:17.208Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "must",
+     "only",
+     "should",
+     "requirements",
+     "copyright",
+     "license",
+     "results",
+     "public",
+     "not",
+     "under"
+    ]
+   },
+   "answer": "[doc1 #41] Software, hardware and content must be released under open licences and apply (preferably open) sta [cut in this transcript]\n[doc1 #42] Proposals and projects should be made by humans, not AI. See our Generative AI policy.\n[doc1 #39] Through this form you can request financial support for your project. NLnet runs several funds with [cut in this transcript]\n[doc1 #43] Our EU-supported funds require a strong European dimension; usually this means applicants should (m [cut in this transcript]\n[doc1 #44] Please be short and to the point in your answers; submitting a proposal can be quick! Note that you [cut in this transcript]\n[doc1 #45] Please answer in plain text and in English, in your own words. We don't care about spelling or gram [cut in this transcript]\n[doc1 #55] Please summarise the proposed project and its expected results in a few lines. (max. 1000 character [cut in this transcript]\n[doc1 #60] Which tasks will you undertake, and (roughly) how much time/effort will each take?\n[doc1 #71] Attachments are not needed. Please ensure the proposal is self-contained. But in case you have supp [cut in this transcript]\n[doc1 #76] No, I did not use generative AI in writing this proposal"
+  },
+  {
+   "at": "2026-12-22T18:09:20.821Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "A €20,000 first grant is within the stated €5,000–€50,000 range.",
+     "Germany fits the usual Horizon Europe country expectation for EU-supported funds.",
+     "Improving an open source email client fits technical development and the open-licence requirement, provided the results are openly licensed.",
+     "Applications must be written in plain-text English in your own words, with email validation; generative AI use is restricted.",
+     "The next stated deadline is January 3, 2027 at 12:00 CET."
+    ]
+   },
+   "answer": "REJECTED: a public and a binding document must be open. Open one from the links, or call finish again to report that none could be read."
+  },
+  {
+   "at": "2026-12-22T18:09:37.682Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://nlnet.nl/foundation/policies/generativeAI/",
+    "side": "binding"
+   },
+   "answer": "REFUSED: Only 1 words of text came back, so the page probably needs a browser or a login. Ask the person to save the page's text in the inputs folder and pass it as file:<name>.txt."
+  },
+  {
+   "at": "2026-12-22T18:09:42.225Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "A €20,000 first grant is within the stated €5,000–€50,000 range.",
+     "Germany fits the usual Horizon Europe country expectation for EU-supported funds.",
+     "Improving an open source email client fits technical development and the open-licence requirement, provided the results are openly licensed.",
+     "The form requires plain-text English answers in your own words, email validation, and restricts generative AI use.",
+     "The next stated deadline is January 3, 2027 at 12:00 CET.",
+     "No separate binding policy could be read: the linked generative-AI policy returned only one word of text."
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T180902-49000a9a. Give the person this text unchanged:\n\n**NOT CHECKED: one side could not be read**\n\nCompared, no gap marked: A €20,000 first grant is within the stated €5,000–€50,000 range.; Germany fits the usual Horizon Europe country expectation for EU-supported funds.; Improving an open source email client fits technical development and the open-licence requirement, provided the results are openly licensed.; The form requires plain-text English answers in your own words, email validation, and restricts generative AI use.; The next stated deadline is January 3, 2027 at 12:00 CET.; No separate binding policy could be read: the linked generative-AI policy returned only one word of text..\n\nRead: https://nlnet.nl/propose/ (1464 words, 2026-12-22T18:09Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}
