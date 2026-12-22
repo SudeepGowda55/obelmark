@@ -19,15 +19,12 @@ for (const c of cases)
     const read = (f) => { try { return readFileSync(`workspace/reports/${dir}/${f}`, "utf8"); } catch { return ""; } };
     const report = JSON.parse(read("report.json") || "null");
     const events = read("events.jsonl").split("\n").filter(Boolean).map((l) => trim(JSON.parse(l)));
-    const bindings = (report?.marks ?? []).map((m) => m.bindingPassage.toLowerCase());
     const run = {
       case: c.id, run: n, message: c.message, at: new Date(started).toISOString(), seconds, ok: Boolean(claw.ok && report), error: claw.error,
       model: claw.model, usage: claw.usage, turns: claw.assistantTurns, tools: claw.toolSummary,
-      foundExpected: c.expected_binding_words.every((w) => bindings.some((b) => b.includes(w))),
-      markedAsAffecting: (report?.marks ?? []).filter((m) => m.affects === "yes").length,
       replyMatchesReport: Boolean(report) && claw.final?.trim() === read("report.md").trim(),
       report, events,
     };
     writeFileSync(`runs/${c.id}-${n}.json`, JSON.stringify(run, null, 1).replaceAll(process.cwd(), ".") + "\n");
-    console.log(c.id, n, run.ok ? report.verdict : `FAILED ${claw.error?.message?.slice(0, 160)}`, `${seconds}s`, `marks ${report?.marks.length ?? 0}`, `rejected ${report?.rejectedByCode ?? "-"}`, `held ${report?.heldByCode ?? "-"}`, `expected ${run.foundExpected}`, `verbatim ${run.replyMatchesReport}`);
+    console.log(c.id, n, run.ok ? report.verdict : `FAILED ${claw.error?.message?.slice(0, 160)}`, `${seconds}s`, `marks ${report?.marks.length ?? 0}`, `rejected ${report?.rejectedByCode ?? "-"}`, `held ${report?.heldByCode ?? "-"}`, `verbatim ${run.replyMatchesReport}`);
   }

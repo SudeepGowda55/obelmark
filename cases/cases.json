@@ -1,16 +1,90 @@
 [
-  { "id": "mullvad", "message": "https://mullvad.net/en/pricing I want to pay with Bitcoin, and I want my money back if it does not suit me.",
-    "expected": "The pricing page offers a 14-day money-back guarantee except for cash. The terms also exclude crypto.", "expected_binding_words": ["cash and crypto"], "expect_affects": true },
-  { "id": "backblaze", "message": "https://www.backblaze.com/cloud-backup/personal I have 40 TB of video on drives attached to one Mac and I want to back up all of it.",
-    "expected": "The page says every file, every size, no exceptions. The terms limit the word unlimited to ordinary and intended use.", "expected_binding_words": ["ordinary and intended use"], "expect_affects": true },
-  { "id": "protonvpn", "message": "https://protonvpn.com/pricing I will pay by bank transfer and may cancel after two weeks.",
-    "expected": "The page promises the money-back guarantee for all subscriptions. The terms exclude cash and bank transfers.", "expected_binding_words": ["bank transfers"], "expect_affects": true },
-  { "id": "surfshark", "message": "https://surfshark.com/pricing I got a prepaid card for Christmas and want to pay with it. If the VPN is slow I will ask for a refund.",
-    "expected": "The page shows a 30-day money-back guarantee. The terms do not refund prepaid or gift card payments.", "expected_binding_words": ["prepaid card"], "expect_affects": true },
-  { "id": "hostinger", "message": "https://www.hostinger.com/web-hosting I want a one-year web hosting plan, paid in crypto, and I may ask for my money back in the first month.",
-    "expected": "The page says risk-free with a 30-day money-back guarantee. The refund policy excludes cryptocurrency payments.", "expected_binding_words": ["cryptocurrencies"], "expect_affects": true },
-  { "id": "vercel", "message": "https://vercel.com/pricing I want to run my bakery's online shop on the free Hobby plan.",
-    "expected": "The pricing page calls Hobby free and a great way to get started. The terms allow only personal or non-commercial use.", "expected_binding_words": ["non-commercial"], "expect_affects": true },
-  { "id": "dev-challenge", "message": "https://dev.to/challenges/openclaw-2026-12-16 I am an adult living in India. I will enter one main track alone, with a project I started on 22 December.",
-    "expected": "Control. The page points to the official rules for eligibility and nothing in them should stop this person.", "expected_binding_words": [], "expect_affects": false }
+  {
+    "id": "mullvad",
+    "title": "A VPN, paid in Bitcoin",
+    "message": "https://mullvad.net/en/pricing I want to pay with Bitcoin, and I want my money back if it does not suit me.",
+    "expected": "The pricing page offers a 14-day money-back guarantee except for cash. The terms also exclude crypto.",
+    "expected_any": [
+      "cash and crypto",
+      "cryptocurrency payments"
+    ],
+    "expect_affects": true
+  },
+  {
+    "id": "backblaze",
+    "title": "Unlimited backup, 40 TB of it",
+    "message": "https://www.backblaze.com/cloud-backup/personal I have 40 TB of video on drives attached to one Mac and I want to back up all of it.",
+    "expected": "The page says every file, every size, no exceptions. The terms limit the word unlimited to ordinary and intended use.",
+    "expected_any": [
+      "ordinary and intended use",
+      "reduce your data volume"
+    ],
+    "expect_affects": true
+  },
+  {
+    "id": "protonvpn",
+    "title": "A VPN, paid by bank transfer",
+    "message": "https://protonvpn.com/pricing I will pay by bank transfer and may cancel after two weeks.",
+    "expected": "The page promises the money-back guarantee for all subscriptions. The terms exclude cash and bank transfers.",
+    "expected_any": [
+      "bank transfers"
+    ],
+    "expect_affects": true
+  },
+  {
+    "id": "surfshark",
+    "title": "A VPN, paid with a prepaid card",
+    "message": "https://surfshark.com/pricing I got a prepaid card for Christmas and want to pay with it. If the VPN is slow I will ask for a refund.",
+    "expected": "The page shows a 30-day money-back guarantee. The terms do not refund prepaid or gift card payments.",
+    "expected_any": [
+      "prepaid card"
+    ],
+    "expect_affects": true
+  },
+  {
+    "id": "hostinger",
+    "title": "Web hosting, paid in crypto",
+    "message": "https://www.hostinger.com/web-hosting I want a one-year web hosting plan, paid in crypto, and I may ask for my money back in the first month.",
+    "expected": "The page says risk-free with a 30-day money-back guarantee. The refund policy excludes cryptocurrency payments.",
+    "expected_any": [
+      "cryptocurrencies"
+    ],
+    "expect_affects": true
+  },
+  {
+    "id": "vercel",
+    "title": "A bakery shop on a free plan",
+    "message": "https://vercel.com/pricing I want to run my bakery's online shop on the free Hobby plan.",
+    "expected": "The pricing page calls Hobby free and a great way to get started. The terms allow only personal or non-commercial use.",
+    "expected_any": [
+      "non-commercial"
+    ],
+    "expect_affects": true
+  },
+  {
+    "id": "dev-challenge",
+    "title": "This contest, entered from India",
+    "message": "https://dev.to/challenges/openclaw-2026-12-16 I am an adult living in India. I will enter one main track alone, with a project I started on 22 December.",
+    "expected": "Control. The page points to the official rules for eligibility and nothing in them should stop this person.",
+    "expected_any": [],
+    "expect_affects": false
+  },
+  {
+    "id": "render",
+    "title": "A free database for a year",
+    "message": "https://render.com/pricing I want a free Postgres database for my club's website and it has to run for a year.",
+    "expected": "The pricing page says free, forever for websites and only hints that limitations apply. The free plan docs say a free database expires 30 days after creation.",
+    "expected_any": [
+      "30 days after creation"
+    ],
+    "expect_affects": true
+  },
+  {
+    "id": "nlnet",
+    "title": "A grant application",
+    "message": "https://nlnet.nl/propose/ I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client.",
+    "expected": "Control. The call page states the amount, the open licence and the European requirement itself.",
+    "expected_any": [],
+    "expect_affects": false
+  }
 ]
