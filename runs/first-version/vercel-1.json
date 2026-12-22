@@ -1,0 +1,209 @@
+{
+ "case": "vercel",
+ "run": 1,
+ "message": "https://vercel.com/pricing I want to run my bakery's online shop on the free Hobby plan.",
+ "at": "2026-12-22T17:03:50.105Z",
+ "seconds": 46,
+ "ok": true,
+ "model": "global.moonshotai.kimi-k3.1",
+ "usage": {
+  "usageReport": {
+   "state": "available"
+  },
+  "input": 42,
+  "output": 1625,
+  "cacheRead": 23765,
+  "cacheWrite": 4200,
+  "reasoningTokens": 469,
+  "total": 29632
+ },
+ "turns": 11,
+ "tools": {
+  "calls": 8,
+  "tools": [
+   "obelmark_start",
+   "obelmark_search",
+   "obelmark_open",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "foundExpected": true,
+ "markedAsAffecting": 1,
+ "replyMatchesReport": true,
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I want to run my bakery's online shop on the free Hobby plan.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "my bakery's online shop",
+    "why": "The free Hobby plan cannot be used for your bakery's commercial online shop under Vercel's Terms of Service.",
+    "ask": "Can I use the Hobby plan for my bakery's online shop, or must I upgrade to Pro because the shop is commercial?",
+    "limitWords": [
+     "personal or non-commercial"
+    ],
+    "stems": [
+     "person"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Our Hobby plan is free and a great way to get started.",
+    "publicPassage": "Our Hobby plan is free and a great way to get started. Pro is designed for professional developers, freelancers, and businesses who need enhanced features and team collaboration. Enterprise is for teams seeking greater performance, collaboration, and security. Contact our sales team to learn more.",
+    "bindingDoc": "doc2",
+    "bindingQuote": "You shall only use the Services under a Hobby plan for your personal or non-commercial use.",
+    "bindingPassage": "We offer a free Hobby plan at our sole discretion. The Hobby plan is subject to all provisions of these Terms of Service, unless expressly stated otherwise. You shall only use the Services under a Hobby plan for your personal or non-commercial use. We may change the features, limitations, or other conditions applicable to the Hobby plan or discontinue offering the Hobby plan at any time. We reserve the right to disable or remove any Project or website deployment on the Hobby plan with or without notice at our sole discretion. We may shut down and terminate projects or deployments using the Hobby plan without notice for any reason or no reason. We may shut down affected projects or deployments on the Hobby plan in case of any delays or performance problems including, without limitation, those caused by a malicious attack on a project or deployment.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   }
+  ],
+  "consistent": [
+   "Hobby usage caps and pausing"
+  ],
+  "rejectedByCode": 0,
+  "heldByCode": 0,
+  "seconds": 18,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+    "url": "https://vercel.com/pricing",
+    "words": 2673,
+    "passages": 833,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:04:10.290Z",
+    "sha256": "97356dfe1f838b98893457f27636f3af44119dc977251981e28288f74d078e3d"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "Terms of Service | Vercel",
+    "url": "https://vercel.com/legal/terms",
+    "words": 8437,
+    "passages": 366,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:04:13.173Z",
+    "sha256": "5faf5543533a15f35fbe6a0f5ad7bcedb6338430b751a5876cc33494afb35095"
+   },
+   {
+    "id": "doc3",
+    "side": "binding",
+    "title": "Fair Use Guidelines | Vercel Documentation",
+    "url": "https://vercel.com/docs/limits/fair-use-guidelines",
+    "words": 1038,
+    "passages": 351,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:04:13.175Z",
+    "sha256": "cf38484d3d82503dd9b835611776a6771aafb7ccb998813c9069cb9dd655363c"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T17:04:10.564Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://vercel.com/pricing"
+    ],
+    "binding_pages": [],
+    "about_me": "I want to run my bakery's online shop on the free Hobby plan."
+   },
+   "answer": "doc1 = public document \"Vercel Pricing: Hobby, Pro, and Enterprise plans\" https://vercel.com/pricing (2673 words, 833 passages)\nLinks on it that may hold rules:\n- Learn about Spend Management Control your spending Set a limit, get alerts, and : https://vercel.com/docs/spend-management\n- Speed Insights: https://vercel.com/docs/speed-insights/limits-and-pricing\n- here: https://vercel.com/docs/limits\n- Fair Use Policy: https://vercel.com/docs/limits/fair-use-guidelines\n- hard spend limits: https://vercel.com/changelog/improved-hard-caps-for-spend-management\n- Privacy Policy: https://vercel.com/legal/privacy-notice\n- Terms of Service: https://vercel.com/legal/terms\n- Cookie Policy: https://vercel.com/legal/cookie-policy\n- DPA: https://vercel.com/legal/dpa\n- Acceptable Use Policy: https://vercel.com/legal/acceptable-use-policy\n- Legal (all documents): https://vercel.com/legal"
+  },
+  {
+   "at": "2026-12-22T17:04:13.182Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Hobby",
+     "commercial",
+     "free",
+     "non-commercial",
+     "business"
+    ]
+   },
+   "answer": "[doc1 #689] Our Hobby plan is free and a great way to get started. Pro is designed for professional developers [cut in this transcript]\n[doc1 #701] Yes! On top of your included credit on Pro, you can pay as you go, uncapped. If you have a free Ho [cut in this transcript]\n[doc1 #99] Hobby\n[doc1 #117] All Hobby features, plus:\n[doc1 #122] Team collaboration & free viewer seats\n[doc1 #124] Free custom domain\n[doc1 #126] Start a free trial\n[doc1 #578] Free\n[doc1 #680] Sign up for free\n[doc1 #681] Start a free Pro trial"
+  },
+  {
+   "at": "2026-12-22T17:04:13.303Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://vercel.com/legal/terms",
+    "side": "binding"
+   },
+   "answer": "doc2 = binding document \"Terms of Service | Vercel\" https://vercel.com/legal/terms (8437 words, 366 passages)\nLinks on it that may hold rules:\n- Legal: https://vercel.com/legal\n- Terms of Service: https://vercel.com/legal/terms\n- Enterprise Terms and Conditions: https://vercel.com/legal/enterprise-terms\n- Service Terms: https://vercel.com/legal/service-terms\n- API Terms: https://vercel.com/legal/api-terms\n- Professional Services Terms: https://vercel.com/legal/professional-services-terms\n- Support Terms: https://vercel.com/legal/support-terms\n- Enterprise Service Level Agreement: https://vercel.com/legal/sla\n- Data Processing Addendum: https://vercel.com/legal/dpa\n- Business Associate Agreement: https://vercel.com/legal/baa\n- DORA Addendum: https://vercel.com/legal/dora-addendum\n- Notices and License Information: https://vercel.com/legal/notices-and-license-information\n- Integrations Marketplace Agreement: https://vercel.com/legal/integrations-marketplace-agreement\n- Affiliate Marketing Terms: https://vercel.com/legal/affiliate-marketing-terms\n- Acceptable Use Policy: https://vercel.com/legal/acceptable-use-policy\n- Cookie Policy: https://vercel.com/legal/cookie-policy\n- DMCA Policy: https://vercel.com/legal/dmca-policy\n- Inactivity Policy: https://vercel.com/legal/inactivity-policy\n- Modern Slavery Act Statement: https://vercel.com/legal/modern-slavery-act\n- Open Source Notice: https://vercel.com/legal/open-source-notice\n- Privacy Notice: https://vercel.com/legal/privacy-notice\n- Trademark Policy: https://vercel.com/legal/trademark-policy\n- v0 Enterprise Addendum: https://vercel.com/legal/v0-enterprise-addendum\n- Transparency Report: https://vercel.com/legal/transparency\n- Job Applicant Privacy Notice: https://vercel.com/legal/job-applicant-privacy-notice"
+  },
+  {
+   "at": "2026-12-22T17:04:13.391Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://vercel.com/docs/limits/fair-use-guidelines",
+    "side": "binding"
+   },
+   "answer": "doc3 = binding document \"Fair Use Guidelines | Vercel Documentation\" https://vercel.com/docs/limits/fair-use-guidelines (1038 words, 351 passages)\nLinks on it that may hold rules:\n- Limits: https://vercel.com/docs/limits\n- Fair Use Guidelines: https://vercel.com/docs/limits/fair-use-guidelines\n- Image Optimization Transformations: https://vercel.com/docs/image-optimization/limits-and-pricing\n- Global Config limits: https://vercel.com/docs/global-config/global-config-limits\n- guide to paused accounts and deployments: https://vercel.com/docs/errors/deployment_paused\n- Terms of Service: https://vercel.com/legal/terms\n- Privacy Policy: https://vercel.com/legal/privacy-notice\n- Cookie Policy: https://vercel.com/legal/cookie-policy\n- DPA: https://vercel.com/legal/dpa\n- Acceptable Use Policy: https://vercel.com/legal/acceptable-use-policy\n- Legal (all documents): https://vercel.com/legal"
+  },
+  {
+   "at": "2026-12-22T17:04:16.692Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "Hobby",
+     "commercial",
+     "non-commercial",
+     "business",
+     "personal"
+    ]
+   },
+   "answer": "[doc2 #150, part of a longer passage] We offer a free Hobby plan at our sole discretion. The Hobby plan is sub [cut in this transcript]\n[doc2 #143] During the period for which you are authorized to use the Services, and subject to your compliance [cut in this transcript]\n[doc2 #185] Subject to the terms hereof, Vercel may, but is not required to, provide you with commercially rea [cut in this transcript]\n[doc2 #108] Business Associate Agreement\n[doc2 #138] If you are entering into this Agreement on behalf of a company, business or other legal entity, yo [cut in this transcript]\n[doc2 #147] In addition, if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content  [cut in this transcript]\n[doc2 #149] 4. Hobby Plan\n[doc2 #168, part of a longer passage] You shall configure Your Content, including any of your projects or depl [cut in this transcript]\n[doc2 #175] We will process the personal information in Your Content, Account Information, and System Data as  [cut in this transcript]\n[doc2 #177] When signing up for and using Vercel, you provide personal data to Vercel in connection with creat [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:04:16.694Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "Hobby",
+     "commercial",
+     "non-commercial",
+     "business",
+     "personal"
+    ]
+   },
+   "answer": "[doc3 #189] Hobby Included\n[doc3 #217] Vercel can pause a Hobby team that exceeds its included usage limits. In most cases, a Hobby team  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:04:24.361Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Our Hobby plan is free and a great way to get started.",
+    "binding_doc": "doc2",
+    "binding_quote": "You shall only use the Services under a Hobby plan for your personal or non-commercial use.",
+    "limit_words": [
+     "personal or non-commercial"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "my bakery's online shop",
+    "why": "The free Hobby plan cannot be used for your bakery's commercial online shop under Vercel's Terms of Service.",
+    "ask": "Can I use the Hobby plan for my bakery's online shop, or must I upgrade to Pro because the shop is commercial?"
+   },
+   "answer": "ACCEPTED as gap 1. Words starting with person: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:04:27.897Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "Hobby usage caps and pausing"
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T170410-7d71ac7e. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"my bakery's online shop\")\n- Public page: \"Our Hobby plan is free and a great way to get started.\" (https://vercel.com/pricing)\n- Binding text: \"You shall only use the Services under a Hobby plan for your personal or non-commercial use.\" (https://vercel.com/legal/terms)\n- Words on the public page starting with \"person\": 0\n- The free Hobby plan cannot be used for your bakery's commercial online shop under Vercel's Terms of Service.\n- Ask them: Can I use the Hobby plan for my bakery's online shop, or must I upgrade to Pro because the shop is commercial?\n\nCompared, no gap marked: Hobby usage caps and pausing.\n\nRead: https://vercel.com/pricing (2673 words, 2026-12-22T17:04Z); https://vercel.com/legal/terms (8437 words, 2026-12-22T17:04Z); https://vercel.com/docs/limits/fair-use-guidelines (1038 words, 2026-12-22T17:04Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

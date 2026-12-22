@@ -1,0 +1,218 @@
+{
+ "case": "surfshark",
+ "run": 1,
+ "message": "https://surfshark.com/pricing I got a prepaid card for Christmas and want to pay with it. If the VPN is slow I will ask for a refund.",
+ "at": "2026-12-22T17:01:10.174Z",
+ "seconds": 33,
+ "ok": true,
+ "model": "global.moonshotai.kimi-k3.1",
+ "usage": {
+  "usageReport": {
+   "state": "available"
+  },
+  "input": 42,
+  "output": 1710,
+  "cacheRead": 21866,
+  "cacheWrite": 3927,
+  "reasoningTokens": 464,
+  "total": 27545
+ },
+ "turns": 7,
+ "tools": {
+  "calls": 8,
+  "tools": [
+   "obelmark_start",
+   "obelmark_open",
+   "obelmark_search",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "foundExpected": true,
+ "markedAsAffecting": 1,
+ "replyMatchesReport": true,
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I got a prepaid card for Christmas and want to pay with it. If the VPN is slow I will ask for a refund.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "I got a prepaid card for Christmas and want to pay with it.",
+    "why": "The advertised 30-day money-back guarantee does not apply when you pay with a prepaid card, so slow VPN performance would not make that payment refundable under these terms.",
+    "ask": "Can you confirm that my prepaid-card payment is excluded from the advertised 30-day money-back guarantee, even if I request a refund because the VPN is slow?",
+    "limitWords": [
+     "prepaid cards",
+     "not refunded"
+    ],
+    "stems": [
+     "prepai",
+     "not re"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "30-day money-back guarantee",
+    "publicPassage": "30-day money-back guarantee",
+    "bindingDoc": "doc2",
+    "bindingQuote": "Payments made using prepaid cards or gift cards are not refunded.",
+    "bindingPassage": "Payments made using prepaid cards or gift cards are not refunded. For payments made in cryptocurrency, the equivalent amount in US Dollars is refunded in the same cryptocurrency (based on the rate of exchange at the moment of refund).",
+    "publicMentions": [],
+    "disclosedNote": ""
+   }
+  ],
+  "consistent": [
+   "General 30-day refund request window"
+  ],
+  "rejectedByCode": 0,
+  "heldByCode": 0,
+  "seconds": 15,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "How much does Surfshark cost? Check the pricing - Surfshark",
+    "url": "https://surfshark.com/pricing",
+    "words": 1811,
+    "passages": 316,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:01:22.148Z",
+    "sha256": "98a078f7d5e0a3d31faf77604d1009524cf6b623934f68a149bd57ad25f84e13"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "Surfshark Terms Of Service",
+    "url": "https://surfshark.com/terms-of-service",
+    "words": 7209,
+    "passages": 287,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:01:26.243Z",
+    "sha256": "ab6745ccfcba537e970365f357d5dee1a5728eed64b66c356efc0f3e3e8a7682"
+   },
+   {
+    "id": "doc3",
+    "side": "binding",
+    "title": "Subscription renewal prices - Surfshark",
+    "url": "https://surfshark.com/terms-of-service/pricing",
+    "words": 874,
+    "passages": 144,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:01:26.244Z",
+    "sha256": "6ec21222271207df47926c0b176dc7e0f2a8b668b320d21cc0e70693bcb70d41"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T17:01:23.452Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://surfshark.com/pricing"
+    ],
+    "binding_pages": [],
+    "about_me": "I got a prepaid card for Christmas and want to pay with it. If the VPN is slow I will ask for a refund."
+   },
+   "answer": "doc1 = public document \"How much does Surfshark cost? Check the pricing - Surfshark\" https://surfshark.com/pricing (1811 words, 316 passages)\nLinks on it that may hold rules:\n- renewal price.: https://surfshark.com/terms-of-service/pricing\n- Cookie policy: https://surfshark.com/cookie-policy\n- Privacy policy: https://surfshark.com/privacy\n- Terms of service: https://surfshark.com/terms-of-service"
+  },
+  {
+   "at": "2026-12-22T17:01:26.567Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://surfshark.com/terms-of-service",
+    "side": "binding"
+   },
+   "answer": "doc2 = binding document \"Surfshark Terms Of Service\" https://surfshark.com/terms-of-service (7209 words, 287 passages)\nLinks on it that may hold rules:\n- Skip to content: https://surfshark.com/terms-of-service\n- here: https://surfshark.com/terms-of-service/pricing\n- Cookie policy: https://surfshark.com/cookie-policy"
+  },
+  {
+   "at": "2026-12-22T17:01:26.579Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://surfshark.com/terms-of-service/pricing",
+    "side": "binding"
+   },
+   "answer": "doc3 = binding document \"Subscription renewal prices - Surfshark\" https://surfshark.com/terms-of-service/pricing (874 words, 144 passages)\nLinks on it that may hold rules:\n- Skip to content: https://surfshark.com/terms-of-service/pricing\n- Cookie policy: https://surfshark.com/cookie-policy\n- Privacy policy: https://surfshark.com/privacy\n- Terms of service: https://surfshark.com/terms-of-service"
+  },
+  {
+   "at": "2026-12-22T17:01:29.512Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "refund",
+     "money-back",
+     "prepaid",
+     "card",
+     "payment",
+     "slow",
+     "speed",
+     "guarantee"
+    ]
+   },
+   "answer": "[doc1 #42] 30-day money-back guarantee\n[doc1 #214] Free VPNs might sound like a good deal, but they often come with slower speeds, weaker security, t [cut in this transcript]\n[doc1 #168] Credit card leak alerts\n[doc1 #169] Monitor your credit card details and get notified if any of your information is leaked online.\n[doc1 #208] Changed your mind? No worries! If you decide our service isn’t for you, you can ask for a refund w [cut in this transcript]\n[doc1 #223] The statement that Surfshark is the best VPN for fast speeds is supported by various sources, incl [cut in this transcript]\n[doc1 #231] Is Surfshark a one-time payment?"
+  },
+  {
+   "at": "2026-12-22T17:01:29.514Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "refund",
+     "money-back",
+     "prepaid",
+     "card",
+     "payment",
+     "slow",
+     "speed",
+     "guarantee"
+    ]
+   },
+   "answer": "[doc2 #104] We can refund you on the basis of our 30-day money-back guarantee. Except if you signed up via res [cut in this transcript]\n[doc2 #106] Our 30-day money-back guarantee is designed to let you try the Service risk-free. Accordingly, it  [cut in this transcript]\n[doc2 #109] Payments made using prepaid cards or gift cards are not refunded. For payments made in cryptocurre [cut in this transcript]\n[doc2 #45] What is Surfshark payment, automatic renewal and refund policy?\n[doc2 #96] 4. What is Surfshark payment, automatic renewal and refund policy?\n[doc2 #100] Prior to the conclusion of your current subscription period, we may initiate a pre-authorization t [cut in this transcript]\n[doc2 #105] Your satisfaction with our Services is our main goal. If you choose not to use our paid Services a [cut in this transcript]\n[doc2 #180, part of a longer passage] SURFSHARK PROVIDES ITS WEBSITE AND SERVICES TO YOU ON AN “AS IS” AND “AS [cut in this transcript]\n[doc2 #201, part of a longer passage] h our Services for a fee or free of charge (as a Bundled Subscription) t [cut in this transcript]\n[doc2 #77] Thank you for visiting Surfshark! Please read the following information carefully. PLEASE PAY CLOSE [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:01:29.516Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "refund",
+     "prepaid",
+     "card",
+     "payment",
+     "renewal"
+    ]
+   },
+   "answer": "[doc3 #59] Card Payments: We prioritize the country where your card was issued (\"Card Country\"). For example,  [cut in this transcript]\n[doc3 #68] Currency: All renewal plans are charged in the same currency in which the first payment was made (u [cut in this transcript]\n[doc3 #42] Billing Practices, Currency Policy & Renewal Prices\n[doc3 #43] 1. How We Process Payments & Currencies\n[doc3 #44] At Surfshark, we strive to make payments as seamless as possible. While the prices on your order pa [cut in this transcript]\n[doc3 #45] We use currency optimization — we match your payment to a currency we support. This way, you’ll pay [cut in this transcript]\n[doc3 #47] We process payments in the following currencies based on your region:\n[doc3 #58] The currency you are charged in depends on the specific payment provider and the data available at  [cut in this transcript]\n[doc3 #61] Other Payment Methods: For most other methods, the charge currency is determined by your location ( [cut in this transcript]\n[doc3 #62] Please note: If your bank account or card is in a currency other than the one we support (e.g., you [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:01:33.785Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "30-day money-back guarantee",
+    "binding_doc": "doc2",
+    "binding_quote": "Payments made using prepaid cards or gift cards are not refunded.",
+    "limit_words": [
+     "prepaid cards",
+     "not refunded"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I got a prepaid card for Christmas and want to pay with it.",
+    "why": "The advertised 30-day money-back guarantee does not apply when you pay with a prepaid card, so slow VPN performance would not make that payment refundable under these terms.",
+    "ask": "Can you confirm that my prepaid-card payment is excluded from the advertised 30-day money-back guarantee, even if I request a refund because the VPN is slow?"
+   },
+   "answer": "ACCEPTED as gap 1. Words starting with prepai, not re: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:01:37.316Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "General 30-day refund request window"
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T170122-4a6d33a2. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"I got a prepaid card for Christmas and want to pay with it.\")\n- Public page: \"30-day money-back guarantee\" (https://surfshark.com/pricing)\n- Binding text: \"Payments made using prepaid cards or gift cards are not refunded.\" (https://surfshark.com/terms-of-service)\n- Words on the public page starting with \"prepai\", \"not re\": 0\n- The advertised 30-day money-back guarantee does not apply when you pay with a prepaid card, so slow VPN performance would not make that payment refundable under these terms.\n- Ask them: Can you confirm that my prepaid-card payment is excluded from the advertised 30-day money-back guarantee, even if I request a refund because the VPN is slow?\n\nCompared, no gap marked: General 30-day refund request window.\n\nRead: https://surfshark.com/pricing (1811 words, 2026-12-22T17:01Z); https://surfshark.com/terms-of-service (7209 words, 2026-12-22T17:01Z); https://surfshark.com/terms-of-service/pricing (874 words, 2026-12-22T17:01Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

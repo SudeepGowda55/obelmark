@@ -1,0 +1,659 @@
+{
+ "case": "dev-challenge",
+ "run": 2,
+ "message": "https://dev.to/challenges/openclaw-2026-12-16 I am an adult living in India. I will enter one main track alone, with a project I started on 22 December.",
+ "at": "2026-12-22T17:07:29.144Z",
+ "seconds": 98,
+ "ok": true,
+ "model": "global.moonshotai.kimi-k3.1",
+ "usage": {
+  "usageReport": {
+   "state": "available"
+  },
+  "input": 77,
+  "output": 8579,
+  "cacheRead": 102346,
+  "cacheWrite": 18606,
+  "reasoningTokens": 3138,
+  "total": 129608
+ },
+ "turns": 23,
+ "tools": {
+  "calls": 26,
+  "tools": [
+   "obelmark_start",
+   "obelmark_open",
+   "obelmark_search",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "foundExpected": true,
+ "markedAsAffecting": 5,
+ "replyMatchesReport": true,
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I am an adult living in India. I will enter one main track alone, with a project I started on 22 December.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "I will enter one main track alone, with a project I started on 22 December.",
+    "why": "Sharing an entry with the DEV community also gives the sponsor a perpetual, irrevocable promotional license that the public page does not describe.",
+    "ask": "Exactly which submitted materials are covered by the perpetual, irrevocable promotional license, and does it extend beyond the submission post to the linked source code?",
+    "limitWords": [
+     "perpetual",
+     "irrevocable"
+    ],
+    "stems": [
+     "perpet",
+     "irrevo"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "then share the demo and the thinking behind it with the DEV community",
+    "publicPassage": "The OpenClaw Challenge: Round 2 runs December 16 to December 23. Use OpenClaw to build an integration or workflow that solves a real problem, then share the demo and the thinking behind it with the DEV community. Pick the track your project fits best: All I Want for Clawmas, Workshop Wonders, or A Clawmas Miracle. Three Main Track winners share $5,000 in Requesty credits, plus an NVIDIA DGX Spark for the winner of the Sponsor Track.",
+    "bindingDoc": "doc3",
+    "bindingQuote": "However by submitting an Entry, Entrant grants Sponsor a non-exclusive, worldwide, royalty-free, sublicensable, perpetual and irrevocable right and license to use, reproduce, modify (solely for the purposes of transmission), distribute, publicly display, publicly perform, and transmit all or a portion of the Entry Materials in connection with the Contest, and for promotional purposes, including on and through third-party distribution channels selected by, but not affiliated with, Sponsor.",
+    "bindingPassage": "RIGHTS IN ENTRY MATERIALS GRANTED BY YOU. As between Entrant and Sponsor, Entrant retains all ownership of an Entry. However by submitting an Entry, Entrant grants Sponsor a non-exclusive, worldwide, royalty-free, sublicensable, perpetual and irrevocable right and license to use, reproduce, modify (solely for the purposes of transmission), distribute, publicly display, publicly perform, and transmit all or a portion of the Entry Materials in connection with the Contest, and for promotional purposes, including on and through third-party distribution channels selected by, but not affiliated with, Sponsor.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   },
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "I will enter one main track alone, with a project I started on 22 December.",
+    "why": "The public page mentions possible publicity paperwork for winners, but the binding rules make promotional consent apply to every participant.",
+    "ask": "Can an entrant opt out of the use of their name, photo, likeness, biography, or statements for advertising and promotional purposes without losing eligibility?",
+    "limitWords": [
+     "by participating"
+    ],
+    "stems": [
+     "by par"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "The winner may be required to sign and return an affidavit of eligibility and publicity/liability release",
+    "publicPassage": "The winner may be required to sign and return an affidavit of eligibility and publicity/liability release, and provide any additional tax filing information (such as a W-9, social security number or Federal Tax ID number) within seven (7) business days following the date of your first email notification.",
+    "bindingDoc": "doc3",
+    "bindingQuote": "Except where prohibited, by participating in the Contest, Entrant consents to the use of their name, photo and/or likeness, biographical information, and statements attributed to Entrant (if true) for advertising and promotional purposes, including without limitation, inclusion in Sponsor's newsletters, inclusion on the DEV Community Site, and syndication via Sponsor's social media channels, without additional compensation.",
+    "bindingPassage": "Publicity. Except where prohibited, by participating in the Contest, Entrant consents to the use of their name, photo and/or likeness, biographical information, and statements attributed to Entrant (if true) for advertising and promotional purposes, including without limitation, inclusion in Sponsor's newsletters, inclusion on the DEV Community Site, and syndication via Sponsor's social media channels, without additional compensation.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   },
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "I am an adult living in India.",
+    "why": "The advertised prize amounts do not mention that winners must bear any applicable taxes themselves.",
+    "ask": "For a winner living in India, what taxes, withholding, or tax documentation should be expected in connection with the Requesty credits?",
+    "limitWords": [
+     "taxes"
+    ],
+    "stems": [
+     "taxes"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "$1,000 in Requesty credits each, for three winners",
+    "publicPassage": "$1,000 in Requesty credits each, for three winners",
+    "bindingDoc": "doc3",
+    "bindingQuote": "Winners are solely responsible for any and all federal, state, provincial and local taxes, if any, that apply to prizes.",
+    "bindingPassage": "The odds of winning a prize depends on the total number of eligible entries received and the skill of the entrants. If the actual value of the prize is less than the stated ARV, the difference will not be awarded. No substitution of a prize is permitted, except at the sole option of Sponsor for a prize of equal or greater value. Winners are solely responsible for any and all federal, state, provincial and local taxes, if any, that apply to prizes.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   },
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "I will enter one main track alone, with a project I started on 22 December.",
+    "why": "The public page presents three main-track winners as definite, while the contest rules allow the judges to award fewer prizes.",
+    "ask": "Are all three main-track prizes and the Best Overall prize guaranteed to be awarded, or can the judges leave any of them unawarded?",
+    "limitWords": [
+     "up to"
+    ],
+    "stems": [
+     "up to"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Three Main Track winners share $5,000 in Requesty credits",
+    "publicPassage": "The OpenClaw Challenge: Round 2 runs December 16 to December 23. Use OpenClaw to build an integration or workflow that solves a real problem, then share the demo and the thinking behind it with the DEV community. Pick the track your project fits best: All I Want for Clawmas, Workshop Wonders, or A Clawmas Miracle. Three Main Track winners share $5,000 in Requesty credits, plus an NVIDIA DGX Spark for the winner of the Sponsor Track.",
+    "bindingDoc": "doc2",
+    "bindingQuote": "Judges will award up to four winners: one winner in each of the three tracks and one winner of the North Pole Security Award.",
+    "bindingPassage": "Judges will award up to four winners: one winner in each of the three tracks and one winner of the North Pole Security Award. Judges will also select one of the three track winners as the best overall winner. Winners will be selected based on the following criteria:",
+    "publicMentions": [
+     "Yes, you can work on teams of up to four people."
+    ],
+    "disclosedNote": "The public page's other use of “up to” concerns the four-person team-size limit and says nothing about whether the advertised prizes must all be awarded."
+   },
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "I will enter one main track alone, with a project I started on 22 December.",
+    "why": "The public page states fixed credit amounts, but the general rules say no difference will be paid if a prize's actual value is lower than its stated value.",
+    "ask": "Will the Best Overall winner receive the full additional $2,000 Requesty credit balance, and does the no-difference clause have any practical effect on that credit amount?",
+    "limitWords": [
+     "actual value"
+    ],
+    "stems": [
+     "actual"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "An additional $2,000 in Requesty credits for one of the three track winners",
+    "publicPassage": "An additional $2,000 in Requesty credits for one of the three track winners",
+    "bindingDoc": "doc3",
+    "bindingQuote": "If the actual value of the prize is less than the stated ARV, the difference will not be awarded.",
+    "bindingPassage": "The odds of winning a prize depends on the total number of eligible entries received and the skill of the entrants. If the actual value of the prize is less than the stated ARV, the difference will not be awarded. No substitution of a prize is permitted, except at the sole option of Sponsor for a prize of equal or greater value. Winners are solely responsible for any and all federal, state, provincial and local taxes, if any, that apply to prizes.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   }
+  ],
+  "consistent": [
+   "India is not excluded from the three main tracks or Best Overall; general eligibility conditions still apply.",
+   "The public page already lists the North Pole Security countries, and India is not included, so you cannot win that award.",
+   "A project started on 22 December fits the 16–23 December entry-period development requirement.",
+   "Entering alone and naming one main track matches the contest format.",
+   "The one-entry-per-participant limit is already stated publicly.",
+   "The seven-business-day winner paperwork and tax-information deadline is already stated publicly."
+  ],
+  "rejectedByCode": 1,
+  "heldByCode": 1,
+  "seconds": 65,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "OpenClaw Challenge: Round 2 - DEV Challenge - DEV Community",
+    "url": "https://dev.to/challenges/openclaw-2026-12-16",
+    "words": 2150,
+    "passages": 162,
+    "searches": 5,
+    "fetchedAt": "2026-12-22T17:07:50.469Z",
+    "sha256": "b91bfb255b5d4443d2d37a8097cdc7e778c3479899aa1856a5267416d57b07ea"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "OpenClaw Challenge: Round 2 Contest Rules - DEV Community",
+    "url": "https://dev.to/page/openclaw-2026-12-16-contest-rules",
+    "words": 1476,
+    "passages": 78,
+    "searches": 5,
+    "fetchedAt": "2026-12-22T17:07:57.376Z",
+    "sha256": "e9f99f1d534af3482878f5a109c4292a6d692a46e281e69163c7012e6a552ebe"
+   },
+   {
+    "id": "doc3",
+    "side": "binding",
+    "title": "Official Challenges and Hackathon Rules - DEV Community",
+    "url": "https://dev.to/page/official-hackathon-rules",
+    "words": 2681,
+    "passages": 56,
+    "searches": 5,
+    "fetchedAt": "2026-12-22T17:07:57.376Z",
+    "sha256": "5bea2475726eafcd920423bdb94b093e3efe00d9df1650ed459e3fe1075f2175"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T17:07:50.568Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://dev.to/challenges/openclaw-2026-12-16"
+    ],
+    "binding_pages": [],
+    "about_me": "I am an adult living in India. I will enter one main track alone, with a project I started on 22 December."
+   },
+   "answer": "doc1 = public document \"OpenClaw Challenge: Round 2 - DEV Challenge - DEV Community\" https://dev.to/challenges/openclaw-2026-12-16 (2150 words, 162 passages)\nLinks on it that may hold rules:\n- OpenShell guide: https://docs.openclaw.ai/gateway/openshell\n- official rules: https://dev.to/page/official-hackathon-rules\n- OpenClaw Challenge: Round 2 Contest Rules: https://dev.to/page/openclaw-2026-12-16-contest-rules\n- Privacy Policy: https://dev.to/privacy\n- Terms of Use: https://dev.to/terms"
+  },
+  {
+   "at": "2026-12-22T17:07:57.447Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://dev.to/page/openclaw-2026-12-16-contest-rules",
+    "side": "binding"
+   },
+   "answer": "doc2 = binding document \"OpenClaw Challenge: Round 2 Contest Rules - DEV Community\" https://dev.to/page/openclaw-2026-12-16-contest-rules (1476 words, 78 passages)\nLinks on it that may hold rules:\n- Skip to content: https://dev.to/page/openclaw-2026-12-16-contest-rules\n- here: https://dev.to/page/official-hackathon-rules\n- OpenShell guide: https://docs.openclaw.ai/gateway/openshell\n- Privacy Policy: https://dev.to/privacy\n- Terms of Use: https://dev.to/terms"
+  },
+  {
+   "at": "2026-12-22T17:07:57.448Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://dev.to/page/official-hackathon-rules",
+    "side": "binding"
+   },
+   "answer": "doc3 = binding document \"Official Challenges and Hackathon Rules - DEV Community\" https://dev.to/page/official-hackathon-rules (2681 words, 56 passages)\nLinks on it that may hold rules:\n- Skip to content: https://dev.to/page/official-hackathon-rules\n- Privacy Policy: https://dev.to/privacy\n- Terms of Use: https://dev.to/terms"
+  },
+  {
+   "at": "2026-12-22T17:08:00.446Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "eligib",
+     "prize",
+     "winner",
+     "submission",
+     "project",
+     "team",
+     "track",
+     "started",
+     "deadline",
+     "one"
+    ]
+   },
+   "answer": "[doc1 #126] Yes. Every entry is judged in the one main track it names. Best Overall goes to one of the three t [cut in this transcript]\n[doc1 #64] Each project can enter one main track and any eligible project can qualify for the Sponsor Track.\n[doc1 #90] A Clawmas Miracle: the ambitious, experimental, \"how did you even do that\" project. Tell us which t [cut in this transcript]\n[doc1 #12] The OpenClaw Challenge: Round 2 runs December 16 to December 23. Use OpenClaw to build an integrati [cut in this transcript]\n[doc1 #43] Any eligible entry can also win the DGX Spark on top of a track or best overall prize. The North Po [cut in this transcript]\n[doc1 #55] An additional $2,000 in Requesty credits for one of the three track winners\n[doc1 #87] Three tracks, and you enter one per project:\n[doc1 #92] Best Implementation of NVIDIA OpenShell is a separate award for a workflow that uses OpenShell to c [cut in this transcript]\n[doc1 #103] If you collaborate with anyone, you'll need to list their DEV handles in your submission post so w [cut in this transcript]\n[doc1 #117] Anything deemed to be plagiarism will not be eligible for prizes. Incidental plagiarism may simply [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:00.449Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "eligib",
+     "India",
+     "prize",
+     "tax",
+     "team",
+     "track",
+     "start",
+     "submission",
+     "license",
+     "one"
+    ]
+   },
+   "answer": "[doc2 #13] Eligibility: Participants must be 18 years of age or older. Team submissions are allowed; a team ma [cut in this transcript]\n[doc2 #35] The best overall prize is awarded to one of the three track winners, in addition to its track prize [cut in this transcript]\n[doc2 #14, part of a longer passage] North Pole Security Award Eligibility: The North Pole Security award is o [cut in this transcript]\n[doc2 #22] One main track named in the submission template: All I Want for Clawmas, Workshop Wonders, or A Cla [cut in this transcript]\n[doc2 #31] Prize Categories: Every Entry is judged in the one main track it names. Tracks are:\n[doc2 #49] Best Overall Winner (1): one of the three track winners, selected by the judges, who will receive,  [cut in this transcript]\n[doc2 #55] In total there are up to four winners and $5,000 in Requesty credits, plus the NVIDIA DGX Spark. Th [cut in this transcript]\n[doc2 #18] You may submit one (1) Entry during the Entry Period. Each participant may be part of only one Entr [cut in this transcript]\n[doc2 #29] North Pole Security Award: One optional award, separate from the three tracks.\n[doc2 #30, part of a longer passage] North Pole Security: Best Implementation of NVIDIA OpenShell. Entrants op [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:00.451Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "eligib",
+     "India",
+     "prize",
+     "tax",
+     "team",
+     "track",
+     "start",
+     "submission",
+     "license",
+     "disqual"
+    ]
+   },
+   "answer": "[doc3 #12] Note regarding team participation: Any individual that is part of a team understands and agrees tha [cut in this transcript]\n[doc3 #24, part of a longer passage] Notification of Winner. The winner of the Contest will be notified by ema [cut in this transcript]\n[doc3 #23] The odds of winning a prize depends on the total number of eligible entries received and the skill  [cut in this transcript]\n[doc3 #11, part of a longer passage] Agreement to Official Rules. By entering or participating in the Contest, [cut in this transcript]\n[doc3 #13, part of a longer passage] ELIGIBILITY. The Contest is a skill-based contest open to individuals who [cut in this transcript]\n[doc3 #17, part of a longer passage]  other proprietary or intellectual property rights, or rights of publicit [cut in this transcript]\n[doc3 #18, part of a longer passage] b. Entries that do not meet the requirements set forth in these Official  [cut in this transcript]\n[doc3 #19] c. Sponsor's servers and clock will be deemed the official clock for the Contest and Entrant's proo [cut in this transcript]\n[doc3 #20] RIGHTS IN ENTRY MATERIALS GRANTED BY YOU. As between Entrant and Sponsor, Entrant retains all owner [cut in this transcript]\n[doc3 #22] PRIZE. The prizes to be awarded from the Contest are as provided on the applicable Contest Announce [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:07.078Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "FAQ",
+     "countries",
+     "India",
+     "multiple",
+     "submit",
+     "fresh",
+     "existing",
+     "Requesty",
+     "credits",
+     "tax"
+    ]
+   },
+   "answer": "[doc1 #43] Any eligible entry can also win the DGX Spark on top of a track or best overall prize. The North Po [cut in this transcript]\n[doc1 #12] The OpenClaw Challenge: Round 2 runs December 16 to December 23. Use OpenClaw to build an integrati [cut in this transcript]\n[doc1 #51] $1,000 in Requesty credits each, for three winners\n[doc1 #55] An additional $2,000 in Requesty credits for one of the three track winners\n[doc1 #68] Please review our judging criteria, rules, guidelines, and FAQ page before submitting so you unders [cut in this transcript]\n[doc1 #126] Yes. Every entry is judged in the one main track it names. Best Overall goes to one of the three t [cut in this transcript]\n[doc1 #135] What can I do with Requesty credits?\n[doc1 #136] Winners can use their Requesty credits to run models from providers like OpenAI, Anthropic and Goo [cut in this transcript]\n[doc1 #67] Each participant may submit one entry. Teams are allowed, and participants must be 18 or older.\n[doc1 #82] Can I submit more than once?"
+  },
+  {
+   "at": "2026-12-22T17:08:07.085Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "Entry Period",
+     "December",
+     "Requesty",
+     "ARV",
+     "shipping",
+     "affidavit",
+     "release",
+     "license",
+     "residents",
+     "employee"
+    ]
+   },
+   "answer": "[doc2 #12] Entry Period: The Contest begins on December 16, 2026 at 12:00 PM PST and ends on December 23, 2026 [cut in this transcript]\n[doc2 #14, part of a longer passage] North Pole Security Award Eligibility: The North Pole Security award is o [cut in this transcript]\n[doc2 #15] How to Enter: All entries must be submitted no later than the end of the Entry Period. You may ente [cut in this transcript]\n[doc2 #18] You may submit one (1) Entry during the Entry Period. Each participant may be part of only one Entr [cut in this transcript]\n[doc2 #30, part of a longer passage] outside its approved permissions, and the required demo video must show O [cut in this transcript]\n[doc2 #46] $1,000 in Requesty credits\n[doc2 #50] An additional $2,000 in Requesty credits\n[doc2 #55] In total there are up to four winners and $5,000 in Requesty credits, plus the NVIDIA DGX Spark. Th [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:07.091Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "Entry Period",
+     "DEV Member",
+     "publicity",
+     "perpetual",
+     "irrevocable",
+     "employer",
+     "costs",
+     "warranty",
+     "winner"
+    ]
+   },
+   "answer": "[doc3 #13, part of a longer passage]  at least age eighteen (18) or older or are the legal age of majority in  [cut in this transcript]\n[doc3 #17, part of a longer passage] ry Materials\") do not infringe or misappropriate or violate a third party [cut in this transcript]\n[doc3 #18, part of a longer passage] b. Entries that do not meet the requirements set forth in these Official  [cut in this transcript]\n[doc3 #20] RIGHTS IN ENTRY MATERIALS GRANTED BY YOU. As between Entrant and Sponsor, Entrant retains all owner [cut in this transcript]\n[doc3 #24, part of a longer passage] Notification of Winner. The winner of the Contest will be notified by ema [cut in this transcript]\n[doc3 #14] As used in these Official Rules, \"DEV Community Site\" means Sponsor's social media network for prog [cut in this transcript]\n[doc3 #15] HOW TO ENTER. All entries must be submitted no later than the end of the Entry Period. You may ente [cut in this transcript]\n[doc3 #21] JUDGING AND SELECTION OF A WINNER. All qualified entries will be judged by a panel of judges as sel [cut in this transcript]\n[doc3 #23] The odds of winning a prize depends on the total number of eligible entries received and the skill  [cut in this transcript]\n[doc3 #26, part of a longer passage] All prizes are granted without warranty of any kind from Sponsor, express [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:13.258Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Australia",
+     "residents",
+     "North Pole",
+     "ownership",
+     "license",
+     "promotional",
+     "affidavit",
+     "forfeit",
+     "warranty"
+    ]
+   },
+   "answer": "[doc1 #94] The North Pole Security award is open to legal residents of Australia, Austria, Belgium, Canada (ex [cut in this transcript]\n[doc1 #43] Any eligible entry can also win the DGX Spark on top of a track or best overall prize. The North Po [cut in this transcript]\n[doc1 #41] 🛡️ North Pole Security Award\n[doc1 #58] North Pole Security: Best Implementation of NVIDIA OpenShell\n[doc1 #65] Every entry needs a short demo video, and an entry for the North Pole Security award needs that vid [cut in this transcript]\n[doc1 #91] What is the North Pole Security award?\n[doc1 #92] Best Implementation of NVIDIA OpenShell is a separate award for a workflow that uses OpenShell to c [cut in this transcript]\n[doc1 #93] Who is eligible for the North Pole Security award?\n[doc1 #126] Yes. Every entry is judged in the one main track it names. Best Overall goes to one of the three t [cut in this transcript]\n[doc1 #138] The winner may be required to sign and return an affidavit of eligibility and publicity/liability  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:13.260Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "ownership",
+     "promotional",
+     "affidavit",
+     "forfeit",
+     "warranty",
+     "costs",
+     "taxes",
+     "actual value"
+    ]
+   },
+   "answer": "[doc2 #10] Sponsor does not claim ownership rights in your Entry. The Official Rules describe the rights you g [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:13.265Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "India",
+     "sanction",
+     "restricted",
+     "export",
+     "publicity",
+     "seven",
+     "forfeiture",
+     "sublicensable"
+    ]
+   },
+   "answer": "[doc3 #24, part of a longer passage] test will be notified by email within ten (10) business days of the winne [cut in this transcript]\n[doc3 #13, part of a longer passage] count and Internet access throughout the Entry Period. Residents of, or a [cut in this transcript]\n[doc3 #17, part of a longer passage] ry Materials\") do not infringe or misappropriate or violate a third party [cut in this transcript]\n[doc3 #20] RIGHTS IN ENTRY MATERIALS GRANTED BY YOU. As between Entrant and Sponsor, Entrant retains all owner [cut in this transcript]\n[doc3 #31] Publicity. Except where prohibited, by participating in the Contest, Entrant consents to the use of [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:17.505Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "rights",
+     "own",
+     "license",
+     "taxes",
+     "responsible",
+     "warranty",
+     "publicity",
+     "compensation",
+     "value",
+     "substitution"
+    ]
+   },
+   "answer": "[doc1 #25] OpenClaw is a free, open-source AI assistant you can run on your own computer. It connects to chat  [cut in this transcript]\n[doc1 #83] No, each participant may be part of only one entry, whether submitted on their own or as a team. Th [cut in this transcript]\n[doc1 #100] Yes. OpenClaw is free to run on your own computer, with no OpenClaw subscription, and entrants can [cut in this transcript]\n[doc1 #138] The winner may be required to sign and return an affidavit of eligibility and publicity/liability  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:17.510Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "RIGHTS IN ENTRY",
+     "retains all ownership",
+     "publicity.",
+     "Winners are solely",
+     "without warranty",
+     "No substitution"
+    ]
+   },
+   "answer": "[doc3 #20] RIGHTS IN ENTRY MATERIALS GRANTED BY YOU. As between Entrant and Sponsor, Entrant retains all owner [cut in this transcript]\n[doc3 #23] The odds of winning a prize depends on the total number of eligible entries received and the skill  [cut in this transcript]\n[doc3 #26, part of a longer passage] All prizes are granted without warranty of any kind from Sponsor, express [cut in this transcript]\n[doc3 #31] Publicity. Except where prohibited, by participating in the Contest, Entrant consents to the use of [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:17.514Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "Sponsor does not claim ownership",
+     "Official Rules describe",
+     "main tracks",
+     "best overall prize",
+     "eligible participants"
+    ]
+   },
+   "answer": "[doc2 #14, part of a longer passage] , Turkey, United Kingdom, and the United States of America (excluding Pue [cut in this transcript]\n[doc2 #10] Sponsor does not claim ownership rights in your Entry. The Official Rules describe the rights you g [cut in this transcript]\n[doc2 #35] The best overall prize is awarded to one of the three track winners, in addition to its track prize [cut in this transcript]\n[doc2 #55] In total there are up to four winners and $5,000 in Requesty credits, plus the NVIDIA DGX Spark. Th [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:26.121Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "release",
+     "indemn",
+     "governing",
+     "dispute",
+     "arbitr",
+     "privacy",
+     "limitation",
+     "damages",
+     "law"
+    ]
+   },
+   "answer": "[doc3 #28, part of a longer passage] INDEMNIFICATION. By participating in the Contest, Entrant agrees to relea [cut in this transcript]\n[doc3 #17, part of a longer passage] ) do not infringe or misappropriate or violate a third party's patent, co [cut in this transcript]\n[doc3 #24, part of a longer passage] d by email within ten (10) business days of the winner's selection. The w [cut in this transcript]\n[doc3 #27, part of a longer passage] IN NO EVENT WILL SPONSOR BE LIABLE TO ENTRANT FOR ANY SPECIAL, INCIDENTAL [cut in this transcript]\n[doc3 #29, part of a longer passage] e Contest is not capable of running as planned by reason of the occurrenc [cut in this transcript]\n[doc3 #32] Governing Law and Choice of Forum. These Official Rules are governed by the law of the State of Cal [cut in this transcript]\n[doc3 #13, part of a longer passage]  the date of entry, that are DEV Members (defined below), and have an act [cut in this transcript]\n[doc3 #25] Disclaimers; Limitation of Liability.\n[doc3 #26, part of a longer passage] All prizes are granted without warranty of any kind from Sponsor, express [cut in this transcript]\n[doc3 #31] Publicity. Except where prohibited, by participating in the Contest, Entrant consents to the use of [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:08:26.122Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "privacy",
+     "law",
+     "damages",
+     "release",
+     "dispute",
+     "indemn",
+     "publicity",
+     "ownership"
+    ]
+   },
+   "answer": "[doc1 #138] The winner may be required to sign and return an affidavit of eligibility and publicity/liability  [cut in this transcript]\n[doc1 #140] NO PURCHASE NECESSARY. Open only to 18+. Contest entry period ends December 23, 2026 at 11:59 PM P [cut in this transcript]\n[doc1 #156] Privacy Policy"
+  },
+  {
+   "at": "2026-12-22T17:08:26.132Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "Judging",
+     "criteria",
+     "video",
+     "template",
+     "MIT",
+     "open source",
+     "repository",
+     "submission"
+    ]
+   },
+   "answer": "[doc2 #36] Judging Criteria: All qualified entries will be judged by a panel as selected by Sponsor as set for [cut in this transcript]\n[doc2 #30, part of a longer passage] North Pole Security: Best Implementation of NVIDIA OpenShell. Entrants op [cut in this transcript]\n[doc2 #21] A published submission post on DEV that uses the submission template and unique challenge tag (#ope [cut in this transcript]\n[doc2 #22] One main track named in the submission template: All I Want for Clawmas, Workshop Wonders, or A Cla [cut in this transcript]\n[doc2 #13] Eligibility: Participants must be 18 years of age or older. Team submissions are allowed; a team ma [cut in this transcript]\n[doc2 #24] A short demo video showing the workflow running with mock data or in a sandbox, and an explanation  [cut in this transcript]\n[doc2 #25] A link to a public code repository or a shareable skill posted to ClawHub, with enough detail for a [cut in this transcript]\n[doc2 #26] A disclosure of any model provider, third-party code, pre-existing work, and any required paid serv [cut in this transcript]\n[doc2 #37] Judges will award up to four winners: one winner in each of the three tracks and one winner of the  [cut in this transcript]\n[doc2 #62] Videos"
+  },
+  {
+   "at": "2026-12-22T17:08:37.943Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Three Main Track winners share $5,000 in Requesty credits",
+    "binding_doc": "doc2",
+    "binding_quote": "Judges will award up to four winners: one winner in each of the three tracks and one winner of the North Pole Security Award.",
+    "limit_words": [
+     "up to"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I will enter one main track alone, with a project I started on 22 December.",
+    "why": "The public page presents three main-track winners as definite, while the contest rules allow the judges to award fewer prizes.",
+    "ask": "Are all three main-track prizes and the Best Overall prize guaranteed to be awarded, or can the judges leave any of them unawarded?"
+   },
+   "answer": "HOLD: both quotes are real, but doc1 does mention up to:\n- Yes, you can work on teams of up to four people.\nIf that already tells the reader about the limit, drop this gap. If it does not, call again with disclosed_note."
+  },
+  {
+   "at": "2026-12-22T17:08:37.946Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "then share the demo and the thinking behind it with the DEV community",
+    "binding_doc": "doc3",
+    "binding_quote": "However by submitting an Entry, Entrant grants Sponsor a non-exclusive, worldwide, royalty-free, sublicensable, perpetual and irrevocable right and license to use, reproduce, modify (solely for the purposes of transmission), distribute, publicly display, publicly perform, and transmit all or a portion of the Entry Materials in connection with the Contest, and for promotional purposes, including on and through third-party distribution channels selected by, but not affiliated with, Sponsor.",
+    "limit_words": [
+     "perpetual",
+     "irrevocable"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I will enter one main track alone, with a project I started on 22 December.",
+    "why": "Sharing an entry with the DEV community also gives the sponsor a perpetual, irrevocable promotional license that the public page does not describe.",
+    "ask": "Exactly which submitted materials are covered by the perpetual, irrevocable promotional license, and does it extend beyond the submission post to the linked source code?"
+   },
+   "answer": "ACCEPTED as gap 1. Words starting with perpet, irrevo: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:08:37.948Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "The winner may be required to sign and return an affidavit of eligibility and publicity/liability release",
+    "binding_doc": "doc3",
+    "binding_quote": "Except where prohibited, by participating in the Contest, Entrant consents to the use of their name, photo and/or likeness, biographical information, and statements attributed to Entrant (if true) for advertising and promotional purposes, including without limitation, inclusion in Sponsor's newsletters, inclusion on the DEV Community Site, and syndication via Sponsor's social media channels, without additional compensation.",
+    "limit_words": [
+     "by participating"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I will enter one main track alone, with a project I started on 22 December.",
+    "why": "The public page mentions possible publicity paperwork for winners, but the binding rules make promotional consent apply to every participant.",
+    "ask": "Can an entrant opt out of the use of their name, photo, likeness, biography, or statements for advertising and promotional purposes without losing eligibility?"
+   },
+   "answer": "ACCEPTED as gap 2. Words starting with by par: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:08:37.949Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "$1,000 in Requesty credits each, for three winners",
+    "binding_doc": "doc3",
+    "binding_quote": "Winners are solely responsible for any and all federal, state, provincial and local taxes, if any, that apply to prizes.",
+    "limit_words": [
+     "taxes"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I am an adult living in India.",
+    "why": "The advertised prize amounts do not mention that winners must bear any applicable taxes themselves.",
+    "ask": "For a winner living in India, what taxes, withholding, or tax documentation should be expected in connection with the Requesty credits?"
+   },
+   "answer": "ACCEPTED as gap 3. Words starting with taxes: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:08:37.949Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "$1,000 in Requesty credits each, for three winners",
+    "binding_doc": "doc3",
+    "binding_quote": "If the actual value of the prize is less than the stated ARV, the difference will not be awarded.",
+    "limit_words": [
+     "actual value"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I will enter one main track alone, with a project I started on 22 December.",
+    "why": "The public page states fixed credit amounts, but the general rules say no difference will be paid if a prize's actual value is lower than its stated value.",
+    "ask": "Will each main-track winner receive a full $1,000 Requesty credit balance, and does the no-difference clause have any practical effect on that credit amount?"
+   },
+   "answer": "REJECTED: That pair of passages is already marked."
+  },
+  {
+   "at": "2026-12-22T17:08:45.954Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Three Main Track winners share $5,000 in Requesty credits",
+    "binding_doc": "doc2",
+    "binding_quote": "Judges will award up to four winners: one winner in each of the three tracks and one winner of the North Pole Security Award.",
+    "limit_words": [
+     "up to"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I will enter one main track alone, with a project I started on 22 December.",
+    "why": "The public page presents three main-track winners as definite, while the contest rules allow the judges to award fewer prizes.",
+    "ask": "Are all three main-track prizes and the Best Overall prize guaranteed to be awarded, or can the judges leave any of them unawarded?",
+    "disclosed_note": "The public page's other use of “up to” concerns the four-person team-size limit and says nothing about whether the advertised prizes must all be awarded."
+   },
+   "answer": "ACCEPTED as gap 4. The report will show those passages too."
+  },
+  {
+   "at": "2026-12-22T17:08:45.956Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "An additional $2,000 in Requesty credits for one of the three track winners",
+    "binding_doc": "doc3",
+    "binding_quote": "If the actual value of the prize is less than the stated ARV, the difference will not be awarded.",
+    "limit_words": [
+     "actual value"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I will enter one main track alone, with a project I started on 22 December.",
+    "why": "The public page states fixed credit amounts, but the general rules say no difference will be paid if a prize's actual value is lower than its stated value.",
+    "ask": "Will the Best Overall winner receive the full additional $2,000 Requesty credit balance, and does the no-difference clause have any practical effect on that credit amount?",
+    "disclosed_note": ""
+   },
+   "answer": "ACCEPTED as gap 5. Words starting with actual: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:08:55.429Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "India is not excluded from the three main tracks or Best Overall; general eligibility conditions still apply.",
+     "The public page already lists the North Pole Security countries, and India is not included, so you cannot win that award.",
+     "A project started on 22 December fits the 16–23 December entry-period development requirement.",
+     "Entering alone and naming one main track matches the contest format.",
+     "The one-entry-per-participant limit is already stated publicly.",
+     "The seven-business-day winner paperwork and tax-information deadline is already stated publicly."
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T170750-01043806. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"I will enter one main track alone, with a project I started on 22 December.\")\n- Public page: \"then share the demo and the thinking behind it with the DEV community\" (https://dev.to/challenges/openclaw-2026-12-16)\n- Binding text: \"However by submitting an Entry, Entrant grants Sponsor a non-exclusive, worldwide, royalty-free, sublicensable, perpetual and irrevocable right and license to use, reproduce, modify (solely for the purposes of transmission), distribute, publicly display, publicly perform, and transmit all or a portion of the Entry Materials in connection with the Contest, and for promotional purposes, including on and through third-party distribution channels selected by, but not affiliated with, Sponsor.\" (https://dev.to/page/official-hackathon-rules)\n- Words on the public page starting with \"perpet\", \"irrevo\": 0\n- Sharing an entry with the DEV community also gives the sponsor a perpetual, irrevocable promotional license that the public page does not describe.\n- Ask them: Exactly which submitted materials are covered by the perpetual, irrevocable promotional license, and does it extend beyond the submission post to the linked source code?\n\n**† 2. The terms narrow this** (affects you: yes, you said \"I will enter one main track alone, with a project I started on 22 December.\")\n- Public page: \"The winner may be required to sign and return an affidavit of eligibility and publicity/liability release\" (https://dev.to/challenges/openclaw-2026-12-16)\n- Binding text: \"Except where prohibited, by participating in the Contest, Entrant consents to the use of their name, photo and/or likeness, biographical information, and statements attributed to Entrant (if true) for advertising and promotional purposes, including without limitation, inclusion in Sponsor's newsletters, inclusion on the DEV Community Site, and syndication via Sponsor's social media channels, without additional compensation.\" (https://dev.to/page/official-hackathon-rules)\n- Words on the public page starting with \"by par\": 0\n- The public page mentions possible publicity paperwork for winners, but the binding rules make promotional consent apply to every participant.\n- Ask them: Can an entrant opt out of the use of their name, photo, likeness, biography, or statements for advertising and promotional purposes without losing eligibility?\n\n**† 3. The terms narrow this** (affects you: yes, you said \"I am an adult living in India.\")\n- Public page: \"$1,000 in Requesty credits each, for three winners\" (https://dev.to/challenges/openclaw-2026-12-16)\n- Binding text: \"Winners are solely responsible for any and all federal, state, provincial and local taxes, if any, that apply to prizes.\" (https://dev.to/page/official-hackathon-rules)\n- Words on the public page starting with \"taxes\": 0\n- The advertised prize amounts do not mention that winners must bear any applicable taxes themselves.\n- Ask them: For a winner living in India, what taxes, withholding, or tax documentation should be expected in connection with the Requesty credits?\n\n**† 4. The terms narrow this** (affects you: yes, you said \"I will enter one main track alone, with a project I started on 22 December.\")\n- Public page: \"Three Main Track winners share $5,000 in Requesty credits\" (https://dev.to/challenges/openclaw-2026-12-16)\n- Binding text: \"Judges will award up to four winners: one winner in each of the three tracks and one winner of the North Pole Security Award.\" (https://dev.to/page/openclaw-2026-12-16-contest-rules)\n- The public page does mention \"up to…\": \"Yes, you can work on teams of up to four people.\"\n- The public page presents three main-track winners as definite, while the contest rules allow the judges to award fewer prizes.\n- Ask them: Are all three main-track prizes and the Best Overall prize guaranteed to be awarded, or can the judges leave any of them unawarded?\n\n**† 5. The terms narrow this** (affects you: yes, you said \"I will enter one main track alone, with a project I started on 22 December.\")\n- Public page: \"An additional $2,000 in Requesty credits for one of the three track winners\" (https://dev.to/challenges/openclaw-2026-12-16)\n- Binding text: \"If the actual value of the prize is less than the stated ARV, the difference will not be awarded.\" (https://dev.to/page/official-hackathon-rules)\n- Words on the public page starting with \"actual\": 0\n- The public page states fixed credit amounts, but the general rules say no difference will be paid if a prize's actual value is lower than its stated value.\n- Ask them: Will the Best Overall winner receive the full additional $2,000 Requesty credit balance, and does the no-difference clause have any practical effect on that credit amount?\n\nCompared, no gap marked: India is not excluded from the three main tracks or Best Overall; general eligibility conditions still apply.; The public page already lists the North Pole Security countries, and India is not included, so you cannot win that award.; A project started on 22 December fits the 16–23 December entry-period development requirement.; Entering alone and naming one main track matches the contest format.; The one-entry-per-participant limit is already stated publicly.; The seven-business-day winner paperwork and tax-information deadline is already stated publicly..\n\nRead: https://dev.to/challenges/openclaw-2026-12-16 (2150 words, 2026-12-22T17:07Z); https://dev.to/page/openclaw-2026-12-16-contest-rules (1476 words, 2026-12-22T17:07Z); https://dev.to/page/official-hackathon-rules (2681 words, 2026-12-22T17:07Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

@@ -72,7 +72,7 @@ function register(api) {
       if (runs.has(key)) throw new Error("A check is already open in this session.");
       const dir = path.join(ctx.workspaceDir, "reports", new Date().toISOString().slice(0, 19).replace(/:/g, "") + "-" + key.slice(0, 8));
       await mkdir(dir, { recursive: true });
-      const run = { dir, about: a.about_me, docs: [], links: new Map(), marks: [], rejected: 0, held: 0, startedAt: Date.now() };
+      const run = { dir, about: a.about_me, docs: [], links: new Map(), marks: [], dropped: [], heldPairs: new Map(), rejected: 0, held: 0, startedAt: Date.now() };
       runs.set(key, run);
       const out = [];
       for (const [side, sources] of [["public", a.public_pages], ["binding", a.binding_pages]])
@@ -139,10 +139,13 @@ function register(api) {
       if (a.affects_me === "yes" && !(a.my_words.trim() && fold(run.about).includes(fold(a.my_words)))) return reject("my_words is not something the person said. Copy it from about_me, or answer no or unclear.");
       if (run.marks.some((m) => m.publicPassage === p.passage && m.bindingPassage === b.passage)) return reject("That pair of passages is already marked.");
       // A short stem catches "crypto" for "cryptocurrency" and "commercial" for "non-commercial"; a false hit only costs a second look.
-      const stems = words.map((w) => w.replace(/^non-?/, "").slice(0, 6));
-      const mentions = search(stems, pub.passages, 5).map((h) => h.text);
+      const stems = words.map((w) => w.split(/[\s-]+/).sort((x, y) => y.length - x.length)[0].slice(0, 6));
+      // Swapping limit_words must not dodge an earlier HOLD on the same two passages.
+      const pair = `${p.passage}\n${b.passage}`;
+      const mentions = [...new Set([...(run.heldPairs.get(pair) ?? []), ...search(stems, pub.passages, 5).map((h) => h.text)])];
       if (mentions.length && !a.disclosed_note?.trim()) {
         run.held++;
+        run.heldPairs.set(pair, mentions);
         return `HOLD: both quotes are real, but ${pub.id} does mention ${stems.join(", ")}:\n${mentions.map((m) => `- ${m}`).join("\n")}\nIf that already tells the reader about the limit, drop this gap. If it does not, call again with disclosed_note.`;
       }
       run.marks.push({
@@ -157,8 +160,11 @@ function register(api) {
 
   tool(
     "obelmark_finish",
-    "Close the check. Writes the report from the accepted marks and returns the text to give the person.",
-    object({ topics_without_gap: list("Promises you compared and found consistent, a few words each.", 10) }, ["topics_without_gap"]),
+    "Close the check. The first call shows your marks again for a last review. The second call writes the report and returns the text to give the person.",
+    object({
+      topics_without_gap: list("Promises you compared and found consistent, a few words each.", 10),
+      drop: { type: "array", maxItems: 20, description: "On the second call: marks that did not survive the review.", items: object({ gap: { type: "integer", minimum: 1 }, reason: str("A few words.") }, ["gap", "reason"]) },
+    }, ["topics_without_gap"]),
     async (a, key) => {
       const run = current(key);
       const binding = run.docs.filter((d) => d.side === "binding");
@@ -168,6 +174,14 @@ function register(api) {
         const unread = run.docs.filter((d) => !d.searches);
         if (unread.length) return `REJECTED: not searched yet: ${unread.map((d) => d.id).join(", ")}.`;
       }
+      if (run.marks.length && !run.reviewed) {
+        run.reviewed = true;
+        return `REVIEW these marks as a sceptic, then call obelmark_finish again and list the ones to drop.\nThe person said: "${run.about}"\n` +
+          run.marks.map((m, i) => `${i + 1}. Public: "${m.publicQuote}" / Binding: "${m.bindingQuote}" / affects: ${m.affects}`).join("\n") +
+          "\nKeep a mark only if the public line promises something and the binding line takes some of that same thing away, so that somebody who relied on the public line would be worse off. Drop rules on another subject, such as tax, paperwork, publicity or licences.";
+      }
+      for (const { gap, reason } of a.drop ?? []) if (run.marks[gap - 1]) run.dropped.push({ ...run.marks[gap - 1], reason });
+      run.marks = run.marks.filter((_, i) => !(a.drop ?? []).some((d) => d.gap === i + 1));
       run.done = true;
       const result = toResult(run, a.topics_without_gap);
       await writeFile(path.join(run.dir, "report.json"), JSON.stringify(result, null, 2) + "\n");
@@ -185,7 +199,7 @@ function toResult(run, consistent) {
     : run.marks.length ? "GAPS FOUND, NONE SHOWN TO AFFECT YOU"
     : "NO GAP FOUND IN WHAT WAS READ";
   return {
-    verdict, aboutMe: run.about, marks: run.marks, consistent, rejectedByCode: run.rejected, heldByCode: run.held,
+    verdict, aboutMe: run.about, marks: run.marks, dropped: run.dropped, consistent, rejectedByCode: run.rejected, heldByCode: run.held,
     seconds: Math.round((Date.now() - run.startedAt) / 1000),
     documents: run.docs.map(({ id, side, title, url, words, passages, searches, fetchedAt, sha256 }) => ({ id, side, title, url, words, passages: passages.length, searches, fetchedAt, sha256 })),
   };

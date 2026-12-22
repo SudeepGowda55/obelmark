@@ -1,0 +1,312 @@
+{
+ "case": "backblaze",
+ "run": 2,
+ "message": "https://www.backblaze.com/cloud-backup/personal I have 40 TB of video on drives attached to one Mac and I want to back up all of it.",
+ "at": "2026-12-22T16:59:08.523Z",
+ "seconds": 49,
+ "ok": true,
+ "model": "global.moonshotai.kimi-k3.1",
+ "usage": {
+  "usageReport": {
+   "state": "available"
+  },
+  "input": 63,
+  "output": 3746,
+  "cacheRead": 49302,
+  "cacheWrite": 9141,
+  "reasoningTokens": 1738,
+  "total": 62252
+ },
+ "turns": 11,
+ "tools": {
+  "calls": 13,
+  "tools": [
+   "obelmark_start",
+   "obelmark_search",
+   "obelmark_open",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "foundExpected": false,
+ "markedAsAffecting": 1,
+ "replyMatchesReport": true,
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I have 40 TB of video on drives attached to one Mac and I want to back up all of it.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "40 TB of video",
+    "why": "The advertised unlimited backup is subject to Backblaze’s discretionary typical-usage and infrastructure-burden limits, which could require you to reduce your 40 TB volume or result in throttling, suspension, or termination.",
+    "ask": "Before I subscribe, will Backblaze confirm in writing that backing up all 40 TB of video from drives directly attached to one Mac is permitted on Computer Backup without a volume-reduction requirement, throttling, suspension, or termination under the typical-usage clause?",
+    "limitWords": [
+     "typical usage",
+     "throttle"
+    ],
+    "stems": [
+     "typica",
+     "thrott"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Unlimited backup — every file, every size, no exceptions",
+    "publicPassage": "Unlimited backup — every file, every size, no exceptions",
+    "bindingDoc": "doc2",
+    "bindingQuote": "If your usage of the Service(s) materially exceeds typical usage patterns or otherwise places an undue burden on Backblaze's infrastructure, we may, in our sole discretion, require you to modify your configuration, reduce your data volume, or take other actions necessary to ensure system stability. Backblaze may also suspend, throttle, or terminate service to any account that continues to consume disproportionate resources after notice.",
+    "bindingPassage": "If your usage of the Service(s) materially exceeds typical usage patterns or otherwise places an undue burden on Backblaze's infrastructure, we may, in our sole discretion, require you to modify your configuration, reduce your data volume, or take other actions necessary to ensure system stability. Backblaze may also suspend, throttle, or terminate service to any account that continues to consume disproportionate resources after notice.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   }
+  ],
+  "consistent": [
+   "One Mac fits the per-device license",
+   "Directly attached external drives are supported",
+   "Video files are not subject to a special file-type limit"
+  ],
+  "rejectedByCode": 0,
+  "heldByCode": 0,
+  "seconds": 32,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "Unlimited Cloud Backup for Mac & PC | Backblaze — $9/Month",
+    "url": "https://www.backblaze.com/cloud-backup/personal",
+    "words": 1955,
+    "passages": 253,
+    "searches": 2,
+    "fetchedAt": "2026-12-22T16:59:21.411Z",
+    "sha256": "6a4eaf0c6b800a7cacacb819cfd5287e4bf1342eb9469465492c1ee598db24a2"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "Terms of Service 2026",
+    "url": "https://www.backblaze.com/company/policy/terms-of-service",
+    "words": 7256,
+    "passages": 206,
+    "searches": 4,
+    "fetchedAt": "2026-12-22T16:59:24.642Z",
+    "sha256": "b416eeba719a365d37cd48a2af4eb1ba976c12e128ec968ecf97ce5977809c60"
+   },
+   {
+    "id": "doc3",
+    "side": "binding",
+    "title": "Acceptable Use Policy",
+    "url": "https://www.backblaze.com/company/policy/acceptable-use-policy",
+    "words": 993,
+    "passages": 99,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T16:59:35.957Z",
+    "sha256": "bdc53d38847cc52f383f2520bd4f18fb37202bfd59ff8bed4e8028b922dba7c2"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T16:59:21.611Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://www.backblaze.com/cloud-backup/personal"
+    ],
+    "binding_pages": [],
+    "about_me": "I have 40 TB of video on drives attached to one Mac and I want to back up all of it."
+   },
+   "answer": "doc1 = public document \"Unlimited Cloud Backup for Mac & PC | Backblaze — $9/Month\" https://www.backblaze.com/cloud-backup/personal (1955 words, 253 passages)\nLinks on it that may hold rules:\n- Terms of Service: https://www.backblaze.com/company/policy/terms-of-service\n- Privacy: https://www.backblaze.com/company/policy/privacy"
+  },
+  {
+   "at": "2026-12-22T16:59:24.651Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "unlimited",
+     "external",
+     "drives",
+     "30 days",
+     "one computer",
+     "video",
+     "backup",
+     "restore",
+     "deleted",
+     "disconnected"
+    ]
+   },
+   "answer": "[doc1 #148] Backblaze Computer Backup packages the features you need at competitive, transparent prices. Our u [cut in this transcript]\n[doc1 #37] Unlimited Cloud Backup for Your Computer\n[doc1 #49] Real backups. Real restores.\n[doc1 #50] When the unexpected happened, these Backblaze customers restored their files from their backup.\n[doc1 #66] Unlimited Cloud Backup for Mac & PC\n[doc1 #100] Unlimited backup — every file, every size, no exceptions\n[doc1 #154] All user-generated data will be backed up from computers and connected external drives.\n[doc1 #163] Backup and restore without concern for file size or type.\n[doc1 #167] Backup and restore without concern that you’ll outgrow your solution.\n[doc1 #223] Backblaze offers unlimited storage for an affordable price. Choose to pay monthly or annually. For [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:59:24.762Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://www.backblaze.com/company/policy/terms-of-service",
+    "side": "public"
+   },
+   "answer": "doc2 = public document \"Terms of Service 2026\" https://www.backblaze.com/company/policy/terms-of-service (7256 words, 206 passages)\nLinks on it that may hold rules:\n- English: https://www.backblaze.com/company/policy/terms-of-service\n- Français: https://www.backblaze.com/fr/company/policy/terms-of-service\n- Acceptable Use Policy: https://www.backblaze.com/company/policy/acceptable-use-policy\n- Privacy Policy: https://www.backblaze.com/company/policy/privacy\n- DPA Module 1: https://www.backblaze.com/company/policy/dpa-module-1\n- DPA Module 2: https://www.backblaze.com/company/policy/dpa-module-2\n- DPA Module 3: https://www.backblaze.com/company/policy/dpa-module-3\n- Cookie Notice: https://www.backblaze.com/company/policy/cookies\n- Copyright: https://www.backblaze.com/company/policy/copyright\n- Payments & Refunds: https://www.backblaze.com/company/policy/payments-and-refunds\n- Service Level Agreement: https://www.backblaze.com/company/policy/sla\n- Using B2 Code: https://www.backblaze.com/company/policy/using-b2-code\n- Peering Policy: https://www.backblaze.com/company/policy/peering-policy\n- Law Enforcement Requests: https://www.backblaze.com/company/policy/law-enforcement-requests\n- How to Cancel or Delete your Backblaze Computer Backup Account: https://www.backblaze.com/computer-backup/docs/cancel-or-delete-a-backblaze-account\n- How to Cancel your Backblaze B2 Cloud Storage Account: https://www.backblaze.com/docs/cloud-storage-delete-or-cancel-a-backblaze-b2-account\n- Backblaze Copyright and DMCA Policy: https://www.backblaze.com/company/copyright.html"
+  },
+  {
+   "at": "2026-12-22T16:59:29.300Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://www.backblaze.com/company/policy/terms-of-service",
+    "side": "binding"
+   },
+   "answer": "https://www.backblaze.com/company/policy/terms-of-service is already open as doc2. It now counts as a binding document."
+  },
+  {
+   "at": "2026-12-22T16:59:32.272Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "unlimited",
+     "external",
+     "thirty",
+     "30",
+     "drive",
+     "computer",
+     "excessive",
+     "bandwidth",
+     "throttle",
+     "retain"
+    ]
+   },
+   "answer": "[doc2 #110, part of a longer passage] Some aspects or offerings within the Service(s) may be described as “unl [cut in this transcript]\n[doc2 #108] You may use the Service(s) only for the number of users, computers, and/or drives expressly permit [cut in this transcript]\n[doc2 #156] Either party may terminate the Service(s), and thereby these Terms, if: (a) one party is in breach [cut in this transcript]\n[doc2 #14] DocsTechnical documentation Resource HubGuides, research, and insights Customer StoriesReal-world c [cut in this transcript]\n[doc2 #15] Computer Backup\n[doc2 #26] Docs Resource Hub Customer Stories Trust Center Why Backblaze Drive Stats Blog Startup Program\n[doc2 #57] Part B – Service Terms of Use: Applies when you create an account or use any Backblaze products or  [cut in this transcript]\n[doc2 #58] By accessing the Backblaze Site or Service(s), creating an account, or using any other Backblaze pr [cut in this transcript]\n[doc2 #109] If your usage of the Service(s) materially exceeds typical usage patterns or otherwise places an u [cut in this transcript]\n[doc2 #111] Backblaze software functions best when running the most current release. We regularly deploy updat [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:59:35.949Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "servers",
+     "NAS",
+     "network",
+     "virtual",
+     "ordinary",
+     "intended",
+     "directly attached",
+     "shared",
+     "additional computers"
+    ]
+   },
+   "answer": "[doc2 #110, part of a longer passage] t limitations or conditions. However, “unlimited” or any referral or sug [cut in this transcript]\n[doc2 #108] You may use the Service(s) only for the number of users, computers, and/or drives expressly permit [cut in this transcript]\n[doc2 #60] The Site and Service(s) are not intended for children under 13. Backblaze does not knowingly collec [cut in this transcript]\n[doc2 #78, part of a longer passage] pose, or non-infringement. Without limitation to the foregoing, we provid [cut in this transcript]\n[doc2 #107, part of a longer passage]  are responsible for procuring all services, hardware, desktop software, [cut in this transcript]\n[doc2 #131, part of a longer passage] d evaluating, which is called a “Beta Service.” Beta Service may not be  [cut in this transcript]\n[doc2 #164, part of a longer passage] , and non-infringement. Without limitation to the foregoing, we provide  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:59:35.957Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "disconnected",
+     "deleted",
+     "retention",
+     "version history",
+     "versions",
+     "removed",
+     "days",
+     "purge"
+    ]
+   },
+   "answer": "[doc2 #107, part of a longer passage] ecessary to access and use the Service(s) (including, without limitation [cut in this transcript]\n[doc2 #112] We may restrict, disable, suspend, or terminate access to the Service(s) on any device running out [cut in this transcript]\n[doc2 #153] When you cancel your Service(s), we will no longer bill you for the Backblaze account you have can [cut in this transcript]\n[doc2 #156] Either party may terminate the Service(s), and thereby these Terms, if: (a) one party is in breach [cut in this transcript]\n[doc2 #174, part of a longer passage] Within sixty (60) days of receipt of the Notice, unless an extension is  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:59:36.815Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://www.backblaze.com/company/policy/acceptable-use-policy",
+    "side": "binding"
+   },
+   "answer": "doc3 = binding document \"Acceptable Use Policy\" https://www.backblaze.com/company/policy/acceptable-use-policy (993 words, 99 passages)\nLinks on it that may hold rules:\n- English: https://www.backblaze.com/company/policy/acceptable-use-policy\n- Français: https://www.backblaze.com/fr/company/policy/acceptable-use-policy\n- Terms of Service: https://www.backblaze.com/company/policy/terms-of-service\n- Privacy Policy: https://www.backblaze.com/company/policy/privacy\n- DPA Module 1: https://www.backblaze.com/company/policy/dpa-module-1\n- DPA Module 2: https://www.backblaze.com/company/policy/dpa-module-2\n- DPA Module 3: https://www.backblaze.com/company/policy/dpa-module-3\n- Cookie Notice: https://www.backblaze.com/company/policy/cookies\n- Copyright: https://www.backblaze.com/company/policy/copyright\n- Payments & Refunds: https://www.backblaze.com/company/policy/payments-and-refunds\n- Service Level Agreement: https://www.backblaze.com/company/policy/sla\n- Using B2 Code: https://www.backblaze.com/company/policy/using-b2-code\n- Peering Policy: https://www.backblaze.com/company/policy/peering-policy\n- Law Enforcement Requests: https://www.backblaze.com/company/policy/law-enforcement-requests"
+  },
+  {
+   "at": "2026-12-22T16:59:41.954Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "unlimited",
+     "excessive",
+     "disproportionate",
+     "storage",
+     "bandwidth",
+     "backup",
+     "throttle",
+     "volume",
+     "drive"
+    ]
+   },
+   "answer": "[doc3 #7] Artificial IntelligenceAI training and inference storage Cloud Application DataS3-compatible app bac [cut in this transcript]\n[doc3 #85] Misuse \"unlimited\" Services, including by backing up or storing data beyond the scope of the Servic [cut in this transcript]\n[doc3 #0] Backblaze announces multi-exabyte storage agreement with CoreWeave. Read the announcement\n[doc3 #4] Cloud Storage\n[doc3 #5] B2 Cloud Storage S3-compatible object storage for AI and apps B2 Overdrive Built for high-throughput [cut in this transcript]\n[doc3 #14] DocsTechnical documentation Resource HubGuides, research, and insights Customer StoriesReal-world c [cut in this transcript]\n[doc3 #15] Computer Backup\n[doc3 #16] BusinessEnterprise-grade endpoint backup PersonalUnlimited Mac and PC backup PricingUnlimited data  [cut in this transcript]\n[doc3 #19] B2 Cloud Storage B2 Overdrive B2 for Neoclouds\n[doc3 #21] Artificial Intelligence Cloud Application Data Powered by Backblaze Content Delivery Backup & Archi [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:59:41.964Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "license",
+     "device",
+     "per computer",
+     "one Mac",
+     "multiple",
+     "external hard drive",
+     "directly attached",
+     "fair use",
+     "typical"
+    ]
+   },
+   "answer": "[doc1 #62] My computer and external hard drive with all our family photos were melted. It was a huge relief to [cut in this transcript]\n[doc1 #148] Backblaze Computer Backup packages the features you need at competitive, transparent prices. Our u [cut in this transcript]\n[doc1 #196] Zip restores up to 500GB per request with ability to prepare multiple restores.\n[doc1 #226] Our Computer Backup service costs just $9 per month. Also, you can save $9 annually by signing up  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:59:41.972Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "product descriptions",
+     "data volume",
+     "reduce",
+     "disproportionate resources",
+     "suspend",
+     "throttle",
+     "terminate service"
+    ]
+   },
+   "answer": "[doc2 #109] If your usage of the Service(s) materially exceeds typical usage patterns or otherwise places an u [cut in this transcript]\n[doc2 #110, part of a longer passage] ion to such strictly refers to you or any authorized accessing and/or us [cut in this transcript]\n[doc2 #108] You may use the Service(s) only for the number of users, computers, and/or drives expressly permit [cut in this transcript]\n[doc2 #112] We may restrict, disable, suspend, or terminate access to the Service(s) on any device running out [cut in this transcript]\n[doc2 #118] Please be careful about what Files you choose to share. Backblaze does not actively monitor Files  [cut in this transcript]\n[doc2 #119] If we are required by a licensor or regulatory authority to remove or block access to your Files,  [cut in this transcript]\n[doc2 #124, part of a longer passage] (s) in compliance with that entity's policies and procedures. If your ac [cut in this transcript]\n[doc2 #126] Your access to and use of the Service(s) is subject to the Backblaze Acceptable Use Policy (\"AUP\") [cut in this transcript]\n[doc2 #128] We reserve the right to update the Service(s) from time to time. We will provide commercially reas [cut in this transcript]\n[doc2 #129] Notwithstanding the foregoing, we may suspend, restrict, or terminate access to the Service(s) imm [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:59:49.255Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Unlimited backup — every file, every size, no exceptions",
+    "binding_doc": "doc2",
+    "binding_quote": "If your usage of the Service(s) materially exceeds typical usage patterns or otherwise places an undue burden on Backblaze's infrastructure, we may, in our sole discretion, require you to modify your configuration, reduce your data volume, or take other actions necessary to ensure system stability. Backblaze may also suspend, throttle, or terminate service to any account that continues to consume disproportionate resources after notice.",
+    "limit_words": [
+     "typical usage",
+     "throttle"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "40 TB of video",
+    "why": "The advertised unlimited backup is subject to Backblaze’s discretionary typical-usage and infrastructure-burden limits, which could require you to reduce your 40 TB volume or result in throttling, suspension, or termination.",
+    "ask": "Before I subscribe, will Backblaze confirm in writing that backing up all 40 TB of video from drives directly attached to one Mac is permitted on Computer Backup without a volume-reduction requirement, throttling, suspension, or termination under the typical-usage clause?"
+   },
+   "answer": "ACCEPTED as gap 1. Words starting with typica, thrott: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T16:59:52.968Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "One Mac fits the per-device license",
+     "Directly attached external drives are supported",
+     "Video files are not subject to a special file-type limit"
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T165921-240b9d9e. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"40 TB of video\")\n- Public page: \"Unlimited backup — every file, every size, no exceptions\" (https://www.backblaze.com/cloud-backup/personal)\n- Binding text: \"If your usage of the Service(s) materially exceeds typical usage patterns or otherwise places an undue burden on Backblaze's infrastructure, we may, in our sole discretion, require you to modify your configuration, reduce your data volume, or take other actions necessary to ensure system stability. Backblaze may also suspend, throttle, or terminate service to any account that continues to consume disproportionate resources after notice.\" (https://www.backblaze.com/company/policy/terms-of-service)\n- Words on the public page starting with \"typica\", \"thrott\": 0\n- The advertised unlimited backup is subject to Backblaze’s discretionary typical-usage and infrastructure-burden limits, which could require you to reduce your 40 TB volume or result in throttling, suspension, or termination.\n- Ask them: Before I subscribe, will Backblaze confirm in writing that backing up all 40 TB of video from drives directly attached to one Mac is permitted on Computer Backup without a volume-reduction requirement, throttling, suspension, or termination under the typical-usage clause?\n\nCompared, no gap marked: One Mac fits the per-device license; Directly attached external drives are supported; Video files are not subject to a special file-type limit.\n\nRead: https://www.backblaze.com/cloud-backup/personal (1955 words, 2026-12-22T16:59Z); https://www.backblaze.com/company/policy/terms-of-service (7256 words, 2026-12-22T16:59Z); https://www.backblaze.com/company/policy/acceptable-use-policy (993 words, 2026-12-22T16:59Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

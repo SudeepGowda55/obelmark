@@ -1,0 +1,198 @@
+{
+ "case": "protonvpn",
+ "run": 1,
+ "message": "https://protonvpn.com/pricing I will pay by bank transfer and may cancel after two weeks.",
+ "at": "2026-12-22T16:59:57.624Z",
+ "seconds": 40,
+ "ok": true,
+ "model": "global.moonshotai.kimi-k3.1",
+ "usage": {
+  "usageReport": {
+   "state": "available"
+  },
+  "input": 49,
+  "output": 2083,
+  "cacheRead": 26576,
+  "cacheWrite": 3931,
+  "reasoningTokens": 627,
+  "total": 32639
+ },
+ "turns": 11,
+ "tools": {
+  "calls": 7,
+  "tools": [
+   "obelmark_start",
+   "obelmark_search",
+   "obelmark_open",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "foundExpected": true,
+ "markedAsAffecting": 1,
+ "replyMatchesReport": true,
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I will pay by bank transfer and may cancel after two weeks.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "I will pay by bank transfer and may cancel after two weeks.",
+    "why": "The pricing page promises a 30-day money-back guarantee for all subscriptions, but the terms exclude bank-transfer payments from refunds.",
+    "ask": "If I pay by bank transfer and cancel within 14 days, can you confirm whether I am eligible for any refund?",
+    "limitWords": [
+     "bank transfers"
+    ],
+    "stems": [
+     "bank t"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "We provide a money-back guarantee for all subscriptions if requested within the first 30 days.",
+    "publicPassage": "Yes. You may cancel your subscription at any time. We provide a money-back guarantee for all subscriptions if requested within the first 30 days. To see our full refund policy, please read our Terms and Conditions of Service(new window).",
+    "bindingDoc": "doc2",
+    "bindingQuote": "Payments made by cash or bank transfers are not refundable.",
+    "bindingPassage": "You may cancel your subscription within 30 days of the initial purchase and receive a full refund for the Service. To request a refund, please contact us using our support form. For the sake of clarity, the cancellation and the request for refund must both be addressed within the 30-day period. Payments made by cash or bank transfers are not refundable. Refunds can only be requested once per user. This refund option is only applicable to users who have subscribed to Proton's Services directly through Proton's official channels (website and apps). If you have subscribed to Proton's Services through the intermediary of a third-party, please refer to their respective refund policy. Refunds will be processed within 30 days of the request.",
+    "publicMentions": [
+     "You can pay using Visa, Mastercard, American Express, PayPal, or Proton credits. Once you’ve created an account, you can purchase Proton credits using cash, bank transfers, or Bitcoin."
+    ],
+    "disclosedNote": "The payment passage only says bank transfers can be used to purchase Proton credits; it does not say those payments are non-refundable, while the guarantee still claims to cover all subscriptions."
+   }
+  ],
+  "consistent": [
+   "Subscriptions can be cancelled"
+  ],
+  "rejectedByCode": 0,
+  "heldByCode": 1,
+  "seconds": 25,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "Pricing | Proton VPN",
+    "url": "https://protonvpn.com/pricing",
+    "words": 2161,
+    "passages": 548,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:00:09.834Z",
+    "sha256": "a3e9e255714e9b90f0d5a00c8e8eb1a9669299483d493f44c3b7043cba1f1c8e"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "Terms of Service | Proton",
+    "url": "https://proton.me/legal/terms?ref=pvpncom",
+    "words": 8248,
+    "passages": 407,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:00:14.990Z",
+    "sha256": "9f803d81b2830aad28dcbed6be26802da50d4db6772dacb3cf265ca43c3723cb"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T17:00:10.785Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://protonvpn.com/pricing"
+    ],
+    "binding_pages": [],
+    "about_me": "I will pay by bank transfer and may cancel after two weeks."
+   },
+   "answer": "doc1 = public document \"Pricing | Proton VPN\" https://protonvpn.com/pricing (2161 words, 548 passages)\nLinks on it that may hold rules:\n- Terms and Conditions of Service (new window): https://proton.me/legal/terms?ref=pvpncom\n- Getting started: https://protonvpn.com/support/protonvpn-setup-guide/\n- Privacy Policy: https://protonvpn.com/privacy-policy\n- Terms & conditions (new window): https://proton.me/legal/terms?ref=pvpn_lp_b2c_vpn_footer"
+  },
+  {
+   "at": "2026-12-22T17:00:14.990Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "refund",
+     "money-back",
+     "bank transfer",
+     "cancel",
+     "30-day"
+    ]
+   },
+   "answer": "[doc1 #417] Yes. You may cancel your subscription at any time. We provide a money-back guarantee for all subsc [cut in this transcript]\n[doc1 #140] 30-day money-back guarantee\n[doc1 #176] , cancel anytime.\n[doc1 #414] You can pay using Visa, Mastercard, American Express, PayPal, or Proton credits. Once you’ve creat [cut in this transcript]\n[doc1 #415] Can I cancel my subscription if Proton VPN isn't for me?"
+  },
+  {
+   "at": "2026-12-22T17:00:15.925Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://proton.me/legal/terms?ref=pvpncom",
+    "side": "binding"
+   },
+   "answer": "doc2 = binding document \"Terms of Service | Proton\" https://proton.me/legal/terms?ref=pvpncom (8248 words, 407 passages)\nLinks on it that may hold rules:\n- Proton’s guide to AI: https://proton.me/lumo/ai\n- independent terms of use: https://proton.me/wallet/terms\n- terms of use: https://proton.me/lumo/terms\n- inactive account policy: https://proton.me/support/inactive-accounts\n- Privacy Policy: https://proton.me/legal/privacy\n- company’s data processing agreement: https://proton.me/legal/dpa\n- Terms & conditions: https://proton.me/legal/terms\n- Transparency report: https://proton.me/legal/transparency"
+  },
+  {
+   "at": "2026-12-22T17:00:19.036Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "refund",
+     "money-back",
+     "cash",
+     "bank transfer",
+     "credits",
+     "cancel",
+     "termination"
+    ]
+   },
+   "answer": "[doc2 #221, part of a longer passage] You may cancel your subscription within 30 days of the initial purchase  [cut in this transcript]\n[doc2 #222, part of a longer passage] Past the abovementioned 30-day period, the Services provided by the Comp [cut in this transcript]\n[doc2 #243] If you have a Proton VPN Essentials, Business or Enterprise account, you can terminate your subscr [cut in this transcript]\n[doc2 #195] The Company aims to provide Service availability of 99.95% or better. If downtime in any month exc [cut in this transcript]\n[doc2 #196] The Company calculates service credits in the following way:\n[doc2 #203] Issues that arise from the Company’s suspension or termination of rights to use the Service in acc [cut in this transcript]\n[doc2 #214] Subscriptions for the Services are charged on a monthly, yearly or bi-yearly billing cycle, depend [cut in this transcript]\n[doc2 #215] The prices displayed on our Websites and Apps at the time of your initial purchase are subject to  [cut in this transcript]\n[doc2 #220] By subscribing to a business plan, you acknowledge and agree that you are not acting as a consumer [cut in this transcript]\n[doc2 #223] If the Company chooses to issue a refund for any reason, The Company will only refund in the origi [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:00:23.276Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "We provide a money-back guarantee for all subscriptions if requested within the first 30 days.",
+    "binding_doc": "doc2",
+    "binding_quote": "Payments made by cash or bank transfers are not refundable.",
+    "limit_words": [
+     "bank transfers"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I will pay by bank transfer and may cancel after two weeks.",
+    "why": "The pricing page promises a 30-day money-back guarantee for all subscriptions, but the terms exclude bank-transfer payments from refunds.",
+    "ask": "If I pay by bank transfer and cancel within 14 days, can you confirm whether I am eligible for any refund?"
+   },
+   "answer": "HOLD: both quotes are real, but doc1 does mention bank t:\n- You can pay using Visa, Mastercard, American Express, PayPal, or Proton credits. Once you’ve created an account, you can purchase Proton credits using cash, bank transfers, or Bitcoin.\nIf that already tells the reader about the limit, drop this gap. If it does not, call again with disclosed_note."
+  },
+  {
+   "at": "2026-12-22T17:00:28.244Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "We provide a money-back guarantee for all subscriptions if requested within the first 30 days.",
+    "binding_doc": "doc2",
+    "binding_quote": "Payments made by cash or bank transfers are not refundable.",
+    "limit_words": [
+     "bank transfers"
+    ],
+    "kind": "narrows",
+    "affects_me": "yes",
+    "my_words": "I will pay by bank transfer and may cancel after two weeks.",
+    "why": "The pricing page promises a 30-day money-back guarantee for all subscriptions, but the terms exclude bank-transfer payments from refunds.",
+    "ask": "If I pay by bank transfer and cancel within 14 days, can you confirm whether I am eligible for any refund?",
+    "disclosed_note": "The payment passage only says bank transfers can be used to purchase Proton credits; it does not say those payments are non-refundable, while the guarantee still claims to cover all subscriptions."
+   },
+   "answer": "ACCEPTED as gap 1. The report will show those passages too."
+  },
+  {
+   "at": "2026-12-22T17:00:34.978Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "Subscriptions can be cancelled"
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T170009-e8ba3a80. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"I will pay by bank transfer and may cancel after two weeks.\")\n- Public page: \"We provide a money-back guarantee for all subscriptions if requested within the first 30 days.\" (https://protonvpn.com/pricing)\n- Binding text: \"Payments made by cash or bank transfers are not refundable.\" (https://proton.me/legal/terms?ref=pvpncom)\n- The public page does mention \"bank t…\": \"You can pay using Visa, Mastercard, American Express, PayPal, or Proton credits. Once you’ve created an account, you can purchase Proton credits using cash, bank transfers, or Bitcoin.\"\n- The pricing page promises a 30-day money-back guarantee for all subscriptions, but the terms exclude bank-transfer payments from refunds.\n- Ask them: If I pay by bank transfer and cancel within 14 days, can you confirm whether I am eligible for any refund?\n\nCompared, no gap marked: Subscriptions can be cancelled.\n\nRead: https://protonvpn.com/pricing (2161 words, 2026-12-22T17:00Z); https://proton.me/legal/terms?ref=pvpncom (8248 words, 2026-12-22T17:00Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

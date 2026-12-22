@@ -14,13 +14,13 @@ Work in this order.
 3. `obelmark_search` the public documents for what they promise: price, free, unlimited, guarantee, refund, cancel, anyone, eligible, deadline, no exceptions. Include words from what the person said.
 4. For each promise, `obelmark_search` the binding documents for the same subject and for words that limit it: only, except, not, unless, must, exclude, discretion, days, non-refundable, reasonable, resident, student. Search for the person's own situation as well.
 5. `obelmark_mark` each real gap. Copy both quotes from the passages exactly. The binding quote must include the limit.
-6. `obelmark_finish`, then answer with the text it returns, unchanged.
+6. `obelmark_finish`. It shows your marks once more: drop the weak ones and call it again. Then answer with the text it returns, unchanged.
 
 What counts as a gap:
 
 - Both lines are about the same product and the same promise.
 - The public documents do not already tell the reader about the limit. An exception printed beside the promise is honest, so leave it.
-- General legal wording (liability, warranty, governing law) is not a gap.
+- Rules on another subject are not a gap: liability, warranty, governing law, tax, paperwork, publicity, licences to show what someone submits.
 - No gap is a good answer. Do not mark a weak one to have something to show. Five marks is plenty.
 
 If a tool answers REJECTED, read the passage again and copy it, or drop the gap. If it answers HOLD, look at the passages it shows and drop the gap unless they really leave the reader uninformed. If a page cannot be opened, tell the person to paste its text into the inputs folder. Do not look for another way in.

@@ -1,0 +1,435 @@
+{
+ "case": "backblaze",
+ "run": 1,
+ "message": "https://www.backblaze.com/cloud-backup/personal I have 40 TB of video on drives attached to one Mac and I want to back up all of it.",
+ "at": "2026-12-22T16:58:16.227Z",
+ "seconds": 52,
+ "ok": true,
+ "model": "global.moonshotai.kimi-k3.1",
+ "usage": {
+  "usageReport": {
+   "state": "available"
+  },
+  "input": 63,
+  "output": 5720,
+  "cacheRead": 58028,
+  "cacheWrite": 11076,
+  "reasoningTokens": 2496,
+  "total": 74887
+ },
+ "turns": 10,
+ "tools": {
+  "calls": 16,
+  "tools": [
+   "obelmark_start",
+   "obelmark_search",
+   "obelmark_open",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "foundExpected": true,
+ "markedAsAffecting": 0,
+ "replyMatchesReport": true,
+ "report": {
+  "verdict": "GAPS FOUND, NONE SHOWN TO AFFECT YOU",
+  "aboutMe": "I have 40 TB of video on drives attached to one Mac and I want to back up all of it.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "unclear",
+    "myWords": "",
+    "why": "The advertised absence of storage limits is subject to Backblaze’s ordinary-and-intended-use standard, but the terms do not state whether a 40 TB personal backup crosses that standard.",
+    "ask": "Is a personal 40 TB backup from one Mac and its directly attached drives fully covered at the advertised price, with no data-volume threshold, fair-use cap, throttling, or later requirement to reduce usage?",
+    "limitWords": [
+     "ordinary",
+     "intended use"
+    ],
+    "stems": [
+     "ordina",
+     "intend"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "No storage limits. No hidden fees. No surprises.",
+    "publicPassage": "Less than a coffee a month to protect a lifetime of photos, videos, and files. No storage limits. No hidden fees. No surprises.",
+    "bindingDoc": "doc2",
+    "bindingQuote": "“unlimited” or any referral or suggestion to such strictly refers to you or any authorized accessing and/or using the Service(s) under those circumstances in the ordinary and intended use of the applicable Service(s), as specified in our product descriptions.",
+    "bindingPassage": "Some aspects or offerings within the Service(s) may be described as “unlimited” or suggest that any part of the Service(s) can be used without limitations or conditions. However, “unlimited” or any referral or suggestion to such strictly refers to you or any authorized accessing and/or using the Service(s) under those circumstances in the ordinary and intended use of the applicable Service(s), as specified in our product descriptions. For example, Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives. “Unlimited” does not permit use in ways inconsistent with the Service’s intended design, including, but not limited to, use with servers, data centers, shared storage systems, or other enterprise infrastructure not expressly covered by the Service(s), as well as using the Service(s) for any illegal or commercial purposes or any other use in violation of these Terms or otherwise outside of the ordinary scope for such use of the Service(s). If we believe you are abusing or using any aspect of the Service(s) not in accordance with this paragraph, we can, in our sole discretion, require you to modify your usage, and if you fail to do so within a reasonable period, suspend or terminate your access to the Service(s) upon notice. We may suspend or terminate access immediately and without prior notice where such misuse (a) violates applicable law, (b) violates the Acceptable Use Policy, or (c) poses a risk to the security, integrity, or performance of the Service(s).",
+    "publicMentions": [],
+    "disclosedNote": ""
+   },
+   {
+    "kind": "narrows",
+    "affects": "unclear",
+    "myWords": "",
+    "why": "The set-and-forget promise omits that continued backups depend on keeping both macOS and the Backblaze software on supported versions.",
+    "ask": "Which macOS versions are currently supported, and what warning will I receive before an OS or Backblaze version becomes unsupported and backups stop?",
+    "limitWords": [
+     "responsible",
+     "updated"
+    ],
+    "stems": [
+     "respon",
+     "update"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Never lose a file again. Automatic, set-and-forget backup for $9/month.",
+    "publicPassage": "Never lose a file again. Automatic, set-and-forget backup for $9/month.",
+    "bindingDoc": "doc2",
+    "bindingQuote": "To maintain full functionality and continued backups, you are responsible for keeping your operating system and Backblaze software updated to versions currently supported by Backblaze.",
+    "bindingPassage": "We may restrict, disable, suspend, or terminate access to the Service(s) on any device running outdated or unsupported versions of the Backblaze software or operating system. Devices using unsupported or outdated operating systems may be blocked from installing or running new versions of the Backblaze software. To maintain full functionality and continued backups, you are responsible for keeping your operating system and Backblaze software updated to versions currently supported by Backblaze.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   },
+   {
+    "kind": "narrows",
+    "affects": "no",
+    "myWords": "",
+    "why": "The public page says connected external drives generally, while the terms limit the design to drives directly attached to an individual computer and exclude shared storage systems.",
+    "ask": "Does my one-Mac setup with 40 TB spread across directly attached external drives fall within the supported per-device license, with every drive included?",
+    "limitWords": [
+     "directly attached"
+    ],
+    "stems": [
+     "direct"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "All user-generated data will be backed up from computers and connected external drives.",
+    "publicPassage": "All user-generated data will be backed up from computers and connected external drives.",
+    "bindingDoc": "doc2",
+    "bindingQuote": "Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives.",
+    "bindingPassage": "Some aspects or offerings within the Service(s) may be described as “unlimited” or suggest that any part of the Service(s) can be used without limitations or conditions. However, “unlimited” or any referral or suggestion to such strictly refers to you or any authorized accessing and/or using the Service(s) under those circumstances in the ordinary and intended use of the applicable Service(s), as specified in our product descriptions. For example, Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives. “Unlimited” does not permit use in ways inconsistent with the Service’s intended design, including, but not limited to, use with servers, data centers, shared storage systems, or other enterprise infrastructure not expressly covered by the Service(s), as well as using the Service(s) for any illegal or commercial purposes or any other use in violation of these Terms or otherwise outside of the ordinary scope for such use of the Service(s). If we believe you are abusing or using any aspect of the Service(s) not in accordance with this paragraph, we can, in our sole discretion, require you to modify your usage, and if you fail to do so within a reasonable period, suspend or terminate your access to the Service(s) upon notice. We may suspend or terminate access immediately and without prior notice where such misuse (a) violates applicable law, (b) violates the Acceptable Use Policy, or (c) poses a risk to the security, integrity, or performance of the Service(s).",
+    "publicMentions": [
+     "Deployed directly or via tools including MSI Installer, JAMF, and Munki"
+    ],
+    "disclosedNote": "The public phrase “Deployed directly or via tools including MSI Installer, JAMF, and Munki” concerns software deployment methods; it does not explain that external drives must be directly attached or that NAS and shared storage are excluded."
+   }
+  ],
+  "consistent": [
+   "One Mac fits the per-device license.",
+   "Directly attached external drives are part of the intended backup use.",
+   "The public page itself discloses that optional Forever version retention costs extra."
+  ],
+  "rejectedByCode": 0,
+  "heldByCode": 1,
+  "seconds": 37,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "Unlimited Cloud Backup for Mac & PC | Backblaze — $9/Month",
+    "url": "https://www.backblaze.com/cloud-backup/personal",
+    "words": 1955,
+    "passages": 253,
+    "searches": 3,
+    "fetchedAt": "2026-12-22T16:58:26.749Z",
+    "sha256": "6a4eaf0c6b800a7cacacb819cfd5287e4bf1342eb9469465492c1ee598db24a2"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "Terms of Service 2026",
+    "url": "https://www.backblaze.com/company/policy/terms-of-service",
+    "words": 7256,
+    "passages": 206,
+    "searches": 3,
+    "fetchedAt": "2026-12-22T16:58:29.807Z",
+    "sha256": "b416eeba719a365d37cd48a2af4eb1ba976c12e128ec968ecf97ce5977809c60"
+   },
+   {
+    "id": "doc3",
+    "side": "binding",
+    "title": "Acceptable Use Policy",
+    "url": "https://www.backblaze.com/company/policy/acceptable-use-policy",
+    "words": 993,
+    "passages": 99,
+    "searches": 2,
+    "fetchedAt": "2026-12-22T16:58:34.836Z",
+    "sha256": "bdc53d38847cc52f383f2520bd4f18fb37202bfd59ff8bed4e8028b922dba7c2"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T16:58:26.907Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://www.backblaze.com/cloud-backup/personal"
+    ],
+    "binding_pages": [],
+    "about_me": "I have 40 TB of video on drives attached to one Mac and I want to back up all of it."
+   },
+   "answer": "doc1 = public document \"Unlimited Cloud Backup for Mac & PC | Backblaze — $9/Month\" https://www.backblaze.com/cloud-backup/personal (1955 words, 253 passages)\nLinks on it that may hold rules:\n- Terms of Service: https://www.backblaze.com/company/policy/terms-of-service\n- Privacy: https://www.backblaze.com/company/policy/privacy"
+  },
+  {
+   "at": "2026-12-22T16:58:29.814Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "unlimited",
+     "external",
+     "drive",
+     "retention",
+     "deleted",
+     "restore",
+     "computer",
+     "TB",
+     "days"
+    ]
+   },
+   "answer": "[doc1 #62] My computer and external hard drive with all our family photos were melted. It was a huge relief to [cut in this transcript]\n[doc1 #148] Backblaze Computer Backup packages the features you need at competitive, transparent prices. Our u [cut in this transcript]\n[doc1 #154] All user-generated data will be backed up from computers and connected external drives.\n[doc1 #37] Unlimited Cloud Backup for Your Computer\n[doc1 #57] I'm off on a work trip and made sure to take 99% of the files I needed — but there were a few left  [cut in this transcript]\n[doc1 #106] Restore from anywhere — web, mobile, or shipped hard drive\n[doc1 #124] Order a USB drive of your data and mail it back to us in 30 days for a refund.\n[doc1 #137] I tested two of the methods (for restore), downloading and the USB drive, and found that both work [cut in this transcript]\n[doc1 #199] Mailed hard drive restores (free)\n[doc1 #201] Encrypted USB drive with your business data shipped worldwide, free upon return of the drive withi [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:58:30.229Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://www.backblaze.com/company/policy/terms-of-service",
+    "side": "binding"
+   },
+   "answer": "doc2 = binding document \"Terms of Service 2026\" https://www.backblaze.com/company/policy/terms-of-service (7256 words, 206 passages)\nLinks on it that may hold rules:\n- English: https://www.backblaze.com/company/policy/terms-of-service\n- Français: https://www.backblaze.com/fr/company/policy/terms-of-service\n- Acceptable Use Policy: https://www.backblaze.com/company/policy/acceptable-use-policy\n- Privacy Policy: https://www.backblaze.com/company/policy/privacy\n- DPA Module 1: https://www.backblaze.com/company/policy/dpa-module-1\n- DPA Module 2: https://www.backblaze.com/company/policy/dpa-module-2\n- DPA Module 3: https://www.backblaze.com/company/policy/dpa-module-3\n- Cookie Notice: https://www.backblaze.com/company/policy/cookies\n- Copyright: https://www.backblaze.com/company/policy/copyright\n- Payments & Refunds: https://www.backblaze.com/company/policy/payments-and-refunds\n- Service Level Agreement: https://www.backblaze.com/company/policy/sla\n- Using B2 Code: https://www.backblaze.com/company/policy/using-b2-code\n- Peering Policy: https://www.backblaze.com/company/policy/peering-policy\n- Law Enforcement Requests: https://www.backblaze.com/company/policy/law-enforcement-requests\n- How to Cancel or Delete your Backblaze Computer Backup Account: https://www.backblaze.com/computer-backup/docs/cancel-or-delete-a-backblaze-account\n- How to Cancel your Backblaze B2 Cloud Storage Account: https://www.backblaze.com/docs/cloud-storage-delete-or-cancel-a-backblaze-b2-account\n- Backblaze Copyright and DMCA Policy: https://www.backblaze.com/company/copyright.html"
+  },
+  {
+   "at": "2026-12-22T16:58:34.839Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "unlimited",
+     "external",
+     "drive",
+     "days",
+     "deleted",
+     "backup",
+     "computer",
+     "restore",
+     "retention",
+     "version"
+    ]
+   },
+   "answer": "[doc2 #110, part of a longer passage] Some aspects or offerings within the Service(s) may be described as “unl [cut in this transcript]\n[doc2 #108] You may use the Service(s) only for the number of users, computers, and/or drives expressly permit [cut in this transcript]\n[doc2 #113] Devices that fail to update to a supported version may be unable to complete backups or restore da [cut in this transcript]\n[doc2 #15] Computer Backup\n[doc2 #57] Part B – Service Terms of Use: Applies when you create an account or use any Backblaze products or  [cut in this transcript]\n[doc2 #112] We may restrict, disable, suspend, or terminate access to the Service(s) on any device running out [cut in this transcript]\n[doc2 #132] Backblaze offers a free fifteen (15)-day trial for our new Computer Backup customers. Backblaze re [cut in this transcript]\n[doc2 #137] We take the security of the Service(s) very seriously. We will maintain administrative, physical,  [cut in this transcript]\n[doc2 #146] Subscription-Based Services. For Services purchased on a subscription basis (such as Backblaze Com [cut in this transcript]\n[doc2 #150] To cancel Backblaze Computer Backup, please visit: How to Cancel or Delete your Backblaze Computer [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:58:35.406Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://www.backblaze.com/company/policy/acceptable-use-policy",
+    "side": "binding"
+   },
+   "answer": "doc3 = binding document \"Acceptable Use Policy\" https://www.backblaze.com/company/policy/acceptable-use-policy (993 words, 99 passages)\nLinks on it that may hold rules:\n- English: https://www.backblaze.com/company/policy/acceptable-use-policy\n- Français: https://www.backblaze.com/fr/company/policy/acceptable-use-policy\n- Terms of Service: https://www.backblaze.com/company/policy/terms-of-service\n- Privacy Policy: https://www.backblaze.com/company/policy/privacy\n- DPA Module 1: https://www.backblaze.com/company/policy/dpa-module-1\n- DPA Module 2: https://www.backblaze.com/company/policy/dpa-module-2\n- DPA Module 3: https://www.backblaze.com/company/policy/dpa-module-3\n- Cookie Notice: https://www.backblaze.com/company/policy/cookies\n- Copyright: https://www.backblaze.com/company/policy/copyright\n- Payments & Refunds: https://www.backblaze.com/company/policy/payments-and-refunds\n- Service Level Agreement: https://www.backblaze.com/company/policy/sla\n- Using B2 Code: https://www.backblaze.com/company/policy/using-b2-code\n- Peering Policy: https://www.backblaze.com/company/policy/peering-policy\n- Law Enforcement Requests: https://www.backblaze.com/company/policy/law-enforcement-requests"
+  },
+  {
+   "at": "2026-12-22T16:58:39.123Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "unlimited",
+     "external",
+     "drive",
+     "days",
+     "backup",
+     "server",
+     "network",
+     "retention",
+     "deleted",
+     "ordinary"
+    ]
+   },
+   "answer": "[doc3 #85] Misuse \"unlimited\" Services, including by backing up or storing data beyond the scope of the Servic [cut in this transcript]\n[doc3 #7] Artificial IntelligenceAI training and inference storage Cloud Application DataS3-compatible app bac [cut in this transcript]\n[doc3 #14] DocsTechnical documentation Resource HubGuides, research, and insights Customer StoriesReal-world c [cut in this transcript]\n[doc3 #15] Computer Backup\n[doc3 #16] BusinessEnterprise-grade endpoint backup PersonalUnlimited Mac and PC backup PricingUnlimited data  [cut in this transcript]\n[doc3 #21] Artificial Intelligence Cloud Application Data Powered by Backblaze Content Delivery Backup & Archi [cut in this transcript]\n[doc3 #26] Docs Resource Hub Customer Stories Trust Center Why Backblaze Drive Stats Blog Startup Program\n[doc3 #72] Attempt to gain unauthorized access to the Service or its related systems or networks.\n[doc3 #73] Probe, scan, or test the vulnerability of our systems or networks, except as expressly permitted un [cut in this transcript]\n[doc3 #90] Fail to pay for the Service for more than fifteen (15) days past the payment due date, unless the p [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:58:39.129Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "30",
+     "thirty",
+     "deleted",
+     "retained",
+     "retention",
+     "disconnect",
+     "connected",
+     "ordinary",
+     "intended",
+     "servers"
+    ]
+   },
+   "answer": "[doc2 #110, part of a longer passage] t limitations or conditions. However, “unlimited” or any referral or sug [cut in this transcript]\n[doc2 #156] Either party may terminate the Service(s), and thereby these Terms, if: (a) one party is in breach [cut in this transcript]\n[doc2 #60] The Site and Service(s) are not intended for children under 13. Backblaze does not knowingly collec [cut in this transcript]\n[doc2 #78, part of a longer passage] pose, or non-infringement. Without limitation to the foregoing, we provid [cut in this transcript]\n[doc2 #131, part of a longer passage] d evaluating, which is called a “Beta Service.” Beta Service may not be  [cut in this transcript]\n[doc2 #164, part of a longer passage] , and non-infringement. Without limitation to the foregoing, we provide  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:58:39.135Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "30",
+     "year",
+     "version",
+     "history",
+     "forever",
+     "permanently",
+     "continuous",
+     "automatic",
+     "pricing"
+    ]
+   },
+   "answer": "[doc1 #213] Extended version history offers optional Forever retention for an added fee.\n[doc1 #102] Automatic and continuous — backs up as you work\n[doc1 #211] Forever file version retention available\n[doc1 #10] Pricing\n[doc1 #16] BusinessEnterprise-grade endpoint backup PersonalUnlimited Mac and PC backup PricingUnlimited data  [cut in this transcript]\n[doc1 #28] Business Personal Pricing\n[doc1 #38] Never lose a file again. Automatic, set-and-forget backup for $9/month.\n[doc1 #71] 2 YEARS\n[doc1 #75] Yearly\n[doc1 #98] Automatic Cloud Backup That Runs Silently in the Background — No Tech Skills Needed"
+  },
+  {
+   "at": "2026-12-22T16:58:45.594Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "archive",
+     "archiving",
+     "storage",
+     "infrastructure",
+     "workloads",
+     "fair",
+     "excessive",
+     "capacity",
+     "bandwidth",
+     "loss"
+    ]
+   },
+   "answer": "[doc2 #5] B2 Cloud Storage S3-compatible object storage for AI and apps B2 Overdrive Built for high-throughput [cut in this transcript]\n[doc2 #7] Artificial IntelligenceAI training and inference storage Cloud Application DataS3-compatible app bac [cut in this transcript]\n[doc2 #110, part of a longer passage] s and directly attached external drives. “Unlimited” does not permit use [cut in this transcript]\n[doc2 #0] Backblaze announces multi-exabyte storage agreement with CoreWeave. Read the announcement\n[doc2 #4] Cloud Storage\n[doc2 #19] B2 Cloud Storage B2 Overdrive B2 for Neoclouds\n[doc2 #21] Artificial Intelligence Cloud Application Data Powered by Backblaze Content Delivery Backup & Archi [cut in this transcript]\n[doc2 #57] Part B – Service Terms of Use: Applies when you create an account or use any Backblaze products or  [cut in this transcript]\n[doc2 #72, part of a longer passage] licable third party and are governed by their respective terms and privac [cut in this transcript]\n[doc2 #80, part of a longer passage] est extent permitted by law, neither Backblaze nor any of our service pro [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:58:45.599Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "history",
+     "retention",
+     "fee",
+     "external drives",
+     "connected",
+     "NAS",
+     "server",
+     "directly",
+     "device",
+     "license"
+    ]
+   },
+   "answer": "[doc1 #213] Extended version history offers optional Forever retention for an added fee.\n[doc1 #154] All user-generated data will be backed up from computers and connected external drives.\n[doc1 #67] Less than a coffee a month to protect a lifetime of photos, videos, and files. No storage limits. N [cut in this transcript]\n[doc1 #148] Backblaze Computer Backup packages the features you need at competitive, transparent prices. Our u [cut in this transcript]\n[doc1 #174] Deployed directly or via tools including MSI Installer, JAMF, and Munki\n[doc1 #211] Forever file version retention available\n[doc1 #226] Our Computer Backup service costs just $9 per month. Also, you can save $9 annually by signing up  [cut in this transcript]\n[doc1 #230] Yes. You can access your backed up data in three ways. It’s always free to download your data from [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:58:45.601Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "excessive",
+     "capacity",
+     "bandwidth",
+     "archive",
+     "storage",
+     "supported devices",
+     "workloads",
+     "data centers"
+    ]
+   },
+   "answer": "[doc3 #85] Misuse \"unlimited\" Services, including by backing up or storing data beyond the scope of the Servic [cut in this transcript]\n[doc3 #5] B2 Cloud Storage S3-compatible object storage for AI and apps B2 Overdrive Built for high-throughput [cut in this transcript]\n[doc3 #7] Artificial IntelligenceAI training and inference storage Cloud Application DataS3-compatible app bac [cut in this transcript]\n[doc3 #80] Use the Service as the basis for any blockchain, distributed ledger, or similar consensus mechanism [cut in this transcript]\n[doc3 #0] Backblaze announces multi-exabyte storage agreement with CoreWeave. Read the announcement\n[doc3 #4] Cloud Storage\n[doc3 #19] B2 Cloud Storage B2 Overdrive B2 for Neoclouds\n[doc3 #21] Artificial Intelligence Cloud Application Data Powered by Backblaze Content Delivery Backup & Archi [cut in this transcript]\n[doc3 #84] Circumvent, or attempt to circumvent, storage space limits, pricing, or other Service restrictions.\n[doc3 #86] Use the Service beyond the number of devices, users, or storage scope permitted under your plan, in [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T16:58:54.718Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "All user-generated data will be backed up from computers and connected external drives.",
+    "binding_doc": "doc2",
+    "binding_quote": "Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives.",
+    "limit_words": [
+     "directly attached"
+    ],
+    "kind": "narrows",
+    "affects_me": "no",
+    "my_words": "",
+    "why": "The public page says connected external drives generally, while the terms limit the design to drives directly attached to an individual computer and exclude shared storage systems.",
+    "ask": "Does my one-Mac setup with 40 TB spread across directly attached external drives fall within the supported per-device license, with every drive included?",
+    "disclosed_note": ""
+   },
+   "answer": "HOLD: both quotes are real, but doc1 does mention direct:\n- Deployed directly or via tools including MSI Installer, JAMF, and Munki\nIf that already tells the reader about the limit, drop this gap. If it does not, call again with disclosed_note."
+  },
+  {
+   "at": "2026-12-22T16:58:54.722Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "No storage limits. No hidden fees. No surprises.",
+    "binding_doc": "doc2",
+    "binding_quote": "“unlimited” or any referral or suggestion to such strictly refers to you or any authorized accessing and/or using the Service(s) under those circumstances in the ordinary and intended use of the applicable Service(s), as specified in our product descriptions.",
+    "limit_words": [
+     "ordinary",
+     "intended use"
+    ],
+    "kind": "narrows",
+    "affects_me": "unclear",
+    "my_words": "",
+    "why": "The advertised absence of storage limits is subject to Backblaze’s ordinary-and-intended-use standard, but the terms do not state whether a 40 TB personal backup crosses that standard.",
+    "ask": "Is a personal 40 TB backup from one Mac and its directly attached drives fully covered at the advertised price, with no data-volume threshold, fair-use cap, throttling, or later requirement to reduce usage?",
+    "disclosed_note": ""
+   },
+   "answer": "ACCEPTED as gap 1. Words starting with ordina, intend: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T16:58:54.725Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Never lose a file again. Automatic, set-and-forget backup for $9/month.",
+    "binding_doc": "doc2",
+    "binding_quote": "To maintain full functionality and continued backups, you are responsible for keeping your operating system and Backblaze software updated to versions currently supported by Backblaze.",
+    "limit_words": [
+     "responsible",
+     "updated"
+    ],
+    "kind": "narrows",
+    "affects_me": "unclear",
+    "my_words": "",
+    "why": "The set-and-forget promise omits that continued backups depend on keeping both macOS and the Backblaze software on supported versions.",
+    "ask": "Which macOS versions are currently supported, and what warning will I receive before an OS or Backblaze version becomes unsupported and backups stop?",
+    "disclosed_note": ""
+   },
+   "answer": "ACCEPTED as gap 2. Words starting with respon, update: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T16:58:58.879Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "All user-generated data will be backed up from computers and connected external drives.",
+    "binding_doc": "doc2",
+    "binding_quote": "Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives.",
+    "limit_words": [
+     "directly attached"
+    ],
+    "kind": "narrows",
+    "affects_me": "no",
+    "my_words": "",
+    "why": "The public page says connected external drives generally, while the terms limit the design to drives directly attached to an individual computer and exclude shared storage systems.",
+    "ask": "Does my one-Mac setup with 40 TB spread across directly attached external drives fall within the supported per-device license, with every drive included?",
+    "disclosed_note": "The public phrase “Deployed directly or via tools including MSI Installer, JAMF, and Munki” concerns software deployment methods; it does not explain that external drives must be directly attached or that NAS and shared storage are excluded."
+   },
+   "answer": "ACCEPTED as gap 3. The report will show those passages too."
+  },
+  {
+   "at": "2026-12-22T16:59:03.472Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "One Mac fits the per-device license.",
+     "Directly attached external drives are part of the intended backup use.",
+     "The public page itself discloses that optional Forever version retention costs extra."
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T165826-790f3eae. Give the person this text unchanged:\n\n**GAPS FOUND, NONE SHOWN TO AFFECT YOU**\n\n**† 1. The terms narrow this** (affects you: unclear)\n- Public page: \"No storage limits. No hidden fees. No surprises.\" (https://www.backblaze.com/cloud-backup/personal)\n- Binding text: \"“unlimited” or any referral or suggestion to such strictly refers to you or any authorized accessing and/or using the Service(s) under those circumstances in the ordinary and intended use of the applicable Service(s), as specified in our product descriptions.\" (https://www.backblaze.com/company/policy/terms-of-service)\n- Words on the public page starting with \"ordina\", \"intend\": 0\n- The advertised absence of storage limits is subject to Backblaze’s ordinary-and-intended-use standard, but the terms do not state whether a 40 TB personal backup crosses that standard.\n- Ask them: Is a personal 40 TB backup from one Mac and its directly attached drives fully covered at the advertised price, with no data-volume threshold, fair-use cap, throttling, or later requirement to reduce usage?\n\n**† 2. The terms narrow this** (affects you: unclear)\n- Public page: \"Never lose a file again. Automatic, set-and-forget backup for $9/month.\" (https://www.backblaze.com/cloud-backup/personal)\n- Binding text: \"To maintain full functionality and continued backups, you are responsible for keeping your operating system and Backblaze software updated to versions currently supported by Backblaze.\" (https://www.backblaze.com/company/policy/terms-of-service)\n- Words on the public page starting with \"respon\", \"update\": 0\n- The set-and-forget promise omits that continued backups depend on keeping both macOS and the Backblaze software on supported versions.\n- Ask them: Which macOS versions are currently supported, and what warning will I receive before an OS or Backblaze version becomes unsupported and backups stop?\n\n**† 3. The terms narrow this** (affects you: no)\n- Public page: \"All user-generated data will be backed up from computers and connected external drives.\" (https://www.backblaze.com/cloud-backup/personal)\n- Binding text: \"Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives.\" (https://www.backblaze.com/company/policy/terms-of-service)\n- The public page does mention \"direct…\": \"Deployed directly or via tools including MSI Installer, JAMF, and Munki\"\n- The public page says connected external drives generally, while the terms limit the design to drives directly attached to an individual computer and exclude shared storage systems.\n- Ask them: Does my one-Mac setup with 40 TB spread across directly attached external drives fall within the supported per-device license, with every drive included?\n\nCompared, no gap marked: One Mac fits the per-device license.; Directly attached external drives are part of the intended backup use.; The public page itself discloses that optional Forever version retention costs extra..\n\nRead: https://www.backblaze.com/cloud-backup/personal (1955 words, 2026-12-22T16:58Z); https://www.backblaze.com/company/policy/terms-of-service (7256 words, 2026-12-22T16:58Z); https://www.backblaze.com/company/policy/acceptable-use-policy (993 words, 2026-12-22T16:58Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}
