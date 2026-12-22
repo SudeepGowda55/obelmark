@@ -1,0 +1,38 @@
+// Used by ./obelmark. Everything the agent can do is listed here: five Obelmark tools and nothing else.
+{
+  models: {
+    mode: "merge",
+    providers: {
+      groq: {
+        baseUrl: "https://api.groq.com/openai/v1",
+        apiKey: "${GROQ_API_KEY}",
+        api: "openai-completions",
+        models: [
+          { id: "openai/gpt-oss-120b", name: "GPT OSS 120B", reasoning: true, contextWindow: 131072, maxTokens: 4000 },
+          { id: "openai/gpt-oss-20b", name: "GPT OSS 20B", reasoning: true, contextWindow: 131072, maxTokens: 4000 },
+        ],
+      },
+      bedrock: {
+        baseUrl: "https://bedrock-runtime.ap-southeast-2.amazonaws.com/openai/v1",
+        apiKey: "${AWS_BEARER_TOKEN_BEDROCK}",
+        api: "openai-completions",
+        models: [{ id: "global.moonshotai.kimi-k3.1", name: "Kimi K3.1", reasoning: true, contextWindow: 131072, maxTokens: 8000 }],
+      },
+    },
+  },
+  agents: {
+    defaults: {
+      skills: ["obelmark"],
+      skipBootstrap: true,
+      contextInjection: "never",
+    },
+  },
+  tools: { profile: "full", allow: ["obelmark_*"], toolSearch: false },
+  plugins: {
+    allow: ["obelmark"],
+    load: { paths: ["${OBELMARK_DIR}/plugin"] },
+    slots: { memory: "none" },
+    entries: { obelmark: { enabled: true } },
+  },
+  gateway: { mode: "local", bind: "loopback" },
+}

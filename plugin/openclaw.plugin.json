@@ -1,0 +1,12 @@
+{
+  "id": "obelmark",
+  "name": "Obelmark",
+  "description": "Finds where an organisation's public page and its binding terms disagree, with every quote checked against the source text.",
+  "categories": ["other"],
+  "contracts": {
+    "tools": ["obelmark_start", "obelmark_open", "obelmark_search", "obelmark_mark", "obelmark_finish"]
+  },
+  "skills": ["./skills"],
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

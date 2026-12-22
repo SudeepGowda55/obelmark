@@ -1,0 +1,18 @@
+#!/bin/sh
+# Runs one check in an isolated OpenClaw: own config, own state, no gateway, no personal files.
+# Usage: ./obelmark "https://example.com/pricing I pay by crypto and may cancel after a week"
+set -eu
+OBELMARK_DIR=$(cd "$(dirname "$0")" && pwd)
+export OBELMARK_DIR
+[ -f "$OBELMARK_DIR/.env" ] && { set -a; . "$OBELMARK_DIR/.env"; set +a; }
+[ -d "$OBELMARK_DIR/.cache/node/bin" ] && PATH="$OBELMARK_DIR/.cache/node/bin:$PATH"
+claw="$OBELMARK_DIR/.cache/openclaw/node_modules/.bin/openclaw"
+[ -x "$claw" ] || { echo "Run ./setup.sh first." >&2; exit 1; }
+state="$OBELMARK_DIR/.cache/state"; home="$OBELMARK_DIR/.cache/home"; work="$OBELMARK_DIR/workspace"
+mkdir -p "$state" "$home" "$work/inputs"
+# env -i: the agent process sees one model key and nothing else from your shell
+exec env -i PATH="$PATH" HOME="$home" TMPDIR="${TMPDIR:-/tmp}" LANG=en_US.UTF-8 \
+  OBELMARK_DIR="$OBELMARK_DIR" OPENCLAW_STATE_DIR="$state" OPENCLAW_CONFIG_PATH="$OBELMARK_DIR/openclaw.config.json5" \
+  GROQ_API_KEY="${GROQ_API_KEY:-}" AWS_BEARER_TOKEN_BEDROCK="${AWS_BEARER_TOKEN_BEDROCK:-}" \
+  "$claw" agent exec "\$obelmark $1" --config "$OBELMARK_DIR/openclaw.config.json5" --state-dir "$state" --cwd "$work" \
+  --model "${OBELMARK_MODEL:-groq/openai/gpt-oss-120b}" --thinking "${OBELMARK_THINKING:-low}" --code-mode direct --timeout 600 ${OBELMARK_JSON:+--json}

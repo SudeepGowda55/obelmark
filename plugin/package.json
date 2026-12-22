@@ -1,0 +1,13 @@
+{
+  "name": "openclaw-obelmark",
+  "version": "0.1.0",
+  "description": "Finds where an organisation's public page and its binding terms disagree, with every quote checked against the source text.",
+  "license": "MIT",
+  "type": "module",
+  "files": ["index.js", "source.js", "openclaw.plugin.json", "skills"],
+  "peerDependencies": { "openclaw": ">=2026.12.0" },
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "compat": { "pluginApi": ">=2026.12.0", "minGatewayVersion": "2026.12.0" }
+  }
+}
