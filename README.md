@@ -94,6 +94,8 @@ If a page needs a login or blocks tools, save its text as `workspace/inputs/form
 
 The gap to look for was written down before each case was first run. For Mullvad and Backblaze I later accepted a second line that says the same thing. Counting only the line first written down, both K3.1 rounds score 9 of 12 on the first six cases and the K2.5 round 11 of 12. "Fair, weak, wrong" is a reading by the AI assistant that helped build this, not by an independent judge.
 
+The grant control is still a weak spot. On each model one run raised a false alarm, and the other could not read a linked policy page (a plain request returned one word) and said so.
+
 One K2.5 run stopped on a wrong setting before it read anything, and I ran it again. No other run was replaced. After these rounds I lowered the shortest quote the code accepts from three words to two, because it refused "Students only"; the rounds were not repeated.
 
 ## Limits
