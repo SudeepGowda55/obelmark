@@ -1,5 +1,5 @@
 // Turns the recorded runs into one static page. Run from the project folder: node site/build.js
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const json = (f) => JSON.parse(readFileSync(f, "utf8"));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -16,32 +16,52 @@ function outcome(r, c) {
 const host = (u) => new URL(u).host.replace(/^www\./, "");
 const local = (iso) => iso.slice(0, 16).replace("T", " ") + " UTC";
 
-const toRows = (runs) => cases.flatMap((c) => runs.filter((r) => r.case === c.id).map((r) => {
-  const marks = r.report?.marks ?? [];
-  return { c, r, marks, right: outcome(r, c), verdicts: marks.map((_, i) => review[`${r.case}-${r.run}`]?.[i]?.verdict ?? "unreviewed") };
-}));
-const rows = toRows(load("runs")), first = toRows(load("runs/first-version"));
-const sum = (f) => rows.reduce((n, x) => n + f(x), 0);
+const ROUNDS = [
+  { dir: "runs/first-version", name: "First version, Kimi K3.1", reviewed: false },
+  { dir: "runs/kimi-k2.5", name: "Final version, Kimi K2.5", reviewed: true },
+  { dir: "runs/kimi-k3.1", name: "Final version, Kimi K3.1", reviewed: true },
+];
 const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
-const gapRows = rows.filter((x) => x.c.expect_affects), controlRows = rows.filter((x) => !x.c.expect_affects);
-const all = rows.flatMap((x) => x.verdicts);
-const totals = {
-  runs: rows.length, found: gapRows.filter((x) => x.right === "found").length, unclear: gapRows.filter((x) => x.right === "found, effect unclear").length, gapRuns: gapRows.length,
-  quiet: controlRows.filter((x) => x.right === "quiet").length, controlRuns: controlRows.length,
-  marks: all.length, fair: all.filter((v) => v === "fair").length, weak: all.filter((v) => v === "weak").length, wrong: all.filter((v) => v === "wrong").length,
-  rejected: sum((x) => x.r.report?.rejectedByCode ?? 0), held: sum((x) => x.r.report?.heldByCode ?? 0),
-  medianSeconds: median(rows.map((x) => x.r.seconds)), slowest: Math.max(...rows.map((x) => x.r.seconds)),
-  verbatim: rows.filter((x) => x.r.replyMatchesReport).length, documents: sum((x) => x.r.report?.documents.length ?? 0),
-  dropped: sum((x) => x.r.report?.dropped?.length ?? 0),
-  medianWords: median(rows.map((x) => (x.r.report?.documents ?? []).reduce((n, d) => n + d.words, 0))).toLocaleString("en"),
-  firstRuns: first.length, firstFound: first.filter((x) => x.right.startsWith("found")).length, firstGapRuns: first.filter((x) => x.c.expect_affects).length,
-  firstAlarms: first.filter((x) => x.right === "false alarm").length, firstControlRuns: first.filter((x) => !x.c.expect_affects).length,
+const count = (list, f) => list.filter(f).length;
+for (const round of ROUNDS) {
+  const runs = load(round.dir);
+  round.rows = cases.flatMap((c) => runs.filter((r) => r.case === c.id).map((r) => {
+    const marks = r.report?.marks ?? [];
+    const key = `${round.dir.slice(5)}/${r.case}-${r.run}`;
+    const notes = marks.map((_, i) => review[key]?.[i]);
+    if (round.reviewed && notes.some((n) => !n)) console.warn("No review for", key);
+    return { c, r, marks, notes, right: outcome(r, c) };
+  }));
+  const gap = round.rows.filter((x) => x.c.expect_affects), control = round.rows.filter((x) => !x.c.expect_affects);
+  const verdicts = round.rows.flatMap((x) => x.notes.map((n) => n?.verdict));
+  const reports = round.rows.filter((x) => x.r.report);
+  round.t = {
+    runs: round.rows.length, finished: count(round.rows, (x) => x.r.ok), found: count(gap, (x) => x.right.startsWith("found")), gapRuns: gap.length,
+    alarms: count(control, (x) => x.right === "false alarm"), controlRuns: control.length,
+    marks: verdicts.length, fair: count(verdicts, (v) => v === "fair"), weak: count(verdicts, (v) => v === "weak"), wrong: count(verdicts, (v) => v === "wrong"),
+    rejected: reports.reduce((n, x) => n + x.r.report.rejectedByCode, 0), held: reports.reduce((n, x) => n + x.r.report.heldByCode, 0),
+    dropped: reports.reduce((n, x) => n + (x.r.report.dropped?.length ?? 0), 0),
+    reworded: count(reports, (x) => !x.r.replyMatchesReport), seconds: median(round.rows.map((x) => x.r.seconds)),
+    words: median(reports.map((x) => x.r.report.documents.reduce((n, d) => n + d.words, 0))),
+  };
+}
+const final = ROUNDS.at(-1), rows = final.rows;
+const COLUMNS = [
+  ["Runs that finished", (t) => `${t.finished} of ${t.runs}`], ["Expected gap found", (t) => `${t.found} of ${t.gapRuns}`], ["False alarms on the two controls", (t) => `${t.alarms} of ${t.controlRuns}`],
+  ["Marks judged fair, weak, wrong", (t, r) => (r.reviewed ? `${t.fair}, ${t.weak}, ${t.wrong}` : `${t.marks} marks, not judged`)],
+  ["Marks refused by code", (t) => t.rejected], ["Marks held for a second look", (t) => t.held], ["Marks the agent dropped on review", (t, r) => (r.reviewed ? t.dropped : "no review step yet")],
+  ["Replies that reworded the report", (t) => t.reworded], ["Median seconds", (t) => t.seconds], ["Median words read", (t) => t.words.toLocaleString("en")],
+];
+const summary = [`| | ${ROUNDS.map((r) => r.name).join(" | ")} |`, `|---|${ROUNDS.map(() => "---").join("|")}|`, ...COLUMNS.map(([h, f]) => `| ${h} | ${ROUNDS.map((r) => f(r.t, r)).join(" | ")} |`)].join("\n");
+const byCase = [`| Case | ${ROUNDS.map((r) => r.name).join(" | ")} |`, `|---|${ROUNDS.map(() => "---").join("|")}|`,
+  ...cases.map((c) => `| ${c.title} | ${ROUNDS.map((r) => r.rows.filter((x) => x.c === c).map((x) => x.right).join("; ") || "not run").join(" | ")} |`)].join("\n");
+const fill = (file, tag, text) => writeFileSync(file, readFileSync(file, "utf8").replace(new RegExp(`(<!-- ${tag} -->)[\\s\\S]*(<!-- /${tag} -->)`), (_, a, b) => `${a}\n${text}\n${b}`));
+fill("README.md", "results", `${summary}\n\n${byCase}`);
+fill("submission.md", "results", summary);
+const htmlTable = (md) => {
+  const [head, , ...body] = md.split("\n").map((l) => l.slice(1, -1).split("|").map((x) => esc(x.trim())));
+  return `<table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${body.map(([h, ...cells]) => `<tr><th scope="row">${h}</th>${cells.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 };
-if (all.includes("unreviewed")) console.warn("Some marks have no entry in cases/review.json");
-writeFileSync("runs/totals.txt", Object.entries(totals).map(([k, v]) => `${k}: ${v}`).join("\n") + "\n");
-const table = ["| Case | Run | Expected gap | Marks (fair / weak / wrong) | Rejected | Held | Dropped on review | Seconds |", "|---|---|---|---|---|---|---|---|",
-  ...rows.map((x) => `| ${x.c.id} | ${x.r.run} | ${x.right} | ${["fair", "weak", "wrong"].map((v) => x.verdicts.filter((y) => y === v).length).join(" / ")} | ${x.r.report?.rejectedByCode ?? "-"} | ${x.r.report?.heldByCode ?? "-"} | ${x.r.report?.dropped?.length ?? "-"} | ${x.r.seconds} |`)].join("\n");
-if (existsSync("README.md")) writeFileSync("README.md", readFileSync("README.md", "utf8").replace(/(<!-- results -->)[\s\S]*(<!-- \/results -->)/, `$1\n${table}\n$2`));
 
 const lit = (quote, passage) => {
   const at = passage.toLowerCase().indexOf(quote.toLowerCase().trim());
@@ -69,7 +89,7 @@ const step = (e) => {
 const section = (c) => {
   const x = rows.find((y) => y.c.id === c.id && y.r.run === 1);
   if (!x) return "";
-  const notes = review[`${c.id}-1`] ?? [];
+  const notes = x.notes;
   const u = x.r.usage ?? {};
   const order = { yes: 0, unclear: 1, no: 2 };
   const marks = x.marks.map((m, i) => ({ m, n: notes[i] })).sort((p, q) => order[p.m.affects] - order[q.m.affects]);
@@ -89,6 +109,5 @@ writeFileSync("site/index.html", readFileSync("site/template.html", "utf8")
   .replaceAll("{{heroDate}}", local(heroCase.r.at).slice(0, 10))
   .replace("{{caseLinks}}", () => cases.map((c) => `<li><a href="#${c.id}">${esc(c.title)}</a></li>`).join(""))
   .replace("{{cases}}", () => cases.map(section).join("\n"))
-  .replace("{{rows}}", () => rows.map((x) => `<tr><th scope="row">${esc(x.c.title)}</th><td>${x.r.run}</td><td class="${x.right.replace(/\W+/g, "-")}">${x.right}</td><td>${x.marks.length}</td><td>${x.r.report?.rejectedByCode ?? "-"}</td><td>${x.r.report?.heldByCode ?? "-"}</td><td>${x.r.report?.dropped?.length ?? "-"}</td><td>${x.r.seconds}</td></tr>`).join(""))
-  .replace(/\{\{t\.(\w+)\}\}/g, (_, k) => totals[k]));
-console.log(totals);
+  .replace("{{summary}}", () => htmlTable(summary)).replace("{{byCase}}", () => htmlTable(byCase)));
+console.log(summary);

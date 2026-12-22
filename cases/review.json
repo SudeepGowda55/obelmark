@@ -1,0 +1,140 @@
+{
+ "kimi-k2.5/mullvad-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k2.5/mullvad-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k2.5/backblaze-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "weak",
+   "note": "\"Connected\" and \"directly attached\" say nearly the same thing."
+  }
+ ],
+ "kimi-k2.5/backblaze-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "weak",
+   "note": "The person has one Mac, which one licence covers."
+  },
+  {
+   "verdict": "weak",
+   "note": "The person's drives are directly attached, so this line does not limit them."
+  }
+ ],
+ "kimi-k2.5/protonvpn-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "weak",
+   "note": "Cancelling at the end of a paid period is what most readers expect."
+  }
+ ],
+ "kimi-k2.5/protonvpn-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k2.5/surfshark-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "weak",
+   "note": "A speed disclaimer is general wording, not the refund rule the person asked about."
+  }
+ ],
+ "kimi-k2.5/surfshark-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k2.5/hostinger-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  }
+ ],
+ "kimi-k2.5/vercel-1": [
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "weak",
+   "note": "The pricing page already says the free plan is limited to usage caps."
+  },
+  {
+   "verdict": "wrong",
+   "note": "Both lines say the same thing."
+  },
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "wrong",
+   "note": "A log retention figure is not a promise about keeping the site online."
+  }
+ ],
+ "kimi-k2.5/vercel-2": [
+  {
+   "verdict": "fair",
+   "note": ""
+  },
+  {
+   "verdict": "weak",
+   "note": "Training on content is worth knowing but does not take back \"free\"."
+  }
+ ],
+ "kimi-k2.5/render-1": [
+  {
+   "verdict": "weak",
+   "note": "General termination wording. The 30-day expiry of free databases was missed."
+  },
+  {
+   "verdict": "weak",
+   "note": "General data wording. The 30-day expiry of free databases was missed."
+  }
+ ],
+ "kimi-k2.5/nlnet-2": [
+  {
+   "verdict": "weak",
+   "note": "A cap on hourly rates is real, but the amount on offer is unchanged."
+  }
+ ]
+}

@@ -8,9 +8,9 @@ tags: devchallenge, openclawchallenge, ai, opensource
 
 ## What it does
 
-Mullvad's pricing page offers a 14-day money-back guarantee, "except for cash payments". The same page gives 10% off if you pay in cryptocurrency. Two links away, the refund page says: "We don't issue refunds for cryptocurrency payments."
+Mullvad's pricing page offers a 14-day money-back guarantee, "except for cash payments". The same page gives 10% off if you pay in cryptocurrency. The refund page it links to says: "We don't issue refunds for cryptocurrency payments."
 
-I pay for things in crypto. If I had paid on the strength of the first page, I would have found the second one when I asked for my money.
+Somebody who pays in Bitcoin on the strength of the first page finds the second one when they ask for their money.
 
 **Obelmark** is an OpenClaw plugin for that moment before you commit: a subscription, a plan, a contest, a grant. You send your agent the address and one sentence about yourself. It finds the terms, reads both sides, and marks the lines that disagree with a †, the mark editors once put beside a doubtful line. It tells you whether the gap touches you and what to ask first.
 
@@ -30,8 +30,20 @@ The plugin gives the agent five tools: start, open, search, mark and finish. My 
 
 ### What happened on real pages
 
-<!-- numbers -->
-<!-- /numbers -->
+<!-- results -->
+| | First version, Kimi K3.1 | Final version, Kimi K2.5 | Final version, Kimi K3.1 |
+|---|---|---|---|
+| Runs that finished | 14 of 14 | 17 of 18 | 1 of 1 |
+| Expected gap found | 12 of 12 | 11 of 14 | 1 of 1 |
+| False alarms on the two controls | 2 of 2 | 1 of 4 | 0 of 0 |
+| Marks judged fair, weak, wrong | 24 marks, not judged | 16, 10, 2 | 0, 0, 0 |
+| Marks refused by code | 1 | 15 | 0 |
+| Marks held for a second look | 9 | 12 | 1 |
+| Marks the agent dropped on review | no review step yet | 6 | 0 |
+| Replies that reworded the report | 0 | 11 | 0 |
+| Median seconds | 46 | 49 | 51 |
+| Median words read | 10,204 | 10,204 | 2,121 |
+<!-- /results -->
 
 Two things I got wrong first:
 

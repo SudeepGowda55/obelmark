@@ -8,7 +8,7 @@ An obelus (†) is the mark editors once put beside a doubtful line. This puts o
 
 ## Who it is for
 
-Anyone about to sign up, enter, apply or pay on the strength of a public page. The page says "30-day money-back guarantee". The refund policy, three links away, says payments in crypto are not refunded. Nobody reads both, and the gap only shows up when you ask for the money.
+Anyone about to sign up, enter, apply or pay on the strength of a public page. The page says "30-day money-back guarantee". The refund policy says payments in crypto are not refunded. Few people read both, and the gap shows up when you ask for the money.
 
 You send one message: the address, and a sentence about you.
 
@@ -50,10 +50,31 @@ If a page needs a login or blocks tools, save its text as `workspace/inputs/form
 
 ## Results
 
-<!-- numbers -->
-<!-- /numbers -->
-
 <!-- results -->
+| | First version, Kimi K3.1 | Final version, Kimi K2.5 | Final version, Kimi K3.1 |
+|---|---|---|---|
+| Runs that finished | 14 of 14 | 17 of 18 | 1 of 1 |
+| Expected gap found | 12 of 12 | 11 of 14 | 1 of 1 |
+| False alarms on the two controls | 2 of 2 | 1 of 4 | 0 of 0 |
+| Marks judged fair, weak, wrong | 24 marks, not judged | 16, 10, 2 | 0, 0, 0 |
+| Marks refused by code | 1 | 15 | 0 |
+| Marks held for a second look | 9 | 12 | 1 |
+| Marks the agent dropped on review | no review step yet | 6 | 0 |
+| Replies that reworded the report | 0 | 11 | 0 |
+| Median seconds | 46 | 49 | 51 |
+| Median words read | 10,204 | 10,204 | 2,121 |
+
+| Case | First version, Kimi K3.1 | Final version, Kimi K2.5 | Final version, Kimi K3.1 |
+|---|---|---|---|
+| A VPN, paid in Bitcoin | found; found | found; found | found |
+| Unlimited backup, 40 TB of it | found, effect unclear; found | found; found | not run |
+| A VPN, paid by bank transfer | found; found | found; found | not run |
+| A VPN, paid with a prepaid card | found; found | found; found | not run |
+| Web hosting, paid in crypto | found; found | found; failed | not run |
+| A bakery shop on a free plan | found; found | found; found | not run |
+| This contest, entered from India | false alarm; false alarm | quiet; quiet | not run |
+| A free database for a year | not run | missed; missed | not run |
+| A grant application | not run | quiet; false alarm | not run |
 <!-- /results -->
 
 ## Limits

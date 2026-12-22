@@ -35,12 +35,12 @@ a{color:inherit;text-underline-offset:.18em}
 .hero .right blockquote{font-size:clamp(1.3rem,2.25vw,2rem);line-height:1.24;font-weight:500}
 .hero .src{margin:1rem 0 0;font-size:.95rem}
 .hero .gutter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4.4rem;height:4.4rem;border-radius:50%;background:var(--flame);color:var(--bark);display:grid;place-items:center;font:700 2.6rem/1 Piazzolla,serif;padding:0}
-.lead{padding:clamp(2.5rem,6vw,5rem) 0 1rem}
+.lead{padding-block:clamp(2.5rem,6vw,5rem) 1rem}
 .lead h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;margin:0 0 1rem;max-width:22ch;font-weight:650;letter-spacing:-.01em}
 .lead p,.prose p,.prose li{max-width:66ch}
 h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin:0 0 1rem;font-weight:650}
 .links{list-style:none;padding:0;margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem}
-.block{padding:clamp(2rem,5vw,4rem) 0}
+.block{padding-block:clamp(2rem,5vw,4rem)}
 .case{padding:2.4rem 0;border-top:2px solid var(--ink)}
 .case h3{font-size:clamp(1.4rem,2.4vw,1.8rem);margin:0 0 .3rem;line-height:1.2}
 .said{margin:0 0 .8rem;max-width:66ch}
@@ -105,10 +105,11 @@ footer{padding:2rem 0 3rem;font-size:.95rem}
 {{cases}}
 </div>
 <div class="wrap block" id="numbers">
- <h2>All {{t.runs}} runs, good and bad</h2>
- <p>The gap to look for in each case was written down and committed before the first run.</p>
- <div class="scroll" tabindex="0" role="region" aria-label="Results of every run"><table><thead><tr><th scope="col">Case</th><th scope="col">Run</th><th scope="col">Expected gap</th><th scope="col">Marks</th><th scope="col">Refused by code</th><th scope="col">Sent back for a second look</th><th scope="col">Dropped on review</th><th scope="col">Seconds</th></tr></thead><tbody>{{rows}}</tbody></table></div>
- {{numbersNote}}
+ <h2>Every run, good and bad</h2>
+ <p>Nine cases, two of them controls where the honest answer is that nothing stops the person. The gap to look for was written down before a case was first run. No recorded run was replaced to get a better result.</p>
+ <div class="scroll" tabindex="0" role="region" aria-label="Totals for each round">{{summary}}</div>
+ <p>The first version raised false alarms on this contest's own rules, so it got a review step and one loophole closed. “Fair, weak, wrong” is a reading of each pair by the AI assistant that helped build this, not by an independent judge.</p>
+ <div class="scroll" tabindex="0" role="region" aria-label="Outcome of every case">{{byCase}}</div>
 </div>
 <div class="bark"><div class="wrap block" id="how">
  <h2>How it works</h2>

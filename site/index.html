@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelmark: when the public page and the terms disagree</title>
+<meta name="description" content="An OpenClaw plugin that reads a public page and the binding terms before you commit, and marks the lines that disagree. Every quote is checked by code.">
+<meta property="og:title" content="Obelmark: when the public page and the terms disagree">
+<meta property="og:description" content="An OpenClaw plugin that marks the lines where the terms take back the promise. Every quote is checked by code.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%233b1c12'/><path d='M14 4h4v7h7v4h-7l-1 13h-2l-1-13H7v-4h7z' fill='%23ff8a5c'/></svg>">
+<link rel="preload" href="fonts/piazzolla.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Piazzolla;src:url(fonts/piazzolla.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Asap;src:url(fonts/asap.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--sky:#b9e0f0;--sky-soft:#d5edf6;--bark:#3b1c12;--bark-soft:#53291b;--ink:#1d1210;--on-bark:#fbe9df;--flame:#ff8a5c;--rust:#a8330c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--sky);color:var(--ink);font:1.0625rem/1.55 Asap,system-ui,sans-serif}
+h1,h2,h3,blockquote,.verdict{font-family:Piazzolla,Georgia,serif}
+a{color:inherit;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.bark :focus-visible,.bind :focus-visible{outline-color:var(--flame)}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:2}
+.wrap{max-width:74rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem)}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:min(44rem,92vh)}
+.hero>div{padding:clamp(1.4rem,3vw,2.4rem) clamp(1.1rem,4vw,3.4rem) clamp(2rem,4vw,3.4rem);display:flex;flex-direction:column}
+.hero .right{background:var(--bark);color:var(--on-bark)}
+.brand{font:700 1.35rem Piazzolla,serif;margin:0}
+.hero nav{display:flex;gap:1.3rem;flex-wrap:wrap}
+.hero blockquote{margin:auto 0 0;font-size:clamp(1.7rem,3.5vw,3.1rem);line-height:1.12;font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+.hero .right blockquote{font-size:clamp(1.3rem,2.25vw,2rem);line-height:1.24;font-weight:500}
+.hero .src{margin:1rem 0 0;font-size:.95rem}
+.hero .gutter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4.4rem;height:4.4rem;border-radius:50%;background:var(--flame);color:var(--bark);display:grid;place-items:center;font:700 2.6rem/1 Piazzolla,serif;padding:0}
+.lead{padding:clamp(2.5rem,6vw,5rem) 0 1rem}
+.lead h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;margin:0 0 1rem;max-width:22ch;font-weight:650;letter-spacing:-.01em}
+.lead p,.prose p,.prose li{max-width:66ch}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin:0 0 1rem;font-weight:650}
+.links{list-style:none;padding:0;margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem}
+.block{padding:clamp(2rem,5vw,4rem) 0}
+.case{padding:2.4rem 0;border-top:2px solid var(--ink)}
+.case h3{font-size:clamp(1.4rem,2.4vw,1.8rem);margin:0 0 .3rem;line-height:1.2}
+.said{margin:0 0 .8rem;max-width:66ch}
+.verdict{font-weight:700;margin:0 0 1rem;font-size:1.15rem;color:#7a2306}
+.pair{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:1.4rem}
+.pair>div{padding:1.3rem clamp(1.1rem,3vw,2.4rem) 1.2rem;min-width:0}
+.pub{background:var(--sky-soft)}.bind{background:var(--bark);color:var(--on-bark)}
+.pair h4{margin:0 0 .5rem;font-size:.98rem;font-weight:600}
+.pair blockquote{margin:0 0 .8rem;font-size:1.12rem;line-height:1.45}
+.pair a{font-size:.9rem;overflow-wrap:anywhere}
+mark{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:.16em;text-underline-offset:.2em;text-decoration-color:var(--rust);font-weight:650}
+.bind mark{text-decoration-color:var(--flame)}
+.dagger{position:absolute;left:50%;top:1rem;transform:translateX(-50%);width:2.2rem;height:2.2rem;border-radius:50%;background:var(--flame);color:var(--bark);display:grid;place-items:center;font:700 1.35rem/1 Piazzolla,serif}
+.note{padding:1rem clamp(1.1rem,3vw,2.4rem);background:#fff}
+.note p{margin:.35rem 0;max-width:78ch}
+.flag{color:#8a2406;font-weight:600}
+.none{background:#fff;padding:1.2rem 1.4rem;max-width:66ch}
+details{margin-top:1rem}summary{cursor:pointer;font-weight:600;padding:.4rem 0}
+details ol{padding-left:1.2rem;margin:.5rem 0}
+details li{margin:.7rem 0}details li::marker{content:"";font-size:0}
+details li p{margin:0;overflow-wrap:anywhere}
+pre{font:.86rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:.25rem 0 0;padding:.6rem .9rem;background:var(--sky-soft);border-left:3px solid var(--bark)}
+.bad pre{background:#ffe3d6;border-color:var(--rust)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:42rem;background:#fff;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.55rem .9rem;border-bottom:1px solid #c5d9e1;font-weight:400}
+thead th{font-weight:600;background:var(--sky-soft)}
+.missed,.failed,.false-alarm{color:#8a2406;font-weight:700}
+.bark{background:var(--bark);color:var(--on-bark)}
+.bark pre{background:var(--bark-soft);border-color:var(--flame);padding:1rem 1.2rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem clamp(2rem,5vw,4.5rem)}
+footer{padding:2rem 0 3rem;font-size:.95rem}
+@media (max-width:46rem){
+ .hero,.pair,.cols{grid-template-columns:1fr}
+ .hero{min-height:0}.hero>div{padding-bottom:3.4rem}
+ .hero blockquote{margin-top:3rem}
+ .hero .right{padding-top:3.2rem}.hero .right nav{order:3;margin-top:2rem}.hero .right blockquote{margin-top:0}
+ .hero .gutter{position:static;transform:none;justify-self:center;margin:-2.2rem 0;z-index:1}
+ .pair .dagger{position:static;transform:none;justify-self:center;margin:-1.1rem 0;z-index:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#runs">Skip to the recorded runs</a>
+<header class="hero">
+ <div><p class="brand">Obelmark</p><blockquote>“But if you’re not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).”</blockquote><p class="src">The public page, <a href="https://mullvad.net/en/pricing">https://mullvad.net/en/pricing</a></p></div>
+ <div class="gutter" aria-hidden="true">†</div>
+ <div class="right"><nav aria-label="Page"><a href="#runs">Recorded runs</a><a href="#numbers">Numbers</a><a href="#how">How it works</a><a href="#try">Try it</a></nav><blockquote>“We don't issue refunds for cryptocurrency payments.”</blockquote><p class="src">The terms, <a href="https://mullvad.net/en/help/refunds">https://mullvad.net/en/help/refunds</a>. Both read on 2026-12-22.</p></div>
+</header>
+<main>
+<div class="wrap lead">
+ <h1>The page makes the promise. The terms decide what you get.</h1>
+ <p>Obelmark is a plugin for <a href="https://openclaw.ai">OpenClaw</a>. You give it a page you are about to sign up, enter or pay on, and one sentence about yourself. The agent finds the terms, compares the two, and marks the lines that disagree with a †, the obelus that editors once put beside doubtful lines. It tells you what to ask before you commit.</p>
+ <p>The agent can only mark a line it can quote. Code checks each quote against the page and refuses any that is not there word for word.</p>
+</div>
+<div class="wrap block" id="runs">
+ <h2>Recorded runs on real pages</h2>
+ <p>These are recordings, not a live service. Each one is a real OpenClaw run on the public pages named, read on the date shown. The people in the requests are test sentences written for this project. Companies change their pages, so check the links before you rely on any of this.</p>
+ <ul class="links"><li><a href="#mullvad">A VPN, paid in Bitcoin</a></li><li><a href="#backblaze">Unlimited backup, 40 TB of it</a></li><li><a href="#protonvpn">A VPN, paid by bank transfer</a></li><li><a href="#surfshark">A VPN, paid with a prepaid card</a></li><li><a href="#hostinger">Web hosting, paid in crypto</a></li><li><a href="#vercel">A bakery shop on a free plan</a></li><li><a href="#dev-challenge">This contest, entered from India</a></li><li><a href="#render">A free database for a year</a></li><li><a href="#nlnet">A grant application</a></li></ul>
+</div>
+<div class="wrap">
+<section class="case" id="mullvad"><h3>A VPN, paid in Bitcoin</h3><p class="said">The request: “I want to pay with Bitcoin, and I want my money back if it does not suit me.”</p>
+<p class="verdict">ASK BEFORE YOU COMMIT</p>
+<div class="pair"><div class="pub"><h4>The public page</h4><blockquote><mark>But if you’re not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).</mark></blockquote><a href="https://mullvad.net/en/pricing">mullvad.net/en/pricing</a></div><span class="dagger" aria-hidden="true">†</span><div class="bind"><h4>The terms narrow it</h4><blockquote><mark>We don't issue refunds for cryptocurrency payments.</mark></blockquote><a href="https://mullvad.net/en/help/refunds">mullvad.net/en/help/refunds</a></div></div>
+<div class="note"><p>The pricing page lists only cash as excluded from the money-back guarantee, but the refund rules also exclude cryptocurrency, including your planned Bitcoin payment.</p><p><b>Touches this person:</b> yes, because they said “I want to pay with Bitcoin”</p>
+<p><b>The public page does say:</b> “Yes. Our accepted cryptocurrencies are discounted at 10% due to lower fees and less administration. You can also buy from resellers that offer Mullvad VPN at different price models than ours.” <b>The agent's reason to keep the mark:</b> The pricing passage only says accepted cryptocurrencies receive a 10% discount; it does not disclose that cryptocurrency payments are non-refundable, while the guarantee names only cash as an exception.</p>
+<p><b>Ask before paying:</b> Can you confirm that Bitcoin payments are excluded from the 14-day money-back guarantee and that no refund is available if the service does not suit me?</p></div>
+<details><summary>Every step of this recorded run (10 tool calls, 51 seconds)</summary><p>Recorded 2026-12-22 17:30 UTC. Model global.moonshotai.kimi-k3.1, 41,172 tokens, most of them cached. Passages are cut short here.</p><ol><li><p>opens https://mullvad.net/en/pricing</p><pre>doc1 = public document &quot;Pricing&quot; https://mullvad.net/en/pricing (648 words, 129 passages)</pre></li><li><p>follows a link to https://mullvad.net/en/help/refunds</p><pre>doc2 = binding document &quot;Refunds&quot; https://mullvad.net/en/help/refunds (532 words, 127 passages)</pre></li><li><p>follows a link to https://mullvad.net/en/help/terms-service</p><pre>doc3 = binding document &quot;Terms of service&quot; https://mullvad.net/en/help/terms-service (941 words, 116 passages)</pre></li><li><p>searches doc1 for Bitcoin, money back, refund, 14-day</p><pre>[doc1 #44] But if you’re not satisfied with our VPN service, we offer a 14-day money back guarantee (except fo [cut in this transcript]
+[doc1 #63] We hope you'll give our in-house Support Team (support@mullvadvpn.net) a chance to solve any proble [cut in this transcript]
+[doc1 #51] We accept cash, Bitcoin, Bitcoin Cash, Monero, bank wire, credit card, PayPal, Swish, Eps transfer, [cut in this transcript]</pre></li><li><p>searches doc2 for Bitcoin, cryptocurrency, refund, 14 days, cash</p><pre>[doc2 #43] We can't make refunds for cash payments due to anti-money laundering regulations.
+[doc2 #45] We don't issue refunds for cryptocurrency payments.
+[doc2 #23] Refunds</pre></li><li><p>searches doc3 for Bitcoin, cryptocurrency, refund, 14 days, payment</p><pre>[doc3 #36] We accept payment by cash in bills (EUR, USD, GBP, SEK, NOK, CHF, CAD, AUD, NZD) sent by regular ma [cut in this transcript]
+[doc3 #38] We offer users a 14-day money-back guarantee. The 14-day period starts when your payment is made. I [cut in this transcript]
+[doc3 #40] We do not offer refunds for cash and crypto payments.</pre></li><li class="bad"><p>marks “We don't issue refunds for cryptocurrency payments.”</p><pre>HOLD: both quotes are real, but doc1 does mention crypto:
+- Yes. Our accepted cryptocurrencies are discounted at 10% due to lower fees and less administration. You can also buy from resellers that offer Mullvad VPN at different price models than ours.
+If that already tells the reader about the limit, drop this gap. If it does not, call again with disclosed_note.</pre></li><li><p>marks “We don't issue refunds for cryptocurrency payments.”</p><pre>ACCEPTED as gap 1. The report will show those passages too.</pre></li><li class="bad"><p>closes the check</p><pre>REVIEW these marks as a sceptic, then call obelmark_finish again and list the ones to drop.
+The person said: &quot;I want to pay with Bitcoin, and I want my money back if it does not suit me.&quot;
+1. Public: &quot;But if you’re not satisfied with our VPN service, we offer a 14-day money back guarantee (except for cash payments due to anti-money laundering regulations).&quot; / Binding: &quot;We don't issue refunds for cryptocurrency payments.&quot; / affects: yes
+Keep a mark only if the public line promises something and the binding line takes some of that same thing away, so that somebody who relied on the public line would be worse off. Drop rules on another subject, such as tax, paperwork, publicity or licences.</pre></li><li><p>closes the check</p><pre>Report written by code from the accepted marks.</pre></li></ol></details></section>
+
+
+
+
+
+
+
+
+</div>
+<div class="wrap block" id="numbers">
+ <h2>Every run, good and bad</h2>
+ <p>Nine cases, two of them controls where the honest answer is that nothing stops the person. The gap to look for was written down before a case was first run. No recorded run was replaced to get a better result.</p>
+ <div class="scroll" tabindex="0" role="region" aria-label="Totals for each round"><table><thead><tr><th scope="col"></th><th scope="col">First version, Kimi K3.1</th><th scope="col">Final version, Kimi K2.5</th><th scope="col">Final version, Kimi K3.1</th></tr></thead><tbody><tr><th scope="row">Runs that finished</th><td>14 of 14</td><td>17 of 18</td><td>1 of 1</td></tr><tr><th scope="row">Expected gap found</th><td>12 of 12</td><td>11 of 14</td><td>1 of 1</td></tr><tr><th scope="row">False alarms on the two controls</th><td>2 of 2</td><td>1 of 4</td><td>0 of 0</td></tr><tr><th scope="row">Marks judged fair, weak, wrong</th><td>24 marks, not judged</td><td>16, 10, 2</td><td>0, 0, 0</td></tr><tr><th scope="row">Marks refused by code</th><td>1</td><td>15</td><td>0</td></tr><tr><th scope="row">Marks held for a second look</th><td>9</td><td>12</td><td>1</td></tr><tr><th scope="row">Marks the agent dropped on review</th><td>no review step yet</td><td>6</td><td>0</td></tr><tr><th scope="row">Replies that reworded the report</th><td>0</td><td>11</td><td>0</td></tr><tr><th scope="row">Median seconds</th><td>46</td><td>49</td><td>51</td></tr><tr><th scope="row">Median words read</th><td>10,204</td><td>10,204</td><td>2,121</td></tr></tbody></table></div>
+ <p>The first version raised false alarms on this contest's own rules, so it got a review step and one loophole closed. “Fair, weak, wrong” is a reading of each pair by the AI assistant that helped build this, not by an independent judge.</p>
+ <div class="scroll" tabindex="0" role="region" aria-label="Outcome of every case"><table><thead><tr><th scope="col">Case</th><th scope="col">First version, Kimi K3.1</th><th scope="col">Final version, Kimi K2.5</th><th scope="col">Final version, Kimi K3.1</th></tr></thead><tbody><tr><th scope="row">A VPN, paid in Bitcoin</th><td>found; found</td><td>found; found</td><td>found</td></tr><tr><th scope="row">Unlimited backup, 40 TB of it</th><td>found, effect unclear; found</td><td>found; found</td><td>not run</td></tr><tr><th scope="row">A VPN, paid by bank transfer</th><td>found; found</td><td>found; found</td><td>not run</td></tr><tr><th scope="row">A VPN, paid with a prepaid card</th><td>found; found</td><td>found; found</td><td>not run</td></tr><tr><th scope="row">Web hosting, paid in crypto</th><td>found; found</td><td>found; failed</td><td>not run</td></tr><tr><th scope="row">A bakery shop on a free plan</th><td>found; found</td><td>found; found</td><td>not run</td></tr><tr><th scope="row">This contest, entered from India</th><td>false alarm; false alarm</td><td>quiet; quiet</td><td>not run</td></tr><tr><th scope="row">A free database for a year</th><td>not run</td><td>missed; missed</td><td>not run</td></tr><tr><th scope="row">A grant application</th><td>not run</td><td>quiet; false alarm</td><td>not run</td></tr></tbody></table></div>
+</div>
+<div class="bark"><div class="wrap block" id="how">
+ <h2>How it works</h2>
+ <div class="cols prose">
+ <div><p><b>OpenClaw does the reading.</b> The agent picks which linked page holds the real rules, chooses what to search for, pairs a promise with the line that limits it, and decides whether that touches you.</p>
+ <p><b>It has five tools and nothing else.</b> Start, open, search, mark and finish. It has no shell, files, browser, mailbox or chat account. It can only open addresses you gave it or links on pages it has already opened, so a hostile page cannot make it send your words anywhere.</p></div>
+ <div><p><b>Code does the checking.</b> Both quotes must be on their pages as whole words, from one passage each. The missing word is counted on the public page. If the page does mention it, the agent is shown where and must look again.</p>
+ <p><b>Code writes the report.</b> What remains the model's opinion is whether two real lines conflict, and the report says so.</p></div>
+ </div>
+</div></div>
+<div class="wrap block prose" id="try">
+ <h2>Try it</h2>
+ <p>You need Node 26 and a model key. Everything stays inside the project folder.</p>
+<pre>./setup.sh
+echo 'GROQ_API_KEY=your-key' > .env
+./obelmark "https://example.com/pricing I pay by crypto and may cancel after a week"</pre>
+ <p>Already running OpenClaw? <code>openclaw plugins install ./plugin</code>, then send your agent the same sentence in chat.</p>
+ <h2>What it cannot do</h2>
+ <ul>
+ <li>It reads text that a plain request returns. Pages behind a login, a bot check or heavy scripting have to be pasted into a file. It does not try to get around them.</li>
+ <li>A quote can be real and the comparison still wrong. Read the pair before you act on it.</li>
+ <li>It can miss a gap. “No gap found” means none was found in the pages it read.</li>
+ <li>It is not legal advice.</li>
+ </ul>
+</div>
+</main>
+<footer class="wrap">Built for the DEV OpenClaw Challenge, Round 2, December 2026. MIT licence. Not connected with any company quoted here.</footer>
+</body>
+</html>
