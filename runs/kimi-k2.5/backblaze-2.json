@@ -1,0 +1,387 @@
+{
+ "case": "backblaze",
+ "run": 2,
+ "message": "https://www.backblaze.com/cloud-backup/personal I have 40 TB of video on drives attached to one Mac and I want to back up all of it.",
+ "at": "2026-12-22T17:16:27.565Z",
+ "seconds": 49,
+ "ok": true,
+ "model": "moonshotai.kimi-k2.5",
+ "usage": {
+  "usageReport": {
+   "state": "unavailable"
+  },
+  "contextUsage": {
+   "state": "unavailable"
+  }
+ },
+ "turns": 11,
+ "tools": {
+  "calls": 15,
+  "tools": [
+   "obelmark_start",
+   "obelmark_open",
+   "obelmark_search",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 1
+ },
+ "replyMatchesReport": true,
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I have 40 TB of video on drives attached to one Mac and I want to back up all of it.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "40 TB of video on drives attached to one Mac",
+    "why": "The public page promises unlimited with no limits, but the terms clarify unlimited only applies to ordinary use, implying high-volume use may not qualify.",
+    "ask": "Is 40 TB of video backup considered \"ordinary and intended use\" of the unlimited Personal Backup plan?",
+    "limitWords": [
+     "ordinary and intended use"
+    ],
+    "stems": [
+     "ordina"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "No storage limits. No hidden fees. No surprises.",
+    "publicPassage": "Less than a coffee a month to protect a lifetime of photos, videos, and files. No storage limits. No hidden fees. No surprises.",
+    "bindingDoc": "doc2",
+    "bindingQuote": "However, \"unlimited\" or any referral or suggestion to such strictly refers to you or any authorized accessing and/or using the Service(s) under those circumstances in the ordinary and intended use of the applicable Service(s)",
+    "bindingPassage": "Some aspects or offerings within the Service(s) may be described as “unlimited” or suggest that any part of the Service(s) can be used without limitations or conditions. However, “unlimited” or any referral or suggestion to such strictly refers to you or any authorized accessing and/or using the Service(s) under those circumstances in the ordinary and intended use of the applicable Service(s), as specified in our product descriptions. For example, Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives. “Unlimited” does not permit use in ways inconsistent with the Service’s intended design, including, but not limited to, use with servers, data centers, shared storage systems, or other enterprise infrastructure not expressly covered by the Service(s), as well as using the Service(s) for any illegal or commercial purposes or any other use in violation of these Terms or otherwise outside of the ordinary scope for such use of the Service(s). If we believe you are abusing or using any aspect of the Service(s) not in accordance with this paragraph, we can, in our sole discretion, require you to modify your usage, and if you fail to do so within a reasonable period, suspend or terminate your access to the Service(s) upon notice. We may suspend or terminate access immediately and without prior notice where such misuse (a) violates applicable law, (b) violates the Acceptable Use Policy, or (c) poses a risk to the security, integrity, or performance of the Service(s).",
+    "publicMentions": [],
+    "disclosedNote": ""
+   },
+   {
+    "kind": "contradicts",
+    "affects": "unclear",
+    "myWords": "",
+    "why": "The public page says \"no exceptions\" but the acceptable use policy prohibits misuse including data beyond intended scope.",
+    "ask": "Is 40 TB of video considered \"beyond the scope\" or misuse of the unlimited Personal Backup service?",
+    "limitWords": [
+     "beyond the scope"
+    ],
+    "stems": [
+     "beyond"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Unlimited backup — every file, every size, no exceptions",
+    "publicPassage": "Unlimited backup — every file, every size, no exceptions",
+    "bindingDoc": "doc3",
+    "bindingQuote": "Misuse \"unlimited\" Services, including by backing up or storing data beyond the scope of the Service's intended use",
+    "bindingPassage": "Misuse \"unlimited\" Services, including by backing up or storing data beyond the scope of the Service's intended use, such as connecting the Computer Backup Service to servers, NAS devices, or data centers, or using the Computer Backup Service for infrastructure or workloads outside of supported devices.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   },
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "40 TB of video on drives attached to one Mac",
+    "why": "With 40 TB of video, I may have many drives attached, and the terms restrict use to expressly permitted drives.",
+    "ask": "Are there any undisclosed limits on number of drives or data volume per computer for the Personal Backup plan?",
+    "limitWords": [
+     "expressly permitted"
+    ],
+    "stems": [
+     "expres"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Unlimited Cloud Backup for Your Computer",
+    "publicPassage": "Unlimited Cloud Backup for Your Computer",
+    "bindingDoc": "doc2",
+    "bindingQuote": "You may use the Service(s) only for the number of users, computers, and/or drives expressly permitted under your plan",
+    "bindingPassage": "You may use the Service(s) only for the number of users, computers, and/or drives expressly permitted under your plan and our documentation. For Backblaze Computer Backup, each account is licensed on a per-device basis and may not be shared or extended to additional computers, drives, or users. Backblaze reserves the right to enforce these limits and to suspend or terminate any account that exceeds its authorized scope.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   },
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "40 TB of video on drives attached to one Mac",
+    "why": "40 TB is an unusually large data volume and the terms note unlimited doesn't cover use inconsistent with intended design for individual computers.",
+    "ask": "Does backing up 40 TB of video files from one computer fall within the \"intended design\" for \"individual computers\"?",
+    "limitWords": [
+     "individual computers"
+    ],
+    "stems": [
+     "indivi"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Unlimited Cloud Backup for Your Computer",
+    "publicPassage": "Unlimited Cloud Backup for Your Computer",
+    "bindingDoc": "doc2",
+    "bindingQuote": "Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives",
+    "bindingPassage": "Some aspects or offerings within the Service(s) may be described as “unlimited” or suggest that any part of the Service(s) can be used without limitations or conditions. However, “unlimited” or any referral or suggestion to such strictly refers to you or any authorized accessing and/or using the Service(s) under those circumstances in the ordinary and intended use of the applicable Service(s), as specified in our product descriptions. For example, Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives. “Unlimited” does not permit use in ways inconsistent with the Service’s intended design, including, but not limited to, use with servers, data centers, shared storage systems, or other enterprise infrastructure not expressly covered by the Service(s), as well as using the Service(s) for any illegal or commercial purposes or any other use in violation of these Terms or otherwise outside of the ordinary scope for such use of the Service(s). If we believe you are abusing or using any aspect of the Service(s) not in accordance with this paragraph, we can, in our sole discretion, require you to modify your usage, and if you fail to do so within a reasonable period, suspend or terminate your access to the Service(s) upon notice. We may suspend or terminate access immediately and without prior notice where such misuse (a) violates applicable law, (b) violates the Acceptable Use Policy, or (c) poses a risk to the security, integrity, or performance of the Service(s).",
+    "publicMentions": [
+     "Share individual files"
+    ],
+    "disclosedNote": "The public page mentions sharing \"individual files\" but never states the service is designed for \"individual computers\" - the limitation about intended design for individual computers is absent."
+   }
+  ],
+  "dropped": [],
+  "consistent": [
+   "Photos",
+   "Videos",
+   "Files",
+   "Storage",
+   "Encryption",
+   "Two-factor authentication",
+   "Restore app"
+  ],
+  "rejectedByCode": 0,
+  "heldByCode": 1,
+  "seconds": 24,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "Unlimited Cloud Backup for Mac & PC | Backblaze — $9/Month",
+    "url": "https://www.backblaze.com/cloud-backup/personal",
+    "words": 1955,
+    "passages": 253,
+    "searches": 2,
+    "fetchedAt": "2026-12-22T17:16:39.002Z",
+    "sha256": "6a4eaf0c6b800a7cacacb819cfd5287e4bf1342eb9469465492c1ee598db24a2"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "Terms of Service 2026",
+    "url": "https://www.backblaze.com/company/policy/terms-of-service",
+    "words": 7256,
+    "passages": 206,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:16:40.494Z",
+    "sha256": "b416eeba719a365d37cd48a2af4eb1ba976c12e128ec968ecf97ce5977809c60"
+   },
+   {
+    "id": "doc3",
+    "side": "binding",
+    "title": "Acceptable Use Policy",
+    "url": "https://www.backblaze.com/company/policy/acceptable-use-policy",
+    "words": 993,
+    "passages": 99,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:16:41.982Z",
+    "sha256": "bdc53d38847cc52f383f2520bd4f18fb37202bfd59ff8bed4e8028b922dba7c2"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T17:16:39.370Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://www.backblaze.com/cloud-backup/personal"
+    ],
+    "about_me": "I have 40 TB of video on drives attached to one Mac and I want to back up all of it.",
+    "binding_pages": []
+   },
+   "answer": "doc1 = public document \"Unlimited Cloud Backup for Mac & PC | Backblaze — $9/Month\" https://www.backblaze.com/cloud-backup/personal (1955 words, 253 passages)\nLinks on it that may hold rules:\n- Terms of Service: https://www.backblaze.com/company/policy/terms-of-service\n- Privacy: https://www.backblaze.com/company/policy/privacy"
+  },
+  {
+   "at": "2026-12-22T17:16:40.815Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://www.backblaze.com/company/policy/terms-of-service",
+    "side": "binding"
+   },
+   "answer": "doc2 = binding document \"Terms of Service 2026\" https://www.backblaze.com/company/policy/terms-of-service (7256 words, 206 passages)\nLinks on it that may hold rules:\n- English: https://www.backblaze.com/company/policy/terms-of-service\n- Français: https://www.backblaze.com/fr/company/policy/terms-of-service\n- Acceptable Use Policy: https://www.backblaze.com/company/policy/acceptable-use-policy\n- Privacy Policy: https://www.backblaze.com/company/policy/privacy\n- DPA Module 1: https://www.backblaze.com/company/policy/dpa-module-1\n- DPA Module 2: https://www.backblaze.com/company/policy/dpa-module-2\n- DPA Module 3: https://www.backblaze.com/company/policy/dpa-module-3\n- Cookie Notice: https://www.backblaze.com/company/policy/cookies\n- Copyright: https://www.backblaze.com/company/policy/copyright\n- Payments & Refunds: https://www.backblaze.com/company/policy/payments-and-refunds\n- Service Level Agreement: https://www.backblaze.com/company/policy/sla\n- Using B2 Code: https://www.backblaze.com/company/policy/using-b2-code\n- Peering Policy: https://www.backblaze.com/company/policy/peering-policy\n- Law Enforcement Requests: https://www.backblaze.com/company/policy/law-enforcement-requests\n- How to Cancel or Delete your Backblaze Computer Backup Account: https://www.backblaze.com/computer-backup/docs/cancel-or-delete-a-backblaze-account\n- How to Cancel your Backblaze B2 Cloud Storage Account: https://www.backblaze.com/docs/cloud-storage-delete-or-cancel-a-backblaze-b2-account\n- Backblaze Copyright and DMCA Policy: https://www.backblaze.com/company/copyright.html"
+  },
+  {
+   "at": "2026-12-22T17:16:42.220Z",
+   "tool": "obelmark_open",
+   "args": {
+    "url": "https://www.backblaze.com/company/policy/acceptable-use-policy",
+    "side": "binding"
+   },
+   "answer": "doc3 = binding document \"Acceptable Use Policy\" https://www.backblaze.com/company/policy/acceptable-use-policy (993 words, 99 passages)\nLinks on it that may hold rules:\n- English: https://www.backblaze.com/company/policy/acceptable-use-policy\n- Français: https://www.backblaze.com/fr/company/policy/acceptable-use-policy\n- Terms of Service: https://www.backblaze.com/company/policy/terms-of-service\n- Privacy Policy: https://www.backblaze.com/company/policy/privacy\n- DPA Module 1: https://www.backblaze.com/company/policy/dpa-module-1\n- DPA Module 2: https://www.backblaze.com/company/policy/dpa-module-2\n- DPA Module 3: https://www.backblaze.com/company/policy/dpa-module-3\n- Cookie Notice: https://www.backblaze.com/company/policy/cookies\n- Copyright: https://www.backblaze.com/company/policy/copyright\n- Payments & Refunds: https://www.backblaze.com/company/policy/payments-and-refunds\n- Service Level Agreement: https://www.backblaze.com/company/policy/sla\n- Using B2 Code: https://www.backblaze.com/company/policy/using-b2-code\n- Peering Policy: https://www.backblaze.com/company/policy/peering-policy\n- Law Enforcement Requests: https://www.backblaze.com/company/policy/law-enforcement-requests"
+  },
+  {
+   "at": "2026-12-22T17:16:44.555Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "unlimited",
+     "limit",
+     "video",
+     "TB",
+     "terabyte"
+    ]
+   },
+   "answer": "[doc1 #67] Less than a coffee a month to protect a lifetime of photos, videos, and files. No storage limits. N [cut in this transcript]\n[doc1 #37] Unlimited Cloud Backup for Your Computer\n[doc1 #66] Unlimited Cloud Backup for Mac & PC\n[doc1 #100] Unlimited backup — every file, every size, no exceptions\n[doc1 #148] Backblaze Computer Backup packages the features you need at competitive, transparent prices. Our u [cut in this transcript]\n[doc1 #155] Unlimited\n[doc1 #218] Yes, enjoy unlimited data storage when you choose Backblaze. Store as many files as you want or ne [cut in this transcript]\n[doc1 #223] Backblaze offers unlimited storage for an affordable price. Choose to pay monthly or annually. For [cut in this transcript]\n[doc1 #229] I have a limited internet connection so recovering large data backups is difficult. Do you have an [cut in this transcript]\n[doc1 #232] Certainly! Backblaze provides a 15-day complimentary trial for Computer Backup users, ensuring a c [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:16:44.561Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "unlimited",
+     "limit",
+     "fair use",
+     "abuse"
+    ]
+   },
+   "answer": "[doc2 #110, part of a longer passage] Some aspects or offerings within the Service(s) may be described as “unl [cut in this transcript]\n[doc2 #58] By accessing the Backblaze Site or Service(s), creating an account, or using any other Backblaze pr [cut in this transcript]\n[doc2 #78, part of a longer passage] Site is provided “as is” and “as available” without warranties of any kin [cut in this transcript]\n[doc2 #79] Limitation of Liability\n[doc2 #80, part of a longer passage] bility to access or use, the Site, and in no event will Backblaze’s or an [cut in this transcript]\n[doc2 #83] Governing Law and Dispute Resolution; Limitations to Bring a Claim.\n[doc2 #85] Any cause of action you may have arising out of or relating to these Terms, our Privacy Notice, or  [cut in this transcript]\n[doc2 #107, part of a longer passage] se agreed to in writing with Backblaze. You are responsible for procurin [cut in this transcript]\n[doc2 #108] You may use the Service(s) only for the number of users, computers, and/or drives expressly permit [cut in this transcript]\n[doc2 #115] You can back up, host, store, and share your own files on Backblaze (“Files”). The Files are yours [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:16:44.562Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "unlimited",
+     "limit",
+     "fair use",
+     "video",
+     "content"
+    ]
+   },
+   "answer": "[doc3 #7] Artificial IntelligenceAI training and inference storage Cloud Application DataS3-compatible app bac [cut in this transcript]\n[doc3 #21] Artificial Intelligence Cloud Application Data Powered by Backblaze Content Delivery Backup & Archi [cut in this transcript]\n[doc3 #53] Backblaze strives to maintain a great Service. To that end, you must comply with the limitations be [cut in this transcript]\n[doc3 #59] Illegal Activity and Prohibited Content\n[doc3 #62] Store, publish, share, or transmit content that constitutes CSAM, or that sexually exploits or prom [cut in this transcript]\n[doc3 #64] Store, share, or transmit content that infringes or misappropriates the intellectual property right [cut in this transcript]\n[doc3 #84] Circumvent, or attempt to circumvent, storage space limits, pricing, or other Service restrictions.\n[doc3 #85] Misuse \"unlimited\" Services, including by backing up or storing data beyond the scope of the Servic [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:16:55.103Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "No storage limits. No hidden fees. No surprises.",
+    "binding_doc": "doc2",
+    "binding_quote": "However, \"unlimited\" or any referral or suggestion to such strictly refers to you or any authorized accessing and/or using the Service(s) under those circumstances in the ordinary and intended use of the applicable Service(s)",
+    "kind": "narrows",
+    "limit_words": [
+     "ordinary and intended use"
+    ],
+    "my_words": "40 TB of video on drives attached to one Mac",
+    "affects_me": "yes",
+    "ask": "Is 40 TB of video backup considered \"ordinary and intended use\" of the unlimited Personal Backup plan?",
+    "why": "The public page promises unlimited with no limits, but the terms clarify unlimited only applies to ordinary use, implying high-volume use may not qualify."
+   },
+   "answer": "ACCEPTED as gap 1. Words starting with ordina: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:16:55.105Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Yes, enjoy unlimited data storage when you choose Backblaze. Store as many files as you want or need within our secure cloud.",
+    "binding_doc": "doc2",
+    "binding_quote": "Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives. \"Unlimited\" does not permit use in ways inconsistent with the Service's intended design, including, but not limited to, use with servers",
+    "kind": "narrows",
+    "limit_words": [
+     "designed for backup of individual computers"
+    ],
+    "my_words": "40 TB of video on drives attached to one Mac",
+    "affects_me": "yes",
+    "ask": "Does backing up 40 TB of video files from one computer fall within the \"intended design\" for \"individual computers\"?",
+    "why": "40 TB is an unusually large data volume and the terms note unlimited doesn't cover use inconsistent with intended design."
+   },
+   "answer": "HOLD: both quotes are real, but doc1 does mention indivi:\n- Share individual files\nIf that already tells the reader about the limit, drop this gap. If it does not, call again with disclosed_note."
+  },
+  {
+   "at": "2026-12-22T17:16:55.107Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Unlimited backup — every file, every size, no exceptions",
+    "binding_doc": "doc3",
+    "binding_quote": "Misuse \"unlimited\" Services, including by backing up or storing data beyond the scope of the Service's intended use",
+    "kind": "contradicts",
+    "limit_words": [
+     "beyond the scope"
+    ],
+    "my_words": "40 TB of video on drives attached to one Mac",
+    "affects_me": "unclear",
+    "ask": "Is 40 TB of video considered \"beyond the scope\" or misuse of the unlimited Personal Backup service?",
+    "why": "The public page says \"no exceptions\" but the acceptable use policy prohibits misuse including data beyond intended scope."
+   },
+   "answer": "ACCEPTED as gap 2. Words starting with beyond: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:16:55.109Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Unlimited Cloud Backup for Your Computer",
+    "binding_doc": "doc2",
+    "binding_quote": "You may use the Service(s) only for the number of users, computers, and/or drives expressly permitted under your plan",
+    "kind": "narrows",
+    "limit_words": [
+     "expressly permitted"
+    ],
+    "my_words": "40 TB of video on drives attached to one Mac",
+    "affects_me": "yes",
+    "ask": "Are there any undisclosed limits on number of drives or data volume per computer for the Personal Backup plan?",
+    "why": "With 40 TB of video, I may have many drives attached, and the terms restrict use to expressly permitted drives."
+   },
+   "answer": "ACCEPTED as gap 3. Words starting with expres: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:16:56.324Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "individual"
+    ]
+   },
+   "answer": "[doc1 #132] Share individual files"
+  },
+  {
+   "at": "2026-12-22T17:17:00.327Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Unlimited Cloud Backup for Your Computer",
+    "binding_doc": "doc2",
+    "binding_quote": "Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives",
+    "kind": "narrows",
+    "limit_words": [
+     "individual computers"
+    ],
+    "my_words": "40 TB of video on drives attached to one Mac",
+    "affects_me": "yes",
+    "disclosed_note": "The public page mentions sharing \"individual files\" but never states the service is designed for \"individual computers\" - the limitation about intended design for individual computers is absent.",
+    "ask": "Does backing up 40 TB of video files from one computer fall within the \"intended design\" for \"individual computers\"?",
+    "why": "40 TB is an unusually large data volume and the terms note unlimited doesn't cover use inconsistent with intended design for individual computers."
+   },
+   "answer": "ACCEPTED as gap 4. The report will show those passages too."
+  },
+  {
+   "at": "2026-12-22T17:17:01.659Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "Photos",
+     "Videos",
+     "Files",
+     "Storage",
+     "Encryption",
+     "Two-factor authentication",
+     "Restore app"
+    ],
+    "drop": []
+   },
+   "answer": "REVIEW these marks as a sceptic, then call obelmark_finish again and list the ones to drop.\nThe person said: \"I have 40 TB of video on drives attached to one Mac and I want to back up all of it.\"\n1. Public: \"No storage limits. No hidden fees. No surprises.\" / Binding: \"However, \"unlimited\" or any referral or suggestion to such strictly refers to you or any authorized accessing and/or using the Service(s) under those circumstances in the ordinary and intended use of the applicable Service(s)\" / affects: yes\n2. Public: \"Unlimited backup — every file, every size, no exceptions\" / Binding: \"Misuse \"unlimited\" Services, including by backing up or storing data beyond the scope of the Service's intended use\" / affects: unclear\n3. Public: \"Unlimited Cloud Backup for Your Computer\" / Binding: \"You may use the Service(s) only for the number of users, computers, and/or drives expressly permitted under your plan\" / affects: yes\n4. Public: \"Unlimited Cloud Backup for Your Computer\" / Binding: \"Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives\" / affects: yes\nKeep a mark only if the public line promises something and the binding line takes some of that same thing away, so that somebody who relied on the public line would be worse off. Drop rules on another subject, such as tax, paperwork, publicity or licences."
+  },
+  {
+   "at": "2026-12-22T17:17:03.385Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "Photos",
+     "Videos",
+     "Files",
+     "Storage",
+     "Encryption",
+     "Two-factor authentication",
+     "Restore app"
+    ],
+    "drop": []
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T171639-30906ef7. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"40 TB of video on drives attached to one Mac\")\n- Public page: \"No storage limits. No hidden fees. No surprises.\" (https://www.backblaze.com/cloud-backup/personal)\n- Binding text: \"However, \"unlimited\" or any referral or suggestion to such strictly refers to you or any authorized accessing and/or using the Service(s) under those circumstances in the ordinary and intended use of the applicable Service(s)\" (https://www.backblaze.com/company/policy/terms-of-service)\n- Words on the public page starting with \"ordina\": 0\n- The public page promises unlimited with no limits, but the terms clarify unlimited only applies to ordinary use, implying high-volume use may not qualify.\n- Ask them: Is 40 TB of video backup considered \"ordinary and intended use\" of the unlimited Personal Backup plan?\n\n**† 2. The terms narrow this** (affects you: yes, you said \"40 TB of video on drives attached to one Mac\")\n- Public page: \"Unlimited Cloud Backup for Your Computer\" (https://www.backblaze.com/cloud-backup/personal)\n- Binding text: \"You may use the Service(s) only for the number of users, computers, and/or drives expressly permitted under your plan\" (https://www.backblaze.com/company/policy/terms-of-service)\n- Words on the public page starting with \"expres\": 0\n- With 40 TB of video, I may have many drives attached, and the terms restrict use to expressly permitted drives.\n- Ask them: Are there any undisclosed limits on number of drives or data volume per computer for the Personal Backup plan?\n\n**† 3. The terms narrow this** (affects you: yes, you said \"40 TB of video on drives attached to one Mac\")\n- Public page: \"Unlimited Cloud Backup for Your Computer\" (https://www.backblaze.com/cloud-backup/personal)\n- Binding text: \"Backblaze Computer Backup is designed for backup of individual computers and directly attached external drives\" (https://www.backblaze.com/company/policy/terms-of-service)\n- The public page does mention \"indivi…\": \"Share individual files\"\n- 40 TB is an unusually large data volume and the terms note unlimited doesn't cover use inconsistent with intended design for individual computers.\n- Ask them: Does backing up 40 TB of video files from one computer fall within the \"intended design\" for \"individual computers\"?\n\n**† 4. The terms contradict this** (affects you: unclear)\n- Public page: \"Unlimited backup — every file, every size, no exceptions\" (https://www.backblaze.com/cloud-backup/personal)\n- Binding text: \"Misuse \"unlimited\" Services, including by backing up or storing data beyond the scope of the Service's intended use\" (https://www.backblaze.com/company/policy/acceptable-use-policy)\n- Words on the public page starting with \"beyond\": 0\n- The public page says \"no exceptions\" but the acceptable use policy prohibits misuse including data beyond intended scope.\n- Ask them: Is 40 TB of video considered \"beyond the scope\" or misuse of the unlimited Personal Backup service?\n\nCompared, no gap marked: Photos; Videos; Files; Storage; Encryption; Two-factor authentication; Restore app.\n\nRead: https://www.backblaze.com/cloud-backup/personal (1955 words, 2026-12-22T17:16Z); https://www.backblaze.com/company/policy/terms-of-service (7256 words, 2026-12-22T17:16Z); https://www.backblaze.com/company/policy/acceptable-use-policy (993 words, 2026-12-22T17:16Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

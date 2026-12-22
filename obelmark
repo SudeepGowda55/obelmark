@@ -1,18 +1,68 @@
-#!/bin/sh
-# Runs one check in an isolated OpenClaw: own config, own state, no gateway, no personal files.
-# Usage: ./obelmark "https://example.com/pricing I pay by crypto and may cancel after a week"
-set -eu
-OBELMARK_DIR=$(cd "$(dirname "$0")" && pwd)
-export OBELMARK_DIR
-[ -f "$OBELMARK_DIR/.env" ] && { set -a; . "$OBELMARK_DIR/.env"; set +a; }
-[ -d "$OBELMARK_DIR/.cache/node/bin" ] && PATH="$OBELMARK_DIR/.cache/node/bin:$PATH"
-claw="$OBELMARK_DIR/.cache/openclaw/node_modules/.bin/openclaw"
-[ -x "$claw" ] || { echo "Run ./setup.sh first." >&2; exit 1; }
-state="$OBELMARK_DIR/.cache/state"; home="$OBELMARK_DIR/.cache/home"; work="$OBELMARK_DIR/workspace"
-mkdir -p "$state" "$home" "$work/inputs"
-# env -i: the agent process sees one model key and nothing else from your shell
-exec env -i PATH="$PATH" HOME="$home" TMPDIR="${TMPDIR:-/tmp}" LANG=en_US.UTF-8 \
-  OBELMARK_DIR="$OBELMARK_DIR" OPENCLAW_STATE_DIR="$state" OPENCLAW_CONFIG_PATH="$OBELMARK_DIR/openclaw.config.json5" \
-  GROQ_API_KEY="${GROQ_API_KEY:-}" AWS_BEARER_TOKEN_BEDROCK="${AWS_BEARER_TOKEN_BEDROCK:-}" \
-  "$claw" agent exec "\$obelmark $1" --config "$OBELMARK_DIR/openclaw.config.json5" --state-dir "$state" --cwd "$work" \
-  --model "${OBELMARK_MODEL:-groq/openai/gpt-oss-120b}" --thinking "${OBELMARK_THINKING:-low}" --code-mode direct --timeout 600 ${OBELMARK_JSON:+--json}
+#!/usr/bin/env node
+// Runs one check in an isolated OpenClaw: own config, own state, no gateway, no personal files.
+// Usage: ./obelmark "https://example.com/pricing I pay by crypto and may cancel after a week"
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+const root = import.meta.dirname;
+const at = (...p) => path.join(root, ...p);
+const read = (f) => (existsSync(f) ? readFileSync(f, "utf8") : "");
+const message = process.argv[2];
+if (!message) fail('Usage: ./obelmark "<address> <a sentence about you and what you plan to do>"');
+if (!existsSync(at(".cache/openclaw/node_modules/.bin/openclaw"))) fail("Run ./setup.sh first.");
+if (existsSync(at(".env"))) process.loadEnvFile(at(".env"));
+for (const d of [".cache/state", ".cache/home", "workspace/inputs", "workspace/reports"]) mkdirSync(at(d), { recursive: true });
+
+function fail(text) {
+  console.error(text);
+  process.exit(1);
+}
+
+// The agent process sees the model keys and nothing else from your shell.
+const { PATH, TMPDIR = "/tmp", GROQ_API_KEY = "", AWS_BEARER_TOKEN_BEDROCK = "", OBELMARK_MODEL = "groq/openai/gpt-oss-120b", OBELMARK_THINKING = "low", OBELMARK_JSON } = process.env;
+const node = [at(".cache/node/bin"), path.dirname(process.execPath)].filter((d) => existsSync(d)).join(":");
+const config = at("openclaw.config.json5");
+const before = new Set(readdirSync(at("workspace/reports")));
+const claw = spawn(
+  at(".cache/openclaw/node_modules/.bin/openclaw"),
+  ["agent", "exec", `$obelmark ${message}`, "--config", config, "--state-dir", at(".cache/state"), "--cwd", at("workspace"),
+    "--model", OBELMARK_MODEL, "--thinking", OBELMARK_THINKING, "--code-mode", "direct", "--timeout", "600", "--json"],
+  {
+    env: { PATH: `${node}:${PATH}`, HOME: at(".cache/home"), TMPDIR, LANG: "en_US.UTF-8", OBELMARK_DIR: root, OPENCLAW_STATE_DIR: at(".cache/state"), OPENCLAW_CONFIG_PATH: config, GROQ_API_KEY, AWS_BEARER_TOKEN_BEDROCK },
+    stdio: ["ignore", "pipe", "pipe"],
+  },
+);
+let out = "", err = "", shown = 0;
+claw.stdout.on("data", (d) => (out += d));
+claw.stderr.on("data", (d) => (err += d));
+
+const newest = () => readdirSync(at("workspace/reports")).filter((d) => !before.has(d)).sort().at(-1);
+const say = ({ tool, args, answer }) => {
+  const line = {
+    obelmark_start: () => answer.split("\n").filter((l) => /^(doc|COULD)/.test(l)).join("\n  "),
+    obelmark_open: () => `follows ${args.url}`,
+    obelmark_search: () => `searches ${args.doc}: ${args.words?.join(", ")}`,
+    obelmark_mark: () => `marks "${args.binding_quote?.slice(0, 110)}"`,
+    obelmark_finish: () => (args.drop?.length ? `drops ${args.drop.length} of its own marks` : "finishes"),
+  }[tool]?.();
+  console.log(`  ${line}`);
+  if (/^(REJECTED|HOLD|REFUSED|ACCEPTED|REVIEW)/.test(answer)) console.log(`    code: ${answer.split("\n")[0]}`);
+};
+const progress = () => {
+  const dir = newest();
+  const events = dir ? read(at("workspace/reports", dir, "events.jsonl")).split("\n").slice(0, -1) : [];
+  for (; shown < events.length; shown++) say(JSON.parse(events[shown]));
+};
+const timer = OBELMARK_JSON ? undefined : setInterval(progress, 300);
+
+claw.on("close", (code) => {
+  clearInterval(timer);
+  if (OBELMARK_JSON) return process.stdout.write(out), (process.exitCode = code);
+  progress();
+  const dir = newest();
+  // Print the file that code wrote, not the model's reply: a model can reword a checked quote when it repeats it.
+  const report = dir && read(at("workspace/reports", dir, "report.md"));
+  if (!report) fail(`\nThe check did not finish. ${(/"message": "(.*)"/.exec(out)?.[1] ?? err.trim().split("\n").at(-1))}`);
+  console.log(`\n${report}\nSaved in workspace/reports/${dir}`);
+});

@@ -1,0 +1,336 @@
+{
+ "case": "surfshark",
+ "run": 2,
+ "message": "https://surfshark.com/pricing I got a prepaid card for Christmas and want to pay with it. If the VPN is slow I will ask for a refund.",
+ "at": "2026-12-22T17:19:18.100Z",
+ "seconds": 47,
+ "ok": true,
+ "model": "moonshotai.kimi-k2.5",
+ "usage": {
+  "usageReport": {
+   "state": "unavailable"
+  },
+  "contextUsage": {
+   "state": "unavailable"
+  }
+ },
+ "turns": 12,
+ "tools": {
+  "calls": 14,
+  "tools": [
+   "obelmark_start",
+   "obelmark_search",
+   "obelmark_open",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "replyMatchesReport": false,
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I got a prepaid card for Christmas and want to pay with it. If the VPN is slow I will ask for a refund.",
+  "marks": [
+   {
+    "kind": "contradicts",
+    "affects": "yes",
+    "myWords": "I got a prepaid card",
+    "why": "The pricing page invites refunds but the terms exclude prepaid cards entirely.",
+    "ask": "If I pay with a prepaid card, can I get a refund if the VPN is slow?",
+    "limitWords": [
+     "prepaid cards",
+     "not refunded"
+    ],
+    "stems": [
+     "prepai",
+     "refund"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Changed your mind? No worries! If you decide our service isn't for you, you can ask for a refund within 30 days of signing up.",
+    "publicPassage": "Changed your mind? No worries! If you decide our service isn’t for you, you can ask for a refund within 30 days of signing up.",
+    "bindingDoc": "doc2",
+    "bindingQuote": "Payments made using prepaid cards or gift cards are not refunded.",
+    "bindingPassage": "Payments made using prepaid cards or gift cards are not refunded. For payments made in cryptocurrency, the equivalent amount in US Dollars is refunded in the same cryptocurrency (based on the rate of exchange at the moment of refund).",
+    "publicMentions": [
+     "Changed your mind? No worries! If you decide our service isn’t for you, you can ask for a refund within 30 days of signing up."
+    ],
+    "disclosedNote": "Pricing page says refunds available but doesn't mention prepaid cards are excluded."
+   }
+  ],
+  "dropped": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "I got a prepaid card",
+    "why": "The public page doesn't mention the prepaid card exception.",
+    "ask": "Does the refund apply to prepaid card payments?",
+    "limitWords": [
+     "prepaid card/gift card"
+    ],
+    "stems": [
+     "card/g"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Changed your mind? No worries! If you decide our service isn't for you, you can ask for a refund within 30 days of signing up.",
+    "publicPassage": "Changed your mind? No worries! If you decide our service isn’t for you, you can ask for a refund within 30 days of signing up.",
+    "bindingDoc": "doc2",
+    "bindingQuote": "We can refund you on the basis of our 30-day money-back guarantee. Except if you signed up via resellers other than Paddle, Google Play, or Cleverbridge, with a prepaid card/gift card",
+    "bindingPassage": "We can refund you on the basis of our 30-day money-back guarantee. Except if you signed up via resellers other than Paddle, Google Play, or Cleverbridge, with a prepaid card/gift card or decided to use an anonymous Dedicated IP option, or have made any purchases associated with our Alternative ID service, such as the purchase of the Alternative Number feature. These are out of our hands.",
+    "publicMentions": [],
+    "disclosedNote": "",
+    "reason": "Partial duplicate of gap 1, which states the exclusion more clearly"
+   }
+  ],
+  "consistent": [
+   "30-day refund period"
+  ],
+  "rejectedByCode": 1,
+  "heldByCode": 0,
+  "seconds": 29,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "How much does Surfshark cost? Check the pricing - Surfshark",
+    "url": "https://surfshark.com/pricing",
+    "words": 1811,
+    "passages": 316,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:19:30.317Z",
+    "sha256": "98a078f7d5e0a3d31faf77604d1009524cf6b623934f68a149bd57ad25f84e13"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "Surfshark Terms Of Service",
+    "url": "https://surfshark.com/terms-of-service",
+    "words": 7209,
+    "passages": 287,
+    "searches": 3,
+    "fetchedAt": "2026-12-22T17:19:33.320Z",
+    "sha256": "ab6745ccfcba537e970365f357d5dee1a5728eed64b66c356efc0f3e3e8a7682"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T17:19:31.509Z",
+   "tool": "obelmark_start",
+   "args": {
+    "about_me": "I got a prepaid card for Christmas and want to pay with it. If the VPN is slow I will ask for a refund.",
+    "public_pages": [
+     "https://surfshark.com/pricing"
+    ],
+    "binding_pages": []
+   },
+   "answer": "doc1 = public document \"How much does Surfshark cost? Check the pricing - Surfshark\" https://surfshark.com/pricing (1811 words, 316 passages)\nLinks on it that may hold rules:\n- renewal price.: https://surfshark.com/terms-of-service/pricing\n- Cookie policy: https://surfshark.com/cookie-policy\n- Privacy policy: https://surfshark.com/privacy\n- Terms of service: https://surfshark.com/terms-of-service"
+  },
+  {
+   "at": "2026-12-22T17:19:33.320Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "prepaid",
+     "refund",
+     "payment method",
+     "money back",
+     "cancel"
+    ]
+   },
+   "answer": "[doc1 #208] Changed your mind? No worries! If you decide our service isn’t for you, you can ask for a refund w [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:19:33.444Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "public",
+    "url": "https://surfshark.com/terms-of-service"
+   },
+   "answer": "doc2 = public document \"Surfshark Terms Of Service\" https://surfshark.com/terms-of-service (7209 words, 287 passages)\nLinks on it that may hold rules:\n- Skip to content: https://surfshark.com/terms-of-service\n- here: https://surfshark.com/terms-of-service/pricing\n- Cookie policy: https://surfshark.com/cookie-policy"
+  },
+  {
+   "at": "2026-12-22T17:19:35.162Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "prepaid",
+     "refund",
+     "payment method",
+     "ineligible",
+     "speed",
+     "performance",
+     "slow",
+     "gift card"
+    ]
+   },
+   "answer": "[doc2 #104] We can refund you on the basis of our 30-day money-back guarantee. Except if you signed up via res [cut in this transcript]\n[doc2 #109] Payments made using prepaid cards or gift cards are not refunded. For payments made in cryptocurre [cut in this transcript]\n[doc2 #201, part of a longer passage] h our Services for a fee or free of charge (as a Bundled Subscription) t [cut in this transcript]\n[doc2 #45] What is Surfshark payment, automatic renewal and refund policy?\n[doc2 #77] Thank you for visiting Surfshark! Please read the following information carefully. PLEASE PAY CLOSE [cut in this transcript]\n[doc2 #96] 4. What is Surfshark payment, automatic renewal and refund policy?\n[doc2 #98] You can subscribe to Surfshark Services on a service period basis. After signing up for Surfshark S [cut in this transcript]\n[doc2 #99] Paid Surfshark Services renew automatically at the end of each service period and your chosen payme [cut in this transcript]\n[doc2 #100] Prior to the conclusion of your current subscription period, we may initiate a pre-authorization t [cut in this transcript]\n[doc2 #105] Your satisfaction with our Services is our main goal. If you choose not to use our paid Services a [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:19:37.064Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "reason",
+     "cause",
+     "condition",
+     "satisfaction"
+    ]
+   },
+   "answer": "[doc2 #105] Your satisfaction with our Services is our main goal. If you choose not to use our paid Services a [cut in this transcript]\n[doc2 #107] Surfshark reserves the right to verify the validity of your account information, and to withhold o [cut in this transcript]\n[doc2 #112] If you decide to use an anonymous Dedicated IP option which can be selected after the installation [cut in this transcript]\n[doc2 #121, part of a longer passage] To access and use our Services, you may be required to download and inst [cut in this transcript]\n[doc2 #123] For the sake of clarity, in respect to the Software that is downloaded from Apple, Inc. (“Apple”)  [cut in this transcript]\n[doc2 #158] a sufficiently substantiated explanation of the reasons why you allege the Illegal Content to be v [cut in this transcript]\n[doc2 #183, part of a longer passage] O HAVE BEEN OBTAINED FROM THE SERVICES, YOUR USE OF OR RELIANCE ON THE W [cut in this transcript]\n[doc2 #192] You agree to indemnify, defend, and hold harmless Surfshark, its affiliates, officers, directors,  [cut in this transcript]\n[doc2 #205] Identity theft coverage is currently available to all customers residing in the United States, inc [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:19:44.475Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Changed your mind? No worries! If you decide our service isn't for you, you can ask for a refund within 30 days of signing up.",
+    "binding_doc": "doc2",
+    "binding_quote": "Payments made using prepaid cards or gift cards are not refunded.",
+    "kind": "contradicts",
+    "limit_words": [
+     "prepaid cards",
+     "not refunded"
+    ],
+    "affects_me": "yes",
+    "my_words": "I got a prepaid card for Christmas",
+    "why": "The public page says you can get a refund if you change your mind, but the terms explicitly exclude prepaid cards from refunds.",
+    "ask": "If I pay with a prepaid card, can I get a refund if the VPN is slow or doesn't work well for me?",
+    "disclosed_note": "The public page doesn't mention prepaid cards are excluded from refunds."
+   },
+   "answer": "REFUSED: doc2 is a public document; a binding document is needed here. If the label is wrong, open its address again with side binding."
+  },
+  {
+   "at": "2026-12-22T17:19:44.476Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Changed your mind? No worries! If you decide our service isn't for you, you can ask for a refund within 30 days of signing up.",
+    "binding_doc": "doc2",
+    "binding_quote": "We can refund you on the basis of our 30-day money-back guarantee. Except if you signed up via resellers other than Paddle, Google Play, or Cleverbridge, with a prepaid card/gift card or decided to use an anonymous Dedicated IP option, or have made any purchases associated with our Alternative ID service, such as the purchase of the Alternative Number feature. These are out of our hands.",
+    "kind": "narrows",
+    "limit_words": [
+     "prepaid card/gift card"
+    ],
+    "affects_me": "yes",
+    "my_words": "I got a prepaid card for Christmas",
+    "why": "The refund guarantee has a long list of exceptions including prepaid/gift cards that the public page doesn't mention.",
+    "ask": "Does the 30-day refund apply to prepaid card payments?",
+    "disclosed_note": "Pricing page makes no mention of payment methods that are excluded from refunds."
+   },
+   "answer": "REFUSED: doc2 is a public document; a binding document is needed here. If the label is wrong, open its address again with side binding."
+  },
+  {
+   "at": "2026-12-22T17:19:45.705Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://surfshark.com/terms-of-service"
+   },
+   "answer": "https://surfshark.com/terms-of-service is already open as doc2. It now counts as a binding document."
+  },
+  {
+   "at": "2026-12-22T17:19:46.967Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "prepaid",
+     "refund",
+     "not refunded"
+    ]
+   },
+   "answer": "[doc2 #109] Payments made using prepaid cards or gift cards are not refunded. For payments made in cryptocurre [cut in this transcript]\n[doc2 #104] We can refund you on the basis of our 30-day money-back guarantee. Except if you signed up via res [cut in this transcript]\n[doc2 #45] What is Surfshark payment, automatic renewal and refund policy?\n[doc2 #96] 4. What is Surfshark payment, automatic renewal and refund policy?\n[doc2 #105] Your satisfaction with our Services is our main goal. If you choose not to use our paid Services a [cut in this transcript]\n[doc2 #106] Our 30-day money-back guarantee is designed to let you try the Service risk-free. Accordingly, it  [cut in this transcript]\n[doc2 #107] Surfshark reserves the right to verify the validity of your account information, and to withhold o [cut in this transcript]\n[doc2 #108] We are not able to grant you a refund if you obtained your Surfshark subscription via resellers ot [cut in this transcript]\n[doc2 #110] You have a right to delete your account at any time, however, deleted accounts will not be refunde [cut in this transcript]\n[doc2 #111] The refunds are also not applicable if you have been granted a free trial to use our Services for  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:19:52.389Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Changed your mind? No worries! If you decide our service isn't for you, you can ask for a refund within 30 days of signing up.",
+    "binding_doc": "doc2",
+    "binding_quote": "Payments made using prepaid cards or gift cards are not refunded.",
+    "kind": "contradicts",
+    "limit_words": [
+     "prepaid cards",
+     "not refunded"
+    ],
+    "affects_me": "yes",
+    "my_words": "I got a prepaid card",
+    "why": "The pricing page invites refunds but the terms exclude prepaid cards entirely.",
+    "ask": "If I pay with a prepaid card, can I get a refund if the VPN is slow?",
+    "disclosed_note": "Pricing page says refunds available but doesn't mention prepaid cards are excluded."
+   },
+   "answer": "ACCEPTED as gap 1. The report will show those passages too."
+  },
+  {
+   "at": "2026-12-22T17:19:52.391Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Changed your mind? No worries! If you decide our service isn't for you, you can ask for a refund within 30 days of signing up.",
+    "binding_doc": "doc2",
+    "binding_quote": "We can refund you on the basis of our 30-day money-back guarantee. Except if you signed up with a prepaid card/gift card",
+    "kind": "narrows",
+    "limit_words": [
+     "prepaid card/gift card"
+    ],
+    "affects_me": "yes",
+    "my_words": "I got a prepaid card",
+    "why": "The public page doesn't mention this exception.",
+    "ask": "Does the refund apply to prepaid cards?",
+    "disclosed_note": "The pricing page lists no exceptions to the refund policy."
+   },
+   "answer": "REJECTED: binding_quote is not in doc2. Copy 3 or more whole words from a single passage, with nothing changed."
+  },
+  {
+   "at": "2026-12-22T17:19:55.973Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Changed your mind? No worries! If you decide our service isn't for you, you can ask for a refund within 30 days of signing up.",
+    "binding_doc": "doc2",
+    "binding_quote": "We can refund you on the basis of our 30-day money-back guarantee. Except if you signed up via resellers other than Paddle, Google Play, or Cleverbridge, with a prepaid card/gift card",
+    "kind": "narrows",
+    "limit_words": [
+     "prepaid card/gift card"
+    ],
+    "affects_me": "yes",
+    "my_words": "I got a prepaid card",
+    "why": "The public page doesn't mention the prepaid card exception.",
+    "ask": "Does the refund apply to prepaid card payments?",
+    "disclosed_note": "The pricing page lists no exceptions to the refund policy."
+   },
+   "answer": "ACCEPTED as gap 2. Words starting with card/g: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:19:57.154Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "30-day refund period"
+    ],
+    "drop": []
+   },
+   "answer": "REVIEW these marks as a sceptic, then call obelmark_finish again and list the ones to drop.\nThe person said: \"I got a prepaid card for Christmas and want to pay with it. If the VPN is slow I will ask for a refund.\"\n1. Public: \"Changed your mind? No worries! If you decide our service isn't for you, you can ask for a refund within 30 days of signing up.\" / Binding: \"Payments made using prepaid cards or gift cards are not refunded.\" / affects: yes\n2. Public: \"Changed your mind? No worries! If you decide our service isn't for you, you can ask for a refund within 30 days of signing up.\" / Binding: \"We can refund you on the basis of our 30-day money-back guarantee. Except if you signed up via resellers other than Paddle, Google Play, or Cleverbridge, with a prepaid card/gift card\" / affects: yes\nKeep a mark only if the public line promises something and the binding line takes some of that same thing away, so that somebody who relied on the public line would be worse off. Drop rules on another subject, such as tax, paperwork, publicity or licences."
+  },
+  {
+   "at": "2026-12-22T17:19:59.060Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "30-day refund period"
+    ],
+    "drop": [
+     {
+      "gap": 2,
+      "reason": "Partial duplicate of gap 1, which states the exclusion more clearly"
+     }
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T171930-0085a271. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms contradict this** (affects you: yes, you said \"I got a prepaid card\")\n- Public page: \"Changed your mind? No worries! If you decide our service isn't for you, you can ask for a refund within 30 days of signing up.\" (https://surfshark.com/pricing)\n- Binding text: \"Payments made using prepaid cards or gift cards are not refunded.\" (https://surfshark.com/terms-of-service)\n- The public page does mention \"prepai…\", \"refund…\": \"Changed your mind? No worries! If you decide our service isn’t for you, you can ask for a refund within 30 days of signing up.\"\n- The pricing page invites refunds but the terms exclude prepaid cards entirely.\n- Ask them: If I pay with a prepaid card, can I get a refund if the VPN is slow?\n\nCompared, no gap marked: 30-day refund period.\n\nRead: https://surfshark.com/pricing (1811 words, 2026-12-22T17:19Z); https://surfshark.com/terms-of-service (7209 words, 2026-12-22T17:19Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

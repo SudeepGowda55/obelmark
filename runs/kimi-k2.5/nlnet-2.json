@@ -1,0 +1,1092 @@
+{
+ "case": "nlnet",
+ "run": 2,
+ "message": "https://nlnet.nl/propose/ I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client.",
+ "at": "2026-12-22T17:28:26.618Z",
+ "seconds": 118,
+ "ok": true,
+ "model": "moonshotai.kimi-k2.5",
+ "usage": {
+  "usageReport": {
+   "state": "unavailable"
+  },
+  "contextUsage": {
+   "state": "unavailable"
+  }
+ },
+ "turns": 65,
+ "tools": {
+  "calls": 63,
+  "tools": [
+   "obelmark_start",
+   "obelmark_search",
+   "obelmark_open",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "replyMatchesReport": true,
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "20,000 euros",
+    "why": "The public page presents the grant amount as flexible funding between 5,000-50,000 euros, but the binding policy reveals there's a cap on hourly rates. This significantly limits how the money can be allocated - you cannot simply decide your own compensation rate.",
+    "ask": "What is the current maximum hourly rate cap for individuals in Germany, and how does this translate to maximum billable hours for a 20,000 euro grant?",
+    "limitWords": [
+     "caps hourly rates"
+    ],
+    "stems": [
+     "hourly"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "In Euros. Between € 5 000 and € 50 000 for a first grant.",
+    "publicPassage": "In Euros. Between € 5 000 and € 50 000 for a first grant.",
+    "bindingDoc": "doc7",
+    "bindingQuote": "NLnet caps hourly rates to a predefined maximum",
+    "bindingPassage": "NLnet caps hourly rates to a predefined maximum, and from a fairness principle wishes to ensure that these maximum rates are universally applied – also taking into consideration pro rato any financial benefits derived from the remaining value of economic goods in the aftermath of the grant. These economic considerations apply to a lesser extent to not-for-profit contexts and to predominantly volunteer-driven communities, where such value is left in place to serve the public benefit.",
+    "publicMentions": [
+     "What hourly/daily/monthly rate did you use?"
+    ],
+    "disclosedNote": "The public form asks 'What hourly/daily/monthly rate did you use?' but does not disclose that there is a maximum cap on these rates, which is only revealed in the binding external spending policy."
+   }
+  ],
+  "dropped": [
+   {
+    "kind": "contradicts",
+    "affects": "no",
+    "myWords": "",
+    "why": "The public form presents using generative AI in proposals as an option you can choose and disclose, but the binding policy clearly prohibits using generative AI for writing proposals entirely (with only an accessibility exception). Someone seeing just the form might think AI use is acceptable if disclosed, but it would actually disqualify their proposal.",
+    "ask": "Does selecting \"Yes, I have used generative AI\" on the proposal form automatically disqualify the application, or is there any circumstance where AI use is accepted for non-accessibility reasons?",
+    "limitWords": [
+     "not allowed"
+    ],
+    "stems": [
+     "allowe"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Yes, I have used generative AI in writing this proposal",
+    "publicPassage": "Yes, I have used generative AI in writing this proposal",
+    "bindingDoc": "doc3",
+    "bindingQuote": "It is not allowed to use generative AI during the writing of proposals",
+    "bindingPassage": "It is not allowed to use generative AI during the writing of proposals, nor when providing answers during the interactive evaluation of proposals. This includes LLM generation of ideas, as well as restructuring, shortening and translation. Trust in your knowledge and skills, and use your own words. We don't care about spelling or grammar, only about your ideas.",
+    "publicMentions": [],
+    "disclosedNote": "",
+    "reason": "User did not indicate they plan to use generative AI to write their proposal, so this prohibition does not affect them personally"
+   }
+  ],
+  "consistent": [
+   "Germany is eligible - Germany is listed as a selectable country",
+   "Individual applicants allowed - Entity type Individual is an option",
+   "Amount within range - 20000 euros is between 5000-50000 for first grants",
+   "Email client fits scope - Taking Back Email event shows email is in scope",
+   "Open source requirement - matches your plan to improve open source software"
+  ],
+  "rejectedByCode": 1,
+  "heldByCode": 1,
+  "seconds": 105,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "NLnet; Apply for a grant",
+    "url": "https://nlnet.nl/propose/",
+    "words": 1464,
+    "passages": 426,
+    "searches": 22,
+    "fetchedAt": "2026-12-22T17:28:34.343Z",
+    "sha256": "6482f8f0b3fb9f8e802f2fe1486d10d9f366ef399f7086a402cd93cb0b07cd3e"
+   },
+   {
+    "id": "doc2",
+    "side": "public",
+    "title": "NLnet; Apply for funding",
+    "url": "https://nlnet.nl/funding/",
+    "words": 1197,
+    "passages": 130,
+    "searches": 10,
+    "fetchedAt": "2026-12-22T17:28:39.138Z",
+    "sha256": "b8338202312215acf4e87d91865a9d58e99c94aaf1c316d840a001c5180b8bd4"
+   },
+   {
+    "id": "doc3",
+    "side": "binding",
+    "title": "NLnet; Policy on the use of Generative Artificial Intelligence for NLnet-funded projects",
+    "url": "https://nlnet.nl/foundation/policies/generativeAI/2.0/",
+    "words": 1010,
+    "passages": 137,
+    "searches": 3,
+    "fetchedAt": "2026-12-22T17:29:24.186Z",
+    "sha256": "b5d62b8a80a56048dbc5f4c5919698d9f2d90ec63daba3c3301d558186c399ed"
+   },
+   {
+    "id": "doc4",
+    "side": "binding",
+    "title": "NLnet; FAQ about the GenAI policy",
+    "url": "https://nlnet.nl/foundation/policies/generativeAI/faq/",
+    "words": 2504,
+    "passages": 201,
+    "searches": 6,
+    "fetchedAt": "2026-12-22T17:29:39.790Z",
+    "sha256": "1e9095ccae29f40d8d548313ee0fe2fdd682ed259db674adcc4918bd3f08aa56"
+   },
+   {
+    "id": "doc5",
+    "side": "binding",
+    "title": "NLnet; Policies",
+    "url": "https://nlnet.nl/foundation/policies/",
+    "words": 287,
+    "passages": 115,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:29:43.750Z",
+    "sha256": "e64f680f99f8c1dfed6c60f8810ab0fd4a7a8012613f8d638122b5516db86207"
+   },
+   {
+    "id": "doc6",
+    "side": "binding",
+    "title": "NLnet; Policy for amendments",
+    "url": "https://nlnet.nl/foundation/policies/amendment/",
+    "words": 718,
+    "passages": 124,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:29:45.254Z",
+    "sha256": "e2755632f266ca43c5eacb9032d2006911f995783a678146bb64ab12cd9d8f90"
+   },
+   {
+    "id": "doc7",
+    "side": "binding",
+    "title": "NLnet; Policy for compensation of external spending",
+    "url": "https://nlnet.nl/foundation/policies/externalspending/",
+    "words": 1511,
+    "passages": 132,
+    "searches": 3,
+    "fetchedAt": "2026-12-22T17:29:48.157Z",
+    "sha256": "616c5a286b02b56a15cfe9b58a807cdee05f3a8a69ef742ab630cecd50dba73c"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T17:28:34.956Z",
+   "tool": "obelmark_start",
+   "args": {
+    "about_me": "I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client.",
+    "public_pages": [
+     "https://nlnet.nl/propose/"
+    ],
+    "binding_pages": []
+   },
+   "answer": "doc1 = public document \"NLnet; Apply for a grant\" https://nlnet.nl/propose/ (1464 words, 426 passages)\nLinks on it that may hold rules:\n- Generative AI policy: https://nlnet.nl/foundation/policies/generativeAI/\n- AI-assistance for accessibility purposes: https://nlnet.nl/foundation/policies/generativeAI/2.0/"
+  },
+  {
+   "at": "2026-12-22T17:28:36.318Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Germany",
+     "Dutch",
+     "nationality",
+     "eligible",
+     "eligibility",
+     "consortium",
+     "first grant",
+     "20000",
+     "euro",
+     "email"
+    ]
+   },
+   "answer": "[doc1 #43] Our EU-supported funds require a strong European dimension; usually this means applicants should (m [cut in this transcript]\n[doc1 #58] In Euros. Between € 5 000 and € 50 000 for a first grant.\n[doc1 #359] If you apply for an EU-funded programme but you are not from a Horizon Europe-eligible country, pl [cut in this transcript]\n[doc1 #39] Through this form you can request financial support for your project. NLnet runs several funds with [cut in this transcript]\n[doc1 #44] Please be short and to the point in your answers; submitting a proposal can be quick! Note that you [cut in this transcript]\n[doc1 #87] Email address\n[doc1 #89] In case you have an OpenPGP key feel free to provide it. Note we are not (yet) equipped to encrypt  [cut in this transcript]\n[doc1 #191] Germany\n[doc1 #310] Sint Maarten (Dutch part)\n[doc1 #363] Send an email to token-request@nlnet.nl to get a token"
+  },
+  {
+   "at": "2026-12-22T17:28:37.448Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "single applicant",
+     "individual",
+     "consortium",
+     "alone",
+     "one person",
+     "team",
+     "legal entity"
+    ]
+   },
+   "answer": "[doc1 #93] Individual\n[doc1 #94] Collective (without legal entity)"
+  },
+  {
+   "at": "2026-12-22T17:28:38.199Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "approval rate",
+     "fund",
+     "eligible",
+     "requirement"
+    ]
+   },
+   "answer": "[doc1 #359] If you apply for an EU-funded programme but you are not from a Horizon Europe-eligible country, pl [cut in this transcript]\n[doc1 #39] Through this form you can request financial support for your project. NLnet runs several funds with [cut in this transcript]\n[doc1 #43] Our EU-supported funds require a strong European dimension; usually this means applicants should (m [cut in this transcript]\n[doc1 #3] Funding\n[doc1 #4] Apply for funding\n[doc1 #5] Theme funds\n[doc1 #46] Select a fund\n[doc1 #47] Which of our funds are you applying for?\n[doc1 #48] -- Please choose a fund --\n[doc1 #49] Restack Fund"
+  },
+  {
+   "at": "2026-12-22T17:28:39.757Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "public",
+    "url": "https://nlnet.nl/funding/"
+   },
+   "answer": "doc2 = public document \"NLnet; Apply for funding\" https://nlnet.nl/funding/ (1197 words, 130 passages)"
+  },
+  {
+   "at": "2026-12-22T17:28:40.581Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "consortium",
+     "individual",
+     "alone",
+     "Germany",
+     "eligible",
+     "NGI",
+     "Email"
+    ]
+   },
+   "answer": "[doc2 #6] NGI Zero\n[doc2 #20] NGI Zero Tour Schedule\n[doc2 #42] In principle anyone can apply: individuals, research organisations, non-profits, public institution [cut in this transcript]\n[doc2 #56, part of a longer passage] Pilots are existing larger R&D efforts with a fairly specific and often v [cut in this transcript]\n[doc2 #67] NGI Zero funds are made possible with financial support from the European Commission's Next Generat [cut in this transcript]\n[doc2 #85] Digital Autonomy Series: Taking Back Email 2026-11-26\n[doc2 #119] Fediverse: NGI Zero\n[doc2 #125] NGI Zero newsletter (subscribe)\n[doc2 #126] NGI Zero newsletter (RSS)"
+  },
+  {
+   "at": "2026-12-22T17:28:41.688Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Netherlands",
+     "Dutch",
+     "country",
+     "EU",
+     "European"
+    ]
+   },
+   "answer": "[doc1 #359] If you apply for an EU-funded programme but you are not from a Horizon Europe-eligible country, pl [cut in this transcript]\n[doc1 #43] Our EU-supported funds require a strong European dimension; usually this means applicants should (m [cut in this transcript]\n[doc1 #58] In Euros. Between € 5 000 and € 50 000 for a first grant.\n[doc1 #91] Please do not forget the country code.\n[doc1 #105] Country\n[doc1 #106] Your country of residence, or what comes closest.\n[doc1 #107] -- Pick country --\n[doc1 #135] Bonaire, Sint Eustatius and Saba\n[doc1 #265] Netherlands (Kingdom of the)\n[doc1 #310] Sint Maarten (Dutch part)"
+  },
+  {
+   "at": "2026-12-22T17:28:42.717Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "one person",
+     "single person",
+     "individual applicant",
+     "apply alone"
+    ]
+   },
+   "answer": "No passage in doc2 contains any of: one person, single person, individual applicant, apply alone"
+  },
+  {
+   "at": "2026-12-22T17:28:43.483Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "one person",
+     "alone",
+     "just me",
+     "only me"
+    ]
+   },
+   "answer": "No passage in doc1 contains any of: one person, alone, just me, only me"
+  },
+  {
+   "at": "2026-12-22T17:28:44.493Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "public",
+    "url": "https://nlnet.nl/ngizero/"
+   },
+   "answer": "REFUSED: That address is not linked from any open page."
+  },
+  {
+   "at": "2026-12-22T17:28:45.425Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "NGI Zero",
+     "eligibility",
+     "consortium",
+     "entity",
+     "legal entity"
+    ]
+   },
+   "answer": "[doc2 #6] NGI Zero\n[doc2 #20] NGI Zero Tour Schedule\n[doc2 #41] Eligibility\n[doc2 #45] Here we'll give a basic overview of our currently active funds. You can find more information on ea [cut in this transcript]\n[doc2 #56, part of a longer passage] Pilots are existing larger R&D efforts with a fairly specific and often v [cut in this transcript]\n[doc2 #67] NGI Zero funds are made possible with financial support from the European Commission's Next Generat [cut in this transcript]\n[doc2 #119] Fediverse: NGI Zero\n[doc2 #125] NGI Zero newsletter (subscribe)\n[doc2 #126] NGI Zero newsletter (RSS)"
+  },
+  {
+   "at": "2026-12-22T17:28:46.681Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "terms",
+     "condition",
+     "requirements",
+     "obligation",
+     "costs",
+     "admin",
+     "reporting"
+    ]
+   },
+   "answer": "[doc1 #39] Through this form you can request financial support for your project. NLnet runs several funds with [cut in this transcript]\n[doc1 #380] Digital Autonomy Series: Your Call, Your Terms 2026-12-15"
+  },
+  {
+   "at": "2026-12-22T17:28:47.706Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "beneficiary",
+     "payment",
+     "bank account",
+     "organisation",
+     "company"
+    ]
+   },
+   "answer": "[doc2 #36] We support projects that contribute to an open, resilient, trustworthy, sustainable and human-cente [cut in this transcript]\n[doc2 #42] In principle anyone can apply: individuals, research organisations, non-profits, public institution [cut in this transcript]\n[doc2 #56, part of a longer passage] Pilots are existing larger R&D efforts with a fairly specific and often v [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:28:48.931Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Guide for Applicants",
+     "grant agreement",
+     "contract",
+     "terms and conditions"
+    ]
+   },
+   "answer": "No passage in doc1 contains any of: Guide for Applicants, grant agreement, contract, terms and conditions"
+  },
+  {
+   "at": "2026-12-22T17:28:50.045Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "salary",
+     "personnel",
+     "costs",
+     "expenses",
+     "spent"
+    ]
+   },
+   "answer": "[doc1 #62] Will there be any expenses?"
+  },
+  {
+   "at": "2026-12-22T17:28:50.919Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "subtitle",
+     "amount",
+     "budget",
+     "what do you need"
+    ]
+   },
+   "answer": "[doc1 #59] Please provide a breakdown clarifying how the requested budget would be used.\n[doc1 #80] Does your project build on an existing codebase that already includes, or expects to gain, a signif [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:28:51.918Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "report",
+     "final report",
+     "documentation",
+     "audit",
+     "verification"
+    ]
+   },
+   "answer": "No passage in doc1 contains any of: report, final report, documentation, audit, verification"
+  },
+  {
+   "at": "2026-12-22T17:28:52.686Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "outcomes",
+     "deliverables",
+     "milestone",
+     "public benefit"
+    ]
+   },
+   "answer": "No passage in doc1 contains any of: outcomes, deliverables, milestone, public benefit"
+  },
+  {
+   "at": "2026-12-22T17:28:53.665Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "link",
+     "agreement",
+     "condition",
+     "must",
+     "required"
+    ]
+   },
+   "answer": "[doc1 #41] Software, hardware and content must be released under open licences and apply (preferably open) sta [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:28:54.686Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "Horizon Europe",
+     "EU country",
+     "European dimension",
+     "DG CNECT",
+     "excluded"
+    ]
+   },
+   "answer": "No passage in doc2 contains any of: Horizon Europe, EU country, European dimension, DG CNECT, excluded"
+  },
+  {
+   "at": "2026-12-22T17:28:55.524Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "EU country",
+     "European country",
+     "eligible country"
+    ]
+   },
+   "answer": "[doc1 #359] If you apply for an EU-funded programme but you are not from a Horizon Europe-eligible country, pl [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:28:58.421Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "NGI0",
+     "NGI Zero Core",
+     "NGI Zer0",
+     "Zero fund"
+    ]
+   },
+   "answer": "[doc2 #67] NGI Zero funds are made possible with financial support from the European Commission's Next Generat [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:28:59.301Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "theme",
+     "fund",
+     "open call",
+     "entrust"
+    ]
+   },
+   "answer": "[doc2 #5] Theme funds\n[doc2 #45] Here we'll give a basic overview of our currently active funds. You can find more information on ea [cut in this transcript]\n[doc2 #3] Funding\n[doc2 #4] Apply for funding\n[doc2 #38] We provide grants between 5.000 and 50.000 euro — with the possibility to scale them up if there is [cut in this transcript]\n[doc2 #40] We have back-to-back open calls, so you can always submit a proposal. There is a deadline on the 3r [cut in this transcript]\n[doc2 #42] In principle anyone can apply: individuals, research organisations, non-profits, public institution [cut in this transcript]\n[doc2 #44] Active funds\n[doc2 #48] The goal of Restack is to build a healthy Open Internet Stack. The fund provides practical and fina [cut in this transcript]\n[doc2 #49] Open Social Fund"
+  },
+  {
+   "at": "2026-12-22T17:29:00.477Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "Email",
+     "mail"
+    ]
+   },
+   "answer": "[doc2 #85] Digital Autonomy Series: Taking Back Email 2026-11-26"
+  },
+  {
+   "at": "2026-12-22T17:29:04.876Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "In Euros. Between € 5 000 and € 50 000 for a first grant.",
+    "binding_doc": "doc2",
+    "binding_quote": "we do not pay commercial rates — we provide a cost-recovery based mechanism, allowing people to freely work on what they believe in.",
+    "kind": "narrows",
+    "limit_words": [
+     "cost-recovery"
+    ],
+    "affects_me": "yes",
+    "my_words": "20,000 euros",
+    "why": "The public page makes it sound like you can receive up to 50,000 euros as a grant amount, but the binding terms clarify this is cost-recovery based (not commercial rates), which significantly limits what the money can be used for and how much you can actually pay yourself for the work.",
+    "ask": "Is there a documented hourly rate or calculation method for the cost-recovery mechanism, and what specific expenses are eligible for individuals versus organizations?"
+   },
+   "answer": "REFUSED: doc2 is a public document; a binding document is needed here. If the label is wrong, open its address again with side binding."
+  },
+  {
+   "at": "2026-12-22T17:29:05.999Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "terms",
+     "agreement",
+     "grant",
+     "contract",
+     "condition",
+     "policy"
+    ]
+   },
+   "answer": "[doc1 #37] Apply for a grant\n[doc1 #40] Our grants are primarily for technical development.\n[doc1 #42] Proposals and projects should be made by humans, not AI. See our Generative AI policy.\n[doc1 #58] In Euros. Between € 5 000 and € 50 000 for a first grant.\n[doc1 #73] Please read our Generative AI policy.\n[doc1 #380] Digital Autonomy Series: Your Call, Your Terms 2026-12-15"
+  },
+  {
+   "at": "2026-12-22T17:29:06.861Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "grant agreement",
+     "model",
+     "terms",
+     "contract",
+     "download",
+     "PDF"
+    ]
+   },
+   "answer": "[doc2 #84] Digital Autonomy Series: Your Call, Your Terms 2026-12-15"
+  },
+  {
+   "at": "2026-12-22T17:29:07.824Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "policy",
+     "legal",
+     "framework",
+     "partnership",
+     "agreement",
+     "binding"
+    ]
+   },
+   "answer": "[doc2 #59] CodeSupply is a pilot programme which addresses data challenges in cybersecurity, software supply c [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:29:11.724Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Your name",
+     "Entity type",
+     "VAT",
+     "Chamber of Commerce",
+     "bank"
+    ]
+   },
+   "answer": "[doc1 #86] Your name (or pseudonym)"
+  },
+  {
+   "at": "2026-12-22T17:29:12.959Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Entity type",
+     "Individual",
+     "Collective"
+    ]
+   },
+   "answer": "[doc1 #93] Individual\n[doc1 #94] Collective (without legal entity)"
+  },
+  {
+   "at": "2026-12-22T17:29:13.845Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Germany",
+     "191"
+    ]
+   },
+   "answer": "[doc1 #191] Germany"
+  },
+  {
+   "at": "2026-12-22T17:29:14.827Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "first grant",
+     "previous grant",
+     "before",
+     "received"
+    ]
+   },
+   "answer": "[doc1 #44] Please be short and to the point in your answers; submitting a proposal can be quick! Note that you [cut in this transcript]\n[doc1 #58] In Euros. Between € 5 000 and € 50 000 for a first grant."
+  },
+  {
+   "at": "2026-12-22T17:29:19.165Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://nlnet.nl/foundation/policies/generativeAI/"
+   },
+   "answer": "REFUSED: Only 1 words of text came back, so the page probably needs a browser or a login. Ask the person to save the page's text in the inputs folder and pass it as file:<name>.txt."
+  },
+  {
+   "at": "2026-12-22T17:29:23.093Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "Germany is eligible - Germany is listed as a selectable country",
+     "Individual applicants allowed - Entity type 'Individual' is an option",
+     "Amount within range - 20000 euros is between 5000-50000 for first grants",
+     "Email client fits scope - 'Taking Back Email' event shows email is in scope",
+     "Open source requirement - matches your plan to improve open source software"
+    ],
+    "drop": []
+   },
+   "answer": "REJECTED: a public and a binding document must be open. Open one from the links, or call finish again to report that none could be read."
+  },
+  {
+   "at": "2026-12-22T17:29:24.791Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://nlnet.nl/foundation/policies/generativeAI/2.0/"
+   },
+   "answer": "doc3 = binding document \"NLnet; Policy on the use of Generative Artificial Intelligence for NLnet-funded projects\" https://nlnet.nl/foundation/policies/generativeAI/2.0/ (1010 words, 137 passages)\nLinks on it that may hold rules:\n- To main content: https://nlnet.nl/foundation/policies/generativeAI/2.0/\n- policies: https://nlnet.nl/foundation/policies\n- 2.0: https://nlnet.nl/foundation/policies/generativeAI/2.0\n- FAQ for the GenAI policy: https://nlnet.nl/foundation/policies/generativeAI/faq/\n- Version 1.0: https://nlnet.nl/foundation/policies/generativeAI/archive/\n- Version 1.1: https://nlnet.nl/foundation/policies/generativeAI/1.1/\n- feedback from grantees: https://nlnet.nl/foundation/policies/generativeAI/archive/feedback/\n- Background information: https://nlnet.nl/news/2026/20261020-AI-policy.html\n- Digital Autonomy Series: Your Call, Your Terms: https://nlnet.nl/news/2026/20261215-videoconferences.html"
+  },
+  {
+   "at": "2026-12-22T17:29:25.993Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "email",
+     "require",
+     "mandatory",
+     "must",
+     "disclose",
+     "prohibited",
+     "forbidden",
+     "not allowed"
+    ]
+   },
+   "answer": "[doc3 #47] Accessibility exception: there is one noted exception where using AI in the application process is  [cut in this transcript]\n[doc3 #48] In your application you must disclose if your proposal builds on an existing codebase that already  [cut in this transcript]\n[doc3 #46] It is not allowed to use generative AI during the writing of proposals, nor when providing answers  [cut in this transcript]\n[doc3 #50] It is not allowed to use generative AI for producing artefacts of any kind, including code, design, [cut in this transcript]\n[doc3 #56] As a matter of project hygiene, we additionally recommend (so this is not mandatory but a 'best pra [cut in this transcript]\n[doc3 #57] Ask all contributors to disclose at the granularity of individual contributions which model(s) was/ [cut in this transcript]\n[doc3 #59] Make sure provenance data is stored in a logical place where it can easily be found, and avoid host [cut in this transcript]\n[doc3 #92] Digital Autonomy Series: Taking Back Email 2026-11-26"
+  },
+  {
+   "at": "2026-12-22T17:29:27.716Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "AI",
+     "artificial intelligence",
+     "generative",
+     "disclose"
+    ]
+   },
+   "answer": "[doc1 #42] Proposals and projects should be made by humans, not AI. See our Generative AI policy.\n[doc1 #73] Please read our Generative AI policy.\n[doc1 #74] Did you use generative AI in writing this proposal?\n[doc1 #76] No, I did not use generative AI in writing this proposal\n[doc1 #77] Yes, I have used generative AI in writing this proposal\n[doc1 #45] Please answer in plain text and in English, in your own words. We don't care about spelling or gram [cut in this transcript]\n[doc1 #72] AI disclosure\n[doc1 #78] Which model did you use? What did you use it for? Please paste your prompts/interactions and the AI [cut in this transcript]\n[doc1 #80] Does your project build on an existing codebase that already includes, or expects to gain, a signif [cut in this transcript]\n[doc1 #82] No, the codebase does not contain AI-generated code"
+  },
+  {
+   "at": "2026-12-22T17:29:31.003Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Did you use generative AI in writing this proposal? Yes, I have used generative AI in writing this proposal",
+    "binding_doc": "doc3",
+    "binding_quote": "It is not allowed to use generative AI during the writing of proposals",
+    "kind": "contradicts",
+    "limit_words": [
+     "not allowed"
+    ],
+    "affects_me": "no",
+    "my_words": "",
+    "why": "The public form presents using generative AI in proposals as an option you can choose and disclose, but the binding policy clearly prohibits using generative AI for writing proposals entirely (with only an accessibility exception). Someone seeing just the form might think AI use is acceptable if disclosed, but it would actually disqualify their proposal.",
+    "ask": "Does selecting \"Yes, I have used generative AI\" on the proposal form automatically disqualify the application, or is there any circumstance where AI use is accepted for non-accessibility reasons?"
+   },
+   "answer": "REJECTED: public_quote is not in doc1. Copy 3 or more whole words from a single passage, with nothing changed."
+  },
+  {
+   "at": "2026-12-22T17:29:31.970Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Yes, I have"
+    ]
+   },
+   "answer": "[doc1 #77] Yes, I have used generative AI in writing this proposal"
+  },
+  {
+   "at": "2026-12-22T17:29:34.289Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Yes, I have used generative AI in writing this proposal",
+    "binding_doc": "doc3",
+    "binding_quote": "It is not allowed to use generative AI during the writing of proposals",
+    "kind": "contradicts",
+    "limit_words": [
+     "not allowed"
+    ],
+    "affects_me": "no",
+    "my_words": "",
+    "why": "The public form presents using generative AI in proposals as an option you can choose and disclose, but the binding policy clearly prohibits using generative AI for writing proposals entirely (with only an accessibility exception). Someone seeing just the form might think AI use is acceptable if disclosed, but it would actually disqualify their proposal.",
+    "ask": "Does selecting \"Yes, I have used generative AI\" on the proposal form automatically disqualify the application, or is there any circumstance where AI use is accepted for non-accessibility reasons?"
+   },
+   "answer": "ACCEPTED as gap 1. Words starting with allowe: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:29:35.502Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "code",
+     "software",
+     "development",
+     "project",
+     "forbidden",
+     "prohibit"
+    ]
+   },
+   "answer": "[doc3 #52] Technology does not replace human responsibility for project quality, technical choices and thoroug [cut in this transcript]\n[doc3 #9] Projects\n[doc3 #10] All projects\n[doc3 #39] Policy on the use of Generative Artificial Intelligence for NLnet-funded projects\n[doc3 #43] This document describes NLnet Foundation's policy on the use of GenAI — including large language mo [cut in this transcript]\n[doc3 #48] In your application you must disclose if your proposal builds on an existing codebase that already  [cut in this transcript]\n[doc3 #49] GenAI within your project\n[doc3 #50] It is not allowed to use generative AI for producing artefacts of any kind, including code, design, [cut in this transcript]\n[doc3 #51] It is allowed to employ GenAI in a read-only manner — meaning, for instance, that you can have an A [cut in this transcript]\n[doc3 #55] Provide at the very minimum a high-level description of all known (past and present) use of GenAI.  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:29:38.316Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "individual",
+     "Germany",
+     "EU",
+     "country",
+     "eligible"
+    ]
+   },
+   "answer": "[doc3 #53] Costs incurred for AI usage are not eligible for reimbursement.\n[doc3 #57] Ask all contributors to disclose at the granularity of individual contributions which model(s) was/ [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:29:40.371Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://nlnet.nl/foundation/policies/generativeAI/faq/"
+   },
+   "answer": "doc4 = binding document \"NLnet; FAQ about the GenAI policy\" https://nlnet.nl/foundation/policies/generativeAI/faq/ (2504 words, 201 passages)\nLinks on it that may hold rules:\n- To main content: https://nlnet.nl/foundation/policies/generativeAI/faq/\n- policies: https://nlnet.nl/foundation/policies\n- faq: https://nlnet.nl/foundation/policies/generativeAI/faq\n- Policy on the use of Generative Artificial Intelligence for NLnet-funded project: https://nlnet.nl/foundation/policies/generativeAI/\n- v1.1: https://nlnet.nl/foundation/policies/generativeAI/1.1/\n- accessibility exception: https://nlnet.nl/foundation/policies/generativeAI/2.0/\n- news item: https://nlnet.nl/news/2026/20261020-AI-policy.html\n- Digital Autonomy Series: Your Call, Your Terms: https://nlnet.nl/news/2026/20261215-videoconferences.html"
+  },
+  {
+   "at": "2026-12-22T17:29:41.456Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "individual",
+     "sole applicant",
+     "Germany",
+     "EU",
+     "country",
+     "eligible"
+    ]
+   },
+   "answer": "[doc4 #66] Is my project eligible if it builds on open-source components/libraries that are made using AI tool [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:29:42.701Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "funding",
+     "grant",
+     "amount",
+     "eligible",
+     "requirement",
+     "consortium"
+    ]
+   },
+   "answer": "[doc4 #3] Funding\n[doc4 #4] Apply for funding\n[doc4 #66] Is my project eligible if it builds on open-source components/libraries that are made using AI tool [cut in this transcript]\n[doc4 #94] Is it acceptable that some parts of the project that are not in the scope of the grant can be made  [cut in this transcript]\n[doc4 #131] Yes. In certain programmes (notably Restack AI-related projects not within scope. There is one exc [cut in this transcript]\n[doc4 #137] My project has an optional local AI, off by default, only for searching documents. Is it in scope  [cut in this transcript]\n[doc4 #141] Could the grant fund optional AI connectors (e.g. local speech-to-text), off by default, or should [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:29:44.339Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://nlnet.nl/foundation/policies"
+   },
+   "answer": "doc5 = binding document \"NLnet; Policies\" https://nlnet.nl/foundation/policies/ (287 words, 115 passages)\nLinks on it that may hold rules:\n- To main content: https://nlnet.nl/foundation/policies/\n- policies: https://nlnet.nl/foundation/policies\n- Policy for amendments: https://nlnet.nl/foundation/policies/amendment\n- Policy for compensation of external spending: https://nlnet.nl/foundation/policies/externalspending\n- Policy on the use of Generative Artificial Intelligence: https://nlnet.nl/foundation/policies/generativeAI"
+  },
+  {
+   "at": "2026-12-22T17:29:45.841Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://nlnet.nl/foundation/policies/amendment"
+   },
+   "answer": "doc6 = binding document \"NLnet; Policy for amendments\" https://nlnet.nl/foundation/policies/amendment/ (718 words, 124 passages)\nLinks on it that may hold rules:\n- To main content: https://nlnet.nl/foundation/policies/amendment/\n- policies: https://nlnet.nl/foundation/policies\n- amendment: https://nlnet.nl/foundation/policies/amendment\n- Policies: https://nlnet.nl/foundation/policies/\n- Digital Autonomy Series: Your Call, Your Terms: https://nlnet.nl/news/2026/20261215-videoconferences.html"
+  },
+  {
+   "at": "2026-12-22T17:29:46.864Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc6",
+    "words": [
+     "grant",
+     "change",
+     "amount",
+     "budget",
+     "consortium",
+     "partner"
+    ]
+   },
+   "answer": "[doc6 #42, part of a longer passage] ssessors, and ultimately bears the responsibility for the technical appra [cut in this transcript]\n[doc6 #47] Such follow-up proposals can be submitted by any active project within a certain fund, even when a  [cut in this transcript]\n[doc6 #54] adjustments of a project plan without budget changes\n[doc6 #55] additional tasks within the same scope and using equivalent rates, as long as the total grant amoun [cut in this transcript]\n[doc6 #43] The external reviews serve to prevent conflict of interest situations, to validate the overall tech [cut in this transcript]\n[doc6 #45] First time projects are granted up to 50k EUR\n[doc6 #46] Subsequent follow-up proposals are only submitted and granted after the completion of a first time  [cut in this transcript]\n[doc6 #49] all initial grant proposals for first time projects\n[doc6 #53] changes in the composition of the project team\n[doc6 #56] extension of follow-up proposals with the same scope and using the same rates which bring it up to  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:29:48.734Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://nlnet.nl/foundation/policies/externalspending"
+   },
+   "answer": "doc7 = binding document \"NLnet; Policy for compensation of external spending\" https://nlnet.nl/foundation/policies/externalspending/ (1511 words, 132 passages)\nLinks on it that may hold rules:\n- To main content: https://nlnet.nl/foundation/policies/externalspending/\n- policies: https://nlnet.nl/foundation/policies\n- externalspending: https://nlnet.nl/foundation/policies/externalspending\n- Policies: https://nlnet.nl/foundation/policies/\n- Digital Autonomy Series: Your Call, Your Terms: https://nlnet.nl/news/2026/20261215-videoconferences.html"
+  },
+  {
+   "at": "2026-12-22T17:29:49.811Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc7",
+    "words": [
+     "individual",
+     "salary",
+     "personnel",
+     "costs",
+     "rate",
+     "payment",
+     "reimburse"
+    ]
+   },
+   "answer": "[doc7 #48] NLnet may decide to make pre-funding available to reimburse significant cost. Donations linked to o [cut in this transcript]\n[doc7 #57] Requests for payment of large costs linked to out-of-pocket cost (with an individual value of 250 e [cut in this transcript]\n[doc7 #62] Not-for-profit entities and individuals that receive a donation based on an hourly rate less than 2 [cut in this transcript]\n[doc7 #63, part of a longer passage]  value to be established by an independent party. If the remaining value  [cut in this transcript]\n[doc7 #44] Evalution of projects a priori takes into account “Cost effectiveness/Value for money”, which inclu [cut in this transcript]\n[doc7 #46] Individual grants themselves cover a limited timespan, but the lifecycles of the larger underlying  [cut in this transcript]\n[doc7 #50] NLnet caps hourly rates to a predefined maximum, and from a fairness principle wishes to ensure tha [cut in this transcript]\n[doc7 #65] The effective virtual hourly rate is the total expenditure on hours plus the total remaining value  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:29:53.644Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "In Euros. Between € 5 000 and € 50 000 for a first grant.",
+    "binding_doc": "doc7",
+    "binding_quote": "NLnet caps hourly rates to a predefined maximum",
+    "kind": "narrows",
+    "limit_words": [
+     "caps hourly rates"
+    ],
+    "affects_me": "yes",
+    "my_words": "20,000 euros",
+    "why": "The public page makes it sound like you can receive up to 50,000 euros as flexible funding, but the binding policy reveals there's a cap on hourly rates. This means you cannot simply decide how to allocate the money - your compensation is limited by a maximum hourly rate, which significantly affects how much you can pay yourself and how many hours you can work.",
+    "ask": "What is the current maximum hourly rate cap for individuals in Germany, and how does this translate to maximum billable hours for a 20,000 euro grant?"
+   },
+   "answer": "HOLD: both quotes are real, but doc1 does mention hourly:\n- What hourly/daily/monthly rate did you use?\nIf that already tells the reader about the limit, drop this gap. If it does not, call again with disclosed_note."
+  },
+  {
+   "at": "2026-12-22T17:29:54.887Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "hourly",
+     "rate",
+     "maximum",
+     "daily",
+     "monthly"
+    ]
+   },
+   "answer": "[doc1 #61] What hourly/daily/monthly rate did you use?"
+  },
+  {
+   "at": "2026-12-22T17:29:59.464Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "hourly",
+     "rate",
+     "maximum",
+     "cap",
+     "limit"
+    ]
+   },
+   "answer": "[doc1 #61] What hourly/daily/monthly rate did you use?"
+  },
+  {
+   "at": "2026-12-22T17:30:03.148Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "In Euros. Between € 5 000 and € 50 000 for a first grant.",
+    "binding_doc": "doc7",
+    "binding_quote": "NLnet caps hourly rates to a predefined maximum",
+    "kind": "narrows",
+    "limit_words": [
+     "caps hourly rates"
+    ],
+    "affects_me": "yes",
+    "my_words": "20,000 euros",
+    "why": "The public page presents the grant amount as flexible funding between 5,000-50,000 euros, but the binding policy reveals there's a cap on hourly rates. This significantly limits how the money can be allocated - you cannot simply decide your own compensation rate.",
+    "ask": "What is the current maximum hourly rate cap for individuals in Germany, and how does this translate to maximum billable hours for a 20,000 euro grant?",
+    "disclosed_note": "The public form asks 'What hourly/daily/monthly rate did you use?' but does not disclose that there is a maximum cap on these rates, which is only revealed in the binding external spending policy."
+   },
+   "answer": "ACCEPTED as gap 2. The report will show those passages too."
+  },
+  {
+   "at": "2026-12-22T17:30:04.364Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc7",
+    "words": [
+     "not-for-profit",
+     "keep",
+     "equipment",
+     "assets",
+     "2/3rd"
+    ]
+   },
+   "answer": "[doc7 #62] Not-for-profit entities and individuals that receive a donation based on an hourly rate less than 2 [cut in this transcript]\n[doc7 #63, part of a longer passage] endent party. If the remaining value to be returned is below 250 euro, se [cut in this transcript]\n[doc7 #58] Grantees cannot sell or transfer ownership of hardware, licenses or other goods and intangibles fun [cut in this transcript]\n[doc7 #59] If a legal entity involved with a grant from NLnet is acquired or goes bankrupt during or after rec [cut in this transcript]\n[doc7 #50] NLnet caps hourly rates to a predefined maximum, and from a fairness principle wishes to ensure tha [cut in this transcript]\n[doc7 #56] Any fiscal aspects of funded equipment and components, such as annual deprecation in the context of [cut in this transcript]\n[doc7 #61, part of a longer passage]  devices or components not distributed in order for these to be made avai [cut in this transcript]\n[doc7 #65] The effective virtual hourly rate is the total expenditure on hours plus the total remaining value  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:30:05.785Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc7",
+    "words": [
+     "end",
+     "after",
+     "complete",
+     "finished",
+     "return"
+    ]
+   },
+   "answer": "[doc7 #46] Individual grants themselves cover a limited timespan, but the lifecycles of the larger underlying  [cut in this transcript]\n[doc7 #48] NLnet may decide to make pre-funding available to reimburse significant cost. Donations linked to o [cut in this transcript]\n[doc7 #59] If a legal entity involved with a grant from NLnet is acquired or goes bankrupt during or after rec [cut in this transcript]\n[doc7 #63, part of a longer passage] Unless otherwise agreed, for-profit entities that acquire economic goods  [cut in this transcript]\n[doc7 #49] (Part of the) economic value of hardware and other economic goods acquired within a project will in [cut in this transcript]\n[doc7 #50] NLnet caps hourly rates to a predefined maximum, and from a fairness principle wishes to ensure tha [cut in this transcript]\n[doc7 #58] Grantees cannot sell or transfer ownership of hardware, licenses or other goods and intangibles fun [cut in this transcript]\n[doc7 #61, part of a longer passage] rant programmes. There should be documentation accompanying any hardware  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:30:07.512Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "Germany",
+     "EU",
+     "European",
+     "country",
+     "eligible",
+     "applicant"
+    ]
+   },
+   "answer": "[doc4 #50] There is a transitional arrangement for applicants and beneficiaries from programmes which are in a [cut in this transcript]\n[doc4 #66] Is my project eligible if it builds on open-source components/libraries that are made using AI tool [cut in this transcript]\n[doc4 #101] Is there any flexibility for an applicant who fully discloses extensive use of AI coding tools?\n[doc4 #102] There is a transitonal arrangment for applicants and beneficiaries within NGI and NGI Zero program [cut in this transcript]\n[doc4 #121] Does the restriction on GenAI apply equally to a developer hired by the applicant?"
+  },
+  {
+   "at": "2026-12-22T17:30:08.630Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "hired",
+     "developer",
+     "contractor",
+     "employee",
+     "subcontract"
+    ]
+   },
+   "answer": "[doc4 #121] Does the restriction on GenAI apply equally to a developer hired by the applicant?\n[doc4 #97] (question continues:) , provided that developers independently assess the output and implement any  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:30:09.730Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "independently assess",
+     "implement changes",
+     "contribute",
+     "contribution"
+    ]
+   },
+   "answer": "[doc4 #27] Financial contribution\n[doc4 #77] (question continues) Could you confirm whether extending or forking an existing codebase is permiss [cut in this transcript]\n[doc4 #81] If significant AI-generated contributions are known to exist in the pre-existing codebase, would th [cut in this transcript]\n[doc4 #97] (question continues:) , provided that developers independently assess the output and implement any  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:30:10.703Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc5",
+    "words": [
+     "link",
+     "policy",
+     "terms",
+     "condition",
+     "grant"
+    ]
+   },
+   "answer": "[doc5 #39] Policy for amendments\n[doc5 #40] Policy for compensation of external spending\n[doc5 #41] Policy on the use of Generative Artificial Intelligence\n[doc5 #69] Digital Autonomy Series: Your Call, Your Terms 2026-12-15"
+  },
+  {
+   "at": "2026-12-22T17:30:11.783Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "email",
+     "mail",
+     "write",
+     " proposal",
+     "application"
+    ]
+   },
+   "answer": "[doc4 #50] There is a transitional arrangement for applicants and beneficiaries from programmes which are in a [cut in this transcript]\n[doc4 #52] I've submitted a proposal with the aid of GenAI before the new policy came into force on October 20 [cut in this transcript]\n[doc4 #53] No. We have made a one time exception allowing the use of GenAI for writing the proposal for applic [cut in this transcript]\n[doc4 #59] The application form has a section 'AI disclosure' at the bottom. There you can provide a high-leve [cut in this transcript]\n[doc4 #71] Our project planning documents were developed over several months with the help of an LLM. If I wri [cut in this transcript]\n[doc4 #1] Submit your proposals. Next deadline January 3, 2027\n[doc4 #43] Application process\n[doc4 #54] I have submitted a proposal before October 21st 2026 that includes use of LLMs in project developme [cut in this transcript]\n[doc4 #55] Yes. Applications that propose forms of project development which are not in accordance with GenAI  [cut in this transcript]\n[doc4 #56] How do I resubmit my proposal?"
+  },
+  {
+   "at": "2026-12-22T17:30:14.957Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "Germany is eligible - Germany is listed as a selectable country",
+     "Individual applicants allowed - Entity type Individual is an option",
+     "Amount within range - 20000 euros is between 5000-50000 for first grants",
+     "Email client fits scope - Taking Back Email event shows email is in scope",
+     "Open source requirement - matches your plan to improve open source software"
+    ]
+   },
+   "answer": "REVIEW these marks as a sceptic, then call obelmark_finish again and list the ones to drop.\nThe person said: \"I am a developer living in Germany. I want 20,000 euros, my first grant, to improve an open source email client.\"\n1. Public: \"Yes, I have used generative AI in writing this proposal\" / Binding: \"It is not allowed to use generative AI during the writing of proposals\" / affects: no\n2. Public: \"In Euros. Between € 5 000 and € 50 000 for a first grant.\" / Binding: \"NLnet caps hourly rates to a predefined maximum\" / affects: yes\nKeep a mark only if the public line promises something and the binding line takes some of that same thing away, so that somebody who relied on the public line would be worse off. Drop rules on another subject, such as tax, paperwork, publicity or licences."
+  },
+  {
+   "at": "2026-12-22T17:30:19.003Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "Germany is eligible - Germany is listed as a selectable country",
+     "Individual applicants allowed - Entity type Individual is an option",
+     "Amount within range - 20000 euros is between 5000-50000 for first grants",
+     "Email client fits scope - Taking Back Email event shows email is in scope",
+     "Open source requirement - matches your plan to improve open source software"
+    ],
+    "drop": [
+     {
+      "gap": 1,
+      "reason": "User did not indicate they plan to use generative AI to write their proposal, so this prohibition does not affect them personally"
+     }
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T172834-c282c41e. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"20,000 euros\")\n- Public page: \"In Euros. Between € 5 000 and € 50 000 for a first grant.\" (https://nlnet.nl/propose/)\n- Binding text: \"NLnet caps hourly rates to a predefined maximum\" (https://nlnet.nl/foundation/policies/externalspending/)\n- The public page does mention \"hourly…\": \"What hourly/daily/monthly rate did you use?\"\n- The public page presents the grant amount as flexible funding between 5,000-50,000 euros, but the binding policy reveals there's a cap on hourly rates. This significantly limits how the money can be allocated - you cannot simply decide your own compensation rate.\n- Ask them: What is the current maximum hourly rate cap for individuals in Germany, and how does this translate to maximum billable hours for a 20,000 euro grant?\n\nCompared, no gap marked: Germany is eligible - Germany is listed as a selectable country; Individual applicants allowed - Entity type Individual is an option; Amount within range - 20000 euros is between 5000-50000 for first grants; Email client fits scope - Taking Back Email event shows email is in scope; Open source requirement - matches your plan to improve open source software.\n\nRead: https://nlnet.nl/propose/ (1464 words, 2026-12-22T17:28Z); https://nlnet.nl/funding/ (1197 words, 2026-12-22T17:28Z); https://nlnet.nl/foundation/policies/generativeAI/2.0/ (1010 words, 2026-12-22T17:29Z); https://nlnet.nl/foundation/policies/generativeAI/faq/ (2504 words, 2026-12-22T17:29Z); https://nlnet.nl/foundation/policies/ (287 words, 2026-12-22T17:29Z); https://nlnet.nl/foundation/policies/amendment/ (718 words, 2026-12-22T17:29Z); https://nlnet.nl/foundation/policies/externalspending/ (1511 words, 2026-12-22T17:29Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

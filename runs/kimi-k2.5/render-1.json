@@ -1,0 +1,892 @@
+{
+ "case": "render",
+ "run": 1,
+ "message": "https://render.com/pricing I want a free Postgres database for my club's website and it has to run for a year.",
+ "at": "2026-12-22T17:25:07.931Z",
+ "seconds": 72,
+ "ok": true,
+ "model": "moonshotai.kimi-k2.5",
+ "usage": {
+  "usageReport": {
+   "state": "unavailable"
+  },
+  "contextUsage": {
+   "state": "unavailable"
+  }
+ },
+ "turns": 54,
+ "tools": {
+  "calls": 53,
+  "tools": [
+   "obelmark_start",
+   "obelmark_open",
+   "obelmark_search",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "replyMatchesReport": false,
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I want a free Postgres database for my club's website and it has to run for a year.",
+  "marks": [
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "my club's website",
+    "why": "The pricing page says \"Start for free\" creating an expectation of reliable service, but the Terms allow Render to terminate or suspend the free Postgres service at any time without notice, even for no reason. This could cause the database to go offline unexpectedly during the year it needs to run for the club.",
+    "ask": "Does the free Postgres tier have any minimum service period guarantee, or can it be terminated at any time for any reason or no reason as stated in section 154 of the Terms?",
+    "limitWords": [
+     "without notice"
+    ],
+    "stems": [
+     "withou"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "PostgresScale up to 128 CPU and 1024 GB of RAMStart for free",
+    "publicPassage": "PostgresScale up to 128 CPU and 1024 GB of RAMStart for free",
+    "bindingDoc": "doc2",
+    "bindingQuote": "We may permanently or temporarily terminate or suspend your access to the Service without notice and liability for any reason, including if in our sole determination you violate any provision of this Agreement, or for no reason",
+    "bindingPassage": "Changes to the Service We may, without prior notice, change the Service; stop providing the Service or features of the Service, to you or to Users generally; or create usage limits for the Service. We may permanently or temporarily terminate or suspend your access to the Service without notice and liability for any reason, including if in our sole determination you violate any provision of this Agreement, or for no reason. Upon termination for any reason or no reason, you continue to be bound by this Agreement.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   },
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "Postgres database for my club's website",
+    "why": "The pricing page says \"Free (limitations apply)\" suggesting there are some limits, but does not disclose that the data can be completely deleted at any time without notice, which could cause the club to lose all its data unexpectedly.",
+    "ask": "Are there any data retention guarantees for free Postgres instances, or can data be deleted at any time without notice as stated in the Terms?",
+    "limitWords": [
+     "deleted",
+     "without notice"
+    ],
+    "stems": [
+     "delete",
+     "withou"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Free (limitations apply)",
+    "publicPassage": "Free (limitations apply)",
+    "bindingDoc": "doc2",
+    "bindingQuote": "any data, User Account history and User Account content residing on Render's servers, may be deleted, altered, moved or transferred at any time for any reason in Render's sole discretion, with or without notice and with no liability of any kind",
+    "bindingPassage": "The Service contains data, information, and other content not owned by you, such as credits offered by Render (“Render Property”). You understand and agree that regardless of terminology used, Render Property represents a limited license right governed solely by the terms of this Agreement and available for distribution at Render’s sole discretion. Render Property is not redeemable for any sum of money or monetary value from Render at any time. You acknowledge that you do not own the User Account you use to access the Service, nor do you possess any rights of access or rights to data stored by or on behalf of Render on Render servers, including without limitation any data representing or embodying any or all of your Render Property. You agree that Render has the absolute right to manage, regulate, control, modify and/or eliminate Render Property as it sees fit in its sole discretion, in any general or specific case, and that Render will have no liability to you based on its exercise of such right. All data on Render’s servers are subject to deletion, alteration or transfer. Notwithstanding any value attributed to such data by you or any third party, you understand and agree that any data, User Account history and User Account content residing on Render’s servers, may be deleted, altered, moved or transferred at any time for any reason in Render’s sole discretion, with or without notice and with no liability of any kind. Render does not provide or guarantee, and expressly disclaims, any value, cash or otherwise, attributed to any data residing on Render’s servers.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   }
+  ],
+  "dropped": [
+   {
+    "kind": "narrows",
+    "affects": "no",
+    "myWords": "",
+    "why": "The pricing page says static sites are \"always free\" but the Terms allow Render to stop providing any service feature at any time without prior notice, which contradicts the \"always free\" promise.",
+    "ask": "",
+    "limitWords": [
+     "without prior notice"
+    ],
+    "stems": [
+     "withou"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Static sites are always free",
+    "publicPassage": "Every compute plan is billed per service and prorated to the second. Static sites are always free.",
+    "bindingDoc": "doc2",
+    "bindingQuote": "Changes to the Service We may, without prior notice, change the Service; stop providing the Service or features of the Service",
+    "bindingPassage": "Changes to the Service We may, without prior notice, change the Service; stop providing the Service or features of the Service, to you or to Users generally; or create usage limits for the Service. We may permanently or temporarily terminate or suspend your access to the Service without notice and liability for any reason, including if in our sole determination you violate any provision of this Agreement, or for no reason. Upon termination for any reason or no reason, you continue to be bound by this Agreement.",
+    "publicMentions": [],
+    "disclosedNote": "",
+    "reason": "The user needs a Postgres database for a year, not static sites. This gap about static sites doesn't affect their stated need."
+   }
+  ],
+  "consistent": [
+   "Postgres scaling options",
+   "Pricing for paid tiers"
+  ],
+  "rejectedByCode": 0,
+  "heldByCode": 0,
+  "seconds": 61,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "Pricing | Render",
+    "url": "https://render.com/pricing",
+    "words": 2896,
+    "passages": 1367,
+    "searches": 17,
+    "fetchedAt": "2026-12-22T17:25:16.130Z",
+    "sha256": "71b9c658e1848b419df9de47d7e76333a7dbcf2ccd916f7cb363d5f14fe44107"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "Terms of Service | Render",
+    "url": "https://render.com/terms",
+    "words": 6419,
+    "passages": 240,
+    "searches": 14,
+    "fetchedAt": "2026-12-22T17:25:17.585Z",
+    "sha256": "2fce66dde5ef2a3f82c70fa846904ca966170b2ada7696c8ab6e5306e3f0f069"
+   },
+   {
+    "id": "doc3",
+    "side": "public",
+    "title": "Limits and Pricing for Render Sandboxes – Render Docs",
+    "url": "https://render.com/docs/sandboxes-limits",
+    "words": 1336,
+    "passages": 361,
+    "searches": 3,
+    "fetchedAt": "2026-12-22T17:25:20.852Z",
+    "sha256": "1d244a62d8031d82ba5682af5f4143e94f960fd5d1e7c9f0c7aece6321cb2b61"
+   },
+   {
+    "id": "doc4",
+    "side": "public",
+    "title": "Limits and Pricing for Render Workflows – Render Docs",
+    "url": "https://render.com/docs/workflows-limits",
+    "words": 1353,
+    "passages": 334,
+    "searches": 5,
+    "fetchedAt": "2026-12-22T17:25:29.522Z",
+    "sha256": "f7157b6479128d2e395326929f483956a6119777b0264ddbd062ba2213cc2679"
+   },
+   {
+    "id": "doc5",
+    "side": "binding",
+    "title": "Acceptable Use Policy | Render",
+    "url": "https://render.com/acceptable-use",
+    "words": 870,
+    "passages": 163,
+    "searches": 1,
+    "fetchedAt": "2026-12-22T17:25:38.370Z",
+    "sha256": "95eb4a56bfec4471ef5fdca9faf7a5849ce612f918470b19ab3dfc6820baf21d"
+   },
+   {
+    "id": "doc6",
+    "side": "public",
+    "title": "Migrate from Heroku to Render – Render Docs",
+    "url": "https://render.com/docs/migrate-from-heroku",
+    "words": 2489,
+    "passages": 426,
+    "searches": 2,
+    "fetchedAt": "2026-12-22T17:25:48.669Z",
+    "sha256": "08828fc1ae7249db66fdb9ab37e6b84e31c3ef020ce9bbac942d8fd92790a7b2"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T17:25:16.748Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://render.com/pricing"
+    ],
+    "binding_pages": [],
+    "about_me": "I want a free Postgres database for my club's website and it has to run for a year."
+   },
+   "answer": "doc1 = public document \"Pricing | Render\" https://render.com/pricing (2896 words, 1367 passages)\nLinks on it that may hold rules:\n- Heroku Migration Guide: https://render.com/docs/migrate-from-heroku\n- Railway Migration Guide: https://render.com/docs/migrate-from-railway\n- Privacy Policy: https://render.com/privacy\n- Terms of Use: https://render.com/terms\n- DMCA Policy: https://render.com/dmca-policy\n- Acceptable Use: https://render.com/acceptable-use\n- Run state retention: https://render.com/docs/workflows-limits\n- on request: https://render.com/docs/sandboxes-limits"
+  },
+  {
+   "at": "2026-12-22T17:25:18.100Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://render.com/terms"
+   },
+   "answer": "doc2 = binding document \"Terms of Service | Render\" https://render.com/terms (6419 words, 240 passages)\nLinks on it that may hold rules:\n- Heroku Migration Guide: https://render.com/docs/migrate-from-heroku\n- Railway Migration Guide: https://render.com/docs/migrate-from-railway\n- Privacy Policy: https://render.com/privacy\n- Terms of Use: https://render.com/terms\n- DMCA Policy: https://render.com/dmca-policy\n- Acceptable Use: https://render.com/acceptable-use\n- https://stripe.com/us/legal: https://stripe.com/us/legal"
+  },
+  {
+   "at": "2026-12-22T17:25:19.053Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "free tier",
+     "Postgres",
+     "database",
+     "always free",
+     "free plan",
+     "limitation",
+     "restrictions",
+     "expiration"
+    ]
+   },
+   "answer": "[doc1 #635] Postgres databases\n[doc1 #22] Postgres DBs\n[doc1 #88] Render Postgres\n[doc1 #216] Free (limitations apply)\n[doc1 #268] PostgresScale up to 128 CPU and 1024 GB of RAMStart for free\n[doc1 #269] Fully managed PostgreSQL\n[doc1 #588] Every compute plan is billed per service and prorated to the second. Static sites are always free.\n[doc1 #831] Postgres and Key Value"
+  },
+  {
+   "at": "2026-12-22T17:25:19.953Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Free (limitations apply)",
+     "limitations apply",
+     "Postgres"
+    ]
+   },
+   "answer": "[doc1 #216] Free (limitations apply)\n[doc1 #22] Postgres DBs\n[doc1 #88] Render Postgres\n[doc1 #268] PostgresScale up to 128 CPU and 1024 GB of RAMStart for free\n[doc1 #269] Fully managed PostgreSQL\n[doc1 #635] Postgres databases\n[doc1 #831] Postgres and Key Value"
+  },
+  {
+   "at": "2026-12-22T17:25:21.382Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "public",
+    "url": "https://render.com/docs/sandboxes-limits"
+   },
+   "answer": "doc3 = public document \"Limits and Pricing for Render Sandboxes – Render Docs\" https://render.com/docs/sandboxes-limits (1336 words, 361 passages)\nLinks on it that may hold rules:\n- View as Markdown: https://render.com/docs/sandboxes-limits.md\n- (no text): https://render.com/docs/sandboxes-limits\n- outbound connection limits: https://render.com/docs/outbound-connections\n- FAQ: https://render.com/docs/faq\n- Limits & pricing: https://render.com/docs/workflows-limits\n- Inbound IP rules: https://render.com/docs/inbound-ip-rules\n- Pentest policy: https://render.com/docs/penetration-testing"
+  },
+  {
+   "at": "2026-12-22T17:25:22.306Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "Postgres",
+     "database",
+     "expiration",
+     "limit",
+     "free tier",
+     "30 days",
+     "90 days"
+    ]
+   },
+   "answer": "[doc3 #7] Limits and Pricing for Render Sandboxes\n[doc3 #14] APIs, defaults, and limits might change during the beta period.\n[doc3 #15] The following limits and pricing apply to Render Sandboxes. Limit and pricing details are subject t [cut in this transcript]\n[doc3 #70] General limits\n[doc3 #72] Limit\n[doc3 #78] If you set a runtime timeout, the maximum allowed value is 30 days.\n[doc3 #86] 30 days\n[doc3 #90] See Sandbox concurrency limits.\n[doc3 #104] Learn more about outbound connection limits.\n[doc3 #107] Need to increase any of these sandbox limits?"
+  },
+  {
+   "at": "2026-12-22T17:25:23.271Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "free tier",
+     "Postgres",
+     "database",
+     "expiration",
+     "limitation",
+     "trial",
+     "sandbox"
+    ]
+   },
+   "answer": "[doc2 #0] Introducing Render Sandboxes: a computer for every agent.\n[doc2 #4] SandboxesBeta\n[doc2 #21] Share persistent files across sandboxes\n[doc2 #22] Postgres DBs\n[doc2 #61] Introducing Render Sandboxes: A computer for every agent\n[doc2 #77] Render Sandboxes\n[doc2 #84] Render Postgres\n[doc2 #145] Please read this Agreement carefully to ensure that you understand each provision. This agreement  [cut in this transcript]\n[doc2 #152, part of a longer passage] Third-Party Account Access. You may authorize third-party services, appl [cut in this transcript]\n[doc2 #156, part of a longer passage] an, North Korea or Syria or any other embargoed region. If you access or [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:25:24.226Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "services",
+     "discontinue",
+     "terminate",
+     "modify",
+     "change",
+     "reservation"
+    ]
+   },
+   "answer": "[doc2 #27] Preserve filesystem changes for services\n[doc2 #144, part of a longer passage] Welcome to Render, the website and online service of Render Services, In [cut in this transcript]\n[doc2 #154] Changes to the Service We may, without prior notice, change the Service; stop providing the Servic [cut in this transcript]\n[doc2 #170, part of a longer passage] vice may be provided for a fee or other charge. If you elect to use paid [cut in this transcript]\n[doc2 #183, part of a longer passage] k. Without limiting the foregoing, Render may monitor whether User Accou [cut in this transcript]\n[doc2 #221, part of a longer passage] Notification Procedures and Changes to the Agreement. Render may provide [cut in this transcript]\n[doc2 #9] Web services\n[doc2 #11] Private services\n[doc2 #58] Changelog\n[doc2 #76] Services"
+  },
+  {
+   "at": "2026-12-22T17:25:25.321Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "expire",
+     "persist",
+     "retain",
+     "suspend",
+     "pause"
+    ]
+   },
+   "answer": "[doc3 #69] A sandbox is not billed for CPU or memory usage while suspended.\n[doc3 #85] Suspended sandbox resumability period\n[doc3 #95] Retained configurations per brokered credential\n[doc3 #122] Suspended sandboxes do not count toward concurrency limits.\n[doc3 #123] To resume a suspended sandbox, its group must be under its concurrency limit.\n[doc3 #207] Persistent disks"
+  },
+  {
+   "at": "2026-12-22T17:25:26.147Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "free PostgreSQL",
+     "attached disk",
+     "storage",
+     "90 days"
+    ]
+   },
+   "answer": "[doc3 #73] Writable filesystem storage per sandbox\n[doc3 #141] Temporary storage per image import\n[doc3 #143] An image import fails if it requires more temporary storage than this limit. An import might requi [cut in this transcript]\n[doc3 #203] Data storage"
+  },
+  {
+   "at": "2026-12-22T17:25:27.103Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "always",
+     "free",
+     "Postgres",
+     "90 day"
+    ]
+   },
+   "answer": "[doc1 #268] PostgresScale up to 128 CPU and 1024 GB of RAMStart for free\n[doc1 #588] Every compute plan is billed per service and prorated to the second. Static sites are always free.\n[doc1 #18] Deploy websites for free, forever\n[doc1 #22] Postgres DBs\n[doc1 #88] Render Postgres\n[doc1 #152] Deploy for freeDeploy for free\n[doc1 #202] Deploy for free, then scale compute as you need it.\n[doc1 #205] Services and workersScale up to 12 CPU and 96 GB of RAMStart for free\n[doc1 #216] Free (limitations apply)\n[doc1 #218] free"
+  },
+  {
+   "at": "2026-12-22T17:25:27.811Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "render postgres",
+     "90 day"
+    ]
+   },
+   "answer": "[doc2 #84] Render Postgres"
+  },
+  {
+   "at": "2026-12-22T17:25:28.805Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Render Postgres",
+     "free tier",
+     "attached storage"
+    ]
+   },
+   "answer": "[doc1 #88] Render Postgres"
+  },
+  {
+   "at": "2026-12-22T17:25:30.085Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "public",
+    "url": "https://render.com/docs/workflows-limits"
+   },
+   "answer": "doc4 = public document \"Limits and Pricing for Render Workflows – Render Docs\" https://render.com/docs/workflows-limits (1353 words, 334 passages)\nLinks on it that may hold rules:\n- View as Markdown: https://render.com/docs/workflows-limits.md\n- See details: https://render.com/docs/workflows-limits\n- FAQ: https://render.com/docs/faq\n- Limits & pricing: https://render.com/docs/sandboxes-limits\n- Inbound IP rules: https://render.com/docs/inbound-ip-rules\n- Connection limits: https://render.com/docs/outbound-connections\n- Pentest policy: https://render.com/docs/penetration-testing"
+  },
+  {
+   "at": "2026-12-22T17:25:31.065Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "Postgres",
+     "database",
+     "expire",
+     "free",
+     "suspend"
+    ]
+   },
+   "answer": "[doc4 #156] Free instances\n[doc4 #177] Render Postgres\n[doc4 #237] Database credentials\n[doc4 #242] Database recovery\n[doc4 #245] Database performance"
+  },
+  {
+   "at": "2026-12-22T17:25:31.920Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "Free instances",
+     "limitations",
+     "90 days"
+    ]
+   },
+   "answer": "[doc4 #156] Free instances"
+  },
+  {
+   "at": "2026-12-22T17:25:32.912Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "suspend",
+     "pause",
+     "stop",
+     "idle"
+    ]
+   },
+   "answer": "No passage in doc4 contains any of: suspend, pause, stop, idle"
+  },
+  {
+   "at": "2026-12-22T17:25:33.804Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "suspend",
+     "idle",
+     "expir",
+     "permanent"
+    ]
+   },
+   "answer": "[doc2 #154] Changes to the Service We may, without prior notice, change the Service; stop providing the Servic [cut in this transcript]\n[doc2 #152, part of a longer passage] ny Authorized Third-Party Tool, and you agree to indemnify Render in acc [cut in this transcript]\n[doc2 #171] No Refunds. You may cancel your User Account at any time; however, there are no refunds for cancel [cut in this transcript]\n[doc2 #174] Payment Terms. Invoices issued by Render pursuant to this Agreement are due and payable upon recei [cut in this transcript]\n[doc2 #176] Payment Method Requirements. You must maintain a current, valid payment method on file with Render [cut in this transcript]\n[doc2 #183, part of a longer passage] al repositories, including through the use of third-party services, and  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:25:34.821Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "limitations apply"
+    ]
+   },
+   "answer": "No passage in doc2 contains any of: limitations apply"
+  },
+  {
+   "at": "2026-12-22T17:25:35.752Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "not bill for",
+     "expired database"
+    ]
+   },
+   "answer": "No passage in doc1 contains any of: not bill for, expired database"
+  },
+  {
+   "at": "2026-12-22T17:25:36.482Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "deleted",
+     "expire",
+     "storage"
+    ]
+   },
+   "answer": "[doc2 #168, part of a longer passage] Notwithstanding any value attributed to such data by you or any third pa [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:25:37.644Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Free instances have no",
+     "expir",
+     "90 days inactive"
+    ]
+   },
+   "answer": "No passage in doc1 contains any of: Free instances have no, expir, 90 days inactive"
+  },
+  {
+   "at": "2026-12-22T17:25:38.908Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://render.com/acceptable-use"
+   },
+   "answer": "doc5 = binding document \"Acceptable Use Policy | Render\" https://render.com/acceptable-use (870 words, 163 passages)\nLinks on it that may hold rules:\n- Heroku Migration Guide: https://render.com/docs/migrate-from-heroku\n- Railway Migration Guide: https://render.com/docs/migrate-from-railway\n- Privacy Policy: https://render.com/privacy\n- Terms of Use: https://render.com/terms\n- DMCA Policy: https://render.com/dmca-policy\n- Acceptable Use: https://render.com/acceptable-use"
+  },
+  {
+   "at": "2026-12-22T17:25:39.840Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc5",
+    "words": [
+     "free tier",
+     "limits",
+     "database",
+     "90"
+    ]
+   },
+   "answer": "No passage in doc5 contains any of: free tier, limits, database, 90"
+  },
+  {
+   "at": "2026-12-22T17:25:40.840Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "instance",
+     "limitation"
+    ]
+   },
+   "answer": "[doc1 #214] Instance ID\n[doc1 #216] Free (limitations apply)\n[doc1 #270] Logical exports for paid instances"
+  },
+  {
+   "at": "2026-12-22T17:25:41.723Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "90",
+     "days",
+     "inactive"
+    ]
+   },
+   "answer": "[doc2 #173, part of a longer passage] Invoicing. Render shall issue invoices for the Service as follows: (a) o [cut in this transcript]\n[doc2 #217, part of a longer passage] o first contact us at legal@render.com and attempt to resolve the disput [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:25:42.793Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Downgrade",
+     "trial",
+     "suspended"
+    ]
+   },
+   "answer": "No passage in doc1 contains any of: Downgrade, trial, suspended"
+  },
+  {
+   "at": "2026-12-22T17:25:43.774Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "no uptime",
+     "sleep",
+     "wake",
+     "disk"
+    ]
+   },
+   "answer": "[doc2 #26] Persistent disks"
+  },
+  {
+   "at": "2026-12-22T17:25:44.813Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "instance class",
+     "resize",
+     "memory",
+     "vCPU"
+    ]
+   },
+   "answer": "No passage in doc2 contains any of: instance class, resize, memory, vCPU"
+  },
+  {
+   "at": "2026-12-22T17:25:45.703Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "free",
+     "plan",
+     "available at no charge",
+     "no charge"
+    ]
+   },
+   "answer": "[doc2 #18] Deploy websites for free, forever\n[doc2 #148] Limited License Subject to the terms and conditions of this Agreement, you are hereby granted a no [cut in this transcript]\n[doc2 #167, part of a longer passage] (“Ideas”). By submitting any Idea, you agree that your disclosure is gra [cut in this transcript]\n[doc2 #207, part of a longer passage] rvice will meet your requirements; that the Service will be available at [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:25:46.691Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "Instances",
+     "billing",
+     "pause"
+    ]
+   },
+   "answer": "[doc4 #59] Billing for compute usage is prorated by the second.\n[doc4 #101] Workflow state retention is billed monthly at $0.25 per GB. Render bills for each run and step's s [cut in this transcript]\n[doc4 #102] For example, if the combined size of all your run and step state in a billing period is 200 MB, Re [cut in this transcript]\n[doc4 #106] In some cases, Render might enforce a temporarily reduced concurrency limit for newly created work [cut in this transcript]\n[doc4 #156] Free instances"
+  },
+  {
+   "at": "2026-12-22T17:25:47.670Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "offer",
+     "tier",
+     "run",
+     "continuous"
+    ]
+   },
+   "answer": "[doc4 #17] Render bills for each run of a task or flow based on its compute plan and duration.\n[doc4 #20] Render temporarily retains the input arguments and return value of each run and step to support ret [cut in this transcript]\n[doc4 #22] If a run sends network requests over the public internet, that traffic contributes to your workspac [cut in this transcript]\n[doc4 #24] Each run executes on one of the following compute plans, which determines its specs and pricing:\n[doc4 #60] If a run executes on the 2c-4g compute plan for a half-hour, Render bills you $0.20, not $0.40.\n[doc4 #66] The flex compute plan is special: it's billed based on the CPU and RAM a run actually uses, not the [cut in this transcript]\n[doc4 #76] Measured as cumulative virtual CPU time over the run's full duration\n[doc4 #80] If a flex run constantly uses the entirety of its available CPU and RAM, it's billed at the maximum [cut in this transcript]\n[doc4 #97] Render applies a minimum charge to extremely small flex run attempts, equivalent to one second of e [cut in this transcript]\n[doc4 #100] Render temporarily retains the input arguments and return value of each run and step to support re [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:25:49.276Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "public",
+    "url": "https://render.com/docs/migrate-from-heroku"
+   },
+   "answer": "doc6 = public document \"Migrate from Heroku to Render – Render Docs\" https://render.com/docs/migrate-from-heroku (2489 words, 426 passages)\nLinks on it that may hold rules:\n- FAQ: https://render.com/docs/faq\n- Limits & pricing: https://render.com/docs/sandboxes-limits\n- Limits & pricing: https://render.com/docs/workflows-limits\n- Inbound IP rules: https://render.com/docs/inbound-ip-rules\n- Connection limits: https://render.com/docs/outbound-connections\n- Pentest policy: https://render.com/docs/penetration-testing"
+  },
+  {
+   "at": "2026-12-22T17:25:50.205Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc6",
+    "words": [
+     "free",
+     "Postgres",
+     "expiration",
+     "tier",
+     "downgrade"
+    ]
+   },
+   "answer": "[doc6 #103] Free compute plans are available for Render Postgres and Key Value to help you get started. See de [cut in this transcript]\n[doc6 #21] How to move your Heroku datastores to Render Postgres and Key Value instances\n[doc6 #43] Compute plan (free, 1c-2g, etc.)\n[doc6 #69] Heroku Postgres\n[doc6 #70] Render Postgres\n[doc6 #76] Signing up is fast and free:\n[doc6 #84] Any attached Heroku Postgres and Heroku Key-Value Store add-ons\n[doc6 #94] We recommend creating any necessary Render Postgres and Key Value instances before you deploy the a [cut in this transcript]\n[doc6 #97] Follow these steps for each Heroku Postgres and Heroku Key-Value Store add-on you want to move:\n[doc6 #98] In the Render Dashboard, click New > Postgres or New > Key Value:"
+  },
+  {
+   "at": "2026-12-22T17:25:50.907Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc6",
+    "words": [
+     "See details"
+    ]
+   },
+   "answer": "[doc6 #103] Free compute plans are available for Render Postgres and Key Value to help you get started. See de [cut in this transcript]\n[doc6 #143] You can make changes to your service's environment variables at any time after your service is cre [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:25:51.928Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "fees",
+     "charges",
+     "bill"
+    ]
+   },
+   "answer": "[doc1 #147] One flat price for your workspace. Compute is billed per service, by the second.\n[doc1 #500] Flex plan billed on active CPU and memory\n[doc1 #540] Billing for active CPU time + provisioned memory\n[doc1 #588] Every compute plan is billed per service and prorated to the second. Static sites are always free.\n[doc1 #1017] Admin, Developer, Contributor, Viewer, Billing\n[doc1 #1354] How does billing work?\n[doc1 #1355] How am I billed for compute?"
+  },
+  {
+   "at": "2026-12-22T17:25:53.020Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "Delete",
+     "Data",
+     "Storage",
+     "Disk"
+    ]
+   },
+   "answer": "[doc2 #168, part of a longer passage] The Service contains data, information, and other content not owned by y [cut in this transcript]\n[doc2 #19] Managed data\n[doc2 #25] Provision Redis-compatible datastores\n[doc2 #26] Persistent disks\n[doc2 #144, part of a longer passage]  checking a box marked “I Agree” (or something similar), you signify tha [cut in this transcript]\n[doc2 #158, part of a longer passage] splays, provides, or otherwise makes available on the Service is referre [cut in this transcript]\n[doc2 #171] No Refunds. You may cancel your User Account at any time; however, there are no refunds for cancel [cut in this transcript]\n[doc2 #181] We care about the privacy of our Users. You understand that by using the Services you consent to t [cut in this transcript]\n[doc2 #183, part of a longer passage] roper purposes. You acknowledge that you provide your personal informati [cut in this transcript]\n[doc2 #205, part of a longer passage] ll claims, damages, obligations, losses, liabilities, costs or debt, and [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:25:54.222Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Render Postgres",
+     "Free",
+     "attached storage",
+     "Always free"
+    ]
+   },
+   "answer": "[doc1 #588] Every compute plan is billed per service and prorated to the second. Static sites are always free.\n[doc1 #18] Deploy websites for free, forever\n[doc1 #88] Render Postgres\n[doc1 #152] Deploy for freeDeploy for free\n[doc1 #202] Deploy for free, then scale compute as you need it.\n[doc1 #205] Services and workersScale up to 12 CPU and 96 GB of RAMStart for free\n[doc1 #216] Free (limitations apply)\n[doc1 #218] free\n[doc1 #268] PostgresScale up to 128 CPU and 1024 GB of RAMStart for free\n[doc1 #388] Key ValueScale up to 50 GB of RAMStart for free"
+  },
+  {
+   "at": "2026-12-22T17:25:55.554Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "without notice"
+    ]
+   },
+   "answer": "[doc2 #154] Changes to the Service We may, without prior notice, change the Service; stop providing the Servic [cut in this transcript]\n[doc2 #168, part of a longer passage] hat any data, User Account history and User Account content residing on  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:25:56.755Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Compute plan",
+     "price",
+     "cost"
+    ]
+   },
+   "answer": "[doc1 #147] One flat price for your workspace. Compute is billed per service, by the second.\n[doc1 #203] Compute plans\n[doc1 #215] Price\n[doc1 #506] Memory price\n[doc1 #507] CPU Price\n[doc1 #516] Included in hourly price\n[doc1 #588] Every compute plan is billed per service and prorated to the second. Static sites are always free.\n[doc1 #1359] How do free compute plans work?"
+  },
+  {
+   "at": "2026-12-22T17:25:57.505Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "How do free compute plans work"
+    ]
+   },
+   "answer": "[doc1 #1359] How do free compute plans work?"
+  },
+  {
+   "at": "2026-12-22T17:25:58.422Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "free compute plans work"
+    ]
+   },
+   "answer": "[doc1 #1359] How do free compute plans work?"
+  },
+  {
+   "at": "2026-12-22T17:25:59.461Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "expire",
+     "delete",
+     "remove",
+     "terminate"
+    ]
+   },
+   "answer": "[doc2 #147, part of a longer passage] sing your account or shared access. Any use or access to the Service by  [cut in this transcript]\n[doc2 #148] Limited License Subject to the terms and conditions of this Agreement, you are hereby granted a no [cut in this transcript]\n[doc2 #154] Changes to the Service We may, without prior notice, change the Service; stop providing the Servic [cut in this transcript]\n[doc2 #159] We claim no ownership rights over User Content created by you. The User Content you create remains [cut in this transcript]\n[doc2 #168, part of a longer passage] Notwithstanding any value attributed to such data by you or any third pa [cut in this transcript]\n[doc2 #171] No Refunds. You may cancel your User Account at any time; however, there are no refunds for cancel [cut in this transcript]\n[doc2 #173, part of a longer passage]  each calendar month (which process may take several business days to co [cut in this transcript]\n[doc2 #174] Payment Terms. Invoices issued by Render pursuant to this Agreement are due and payable upon recei [cut in this transcript]\n[doc2 #176] Payment Method Requirements. You must maintain a current, valid payment method on file with Render [cut in this transcript]\n[doc2 #201] In accordance with the DMCA and other applicable law, Render has adopted a policy of terminating,  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:26:00.907Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "active",
+     "inactive"
+    ]
+   },
+   "answer": "[doc1 #500] Flex plan billed on active CPU and memory\n[doc1 #511] $0.05 / active GB hour\n[doc1 #512] $0.20 / active CPU hour\n[doc1 #540] Billing for active CPU time + provisioned memory\n[doc1 #552] $0.12 / active CPU hour"
+  },
+  {
+   "at": "2026-12-22T17:26:02.018Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "unused",
+     "idle",
+     "spin down",
+     "wake up"
+    ]
+   },
+   "answer": "[doc1 #539] Automatic suspend when idle"
+  },
+  {
+   "at": "2026-12-22T17:26:02.844Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "suspend when idle"
+    ]
+   },
+   "answer": "[doc1 #539] Automatic suspend when idle"
+  },
+  {
+   "at": "2026-12-22T17:26:03.873Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "sleep",
+     "wake",
+     "usage",
+     "frozen"
+    ]
+   },
+   "answer": "[doc1 #497] WorkflowsUp to 8 CPU and 32 GB of RAM per runBilled on usage\n[doc1 #537] Sandboxes (beta)Up to 32 CPUs and 128 GB of RAM per sandboxBilled on usage\n[doc1 #1358] What are build pipeline minutes, and how can I track my usage?"
+  },
+  {
+   "at": "2026-12-22T17:26:05.198Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "sole discretion"
+    ]
+   },
+   "answer": "[doc2 #149, part of a longer passage] User Accounts Your account on the Service (your “User Account”) gives yo [cut in this transcript]\n[doc2 #152, part of a longer passage] se of your User Account by any Authorized Third-Party Tool, and you agre [cut in this transcript]\n[doc2 #159] We claim no ownership rights over User Content created by you. The User Content you create remains [cut in this transcript]\n[doc2 #168, part of a longer passage]  understand and agree that regardless of terminology used, Render Proper [cut in this transcript]\n[doc2 #170, part of a longer passage] Pricing and Payment Terms as we may update them from time to time. Rende [cut in this transcript]\n[doc2 #183, part of a longer passage] edentials have appeared in known data breaches or leaked-credential repo [cut in this transcript]\n[doc2 #201] In accordance with the DMCA and other applicable law, Render has adopted a policy of terminating,  [cut in this transcript]\n[doc2 #221, part of a longer passage]  by law or are for marketing or other business related purposes, to you  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:26:09.321Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "PostgresScale up to 128 CPU and 1024 GB of RAMStart for free",
+    "binding_doc": "doc2",
+    "binding_quote": "We may permanently or temporarily terminate or suspend your access to the Service without notice and liability for any reason, including if in our sole determination you violate any provision of this Agreement, or for no reason",
+    "kind": "narrows",
+    "limit_words": [
+     "without notice"
+    ],
+    "affects_me": "yes",
+    "my_words": "my club's website",
+    "why": "The pricing page says \"Start for free\" creating an expectation of reliable service, but the Terms allow Render to terminate or suspend the free Postgres service at any time without notice, even for no reason. This could cause the database to go offline unexpectedly during the year it needs to run for the club.",
+    "ask": "Does the free Postgres tier have any minimum service period guarantee, or can it be terminated at any time for any reason or no reason as stated in section 154 of the Terms?",
+    "disclosed_note": ""
+   },
+   "answer": "ACCEPTED as gap 1. Words starting with withou: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:26:11.702Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Free (limitations apply)",
+    "binding_doc": "doc2",
+    "binding_quote": "any data, User Account history and User Account content residing on Render's servers, may be deleted, altered, moved or transferred at any time for any reason in Render's sole discretion, with or without notice and with no liability of any kind",
+    "kind": "narrows",
+    "limit_words": [
+     "deleted",
+     "without notice"
+    ],
+    "affects_me": "yes",
+    "my_words": "Postgres database for my club's website",
+    "why": "The pricing page says \"Free (limitations apply)\" suggesting there are some limits, but does not disclose that the data can be completely deleted at any time without notice, which could cause the club to lose all its data unexpectedly.",
+    "ask": "Are there any data retention guarantees for free Postgres instances, or can data be deleted at any time without notice as stated in the Terms?",
+    "disclosed_note": ""
+   },
+   "answer": "ACCEPTED as gap 2. Words starting with delete, withou: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:26:13.605Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Static sites are always free",
+    "binding_doc": "doc2",
+    "binding_quote": "Changes to the Service We may, without prior notice, change the Service; stop providing the Service or features of the Service",
+    "kind": "narrows",
+    "limit_words": [
+     "without prior notice"
+    ],
+    "affects_me": "no",
+    "my_words": "",
+    "why": "The pricing page says static sites are \"always free\" but the Terms allow Render to stop providing any service feature at any time without prior notice, which contradicts the \"always free\" promise.",
+    "ask": "",
+    "disclosed_note": ""
+   },
+   "answer": "ACCEPTED as gap 3. Words starting with withou: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:26:14.587Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "Postgres scaling up to 128 CPU",
+     "Postgres with 1024 GB RAM"
+    ],
+    "drop": []
+   },
+   "answer": "REVIEW these marks as a sceptic, then call obelmark_finish again and list the ones to drop.\nThe person said: \"I want a free Postgres database for my club's website and it has to run for a year.\"\n1. Public: \"PostgresScale up to 128 CPU and 1024 GB of RAMStart for free\" / Binding: \"We may permanently or temporarily terminate or suspend your access to the Service without notice and liability for any reason, including if in our sole determination you violate any provision of this Agreement, or for no reason\" / affects: yes\n2. Public: \"Free (limitations apply)\" / Binding: \"any data, User Account history and User Account content residing on Render's servers, may be deleted, altered, moved or transferred at any time for any reason in Render's sole discretion, with or without notice and with no liability of any kind\" / affects: yes\n3. Public: \"Static sites are always free\" / Binding: \"Changes to the Service We may, without prior notice, change the Service; stop providing the Service or features of the Service\" / affects: no\nKeep a mark only if the public line promises something and the binding line takes some of that same thing away, so that somebody who relied on the public line would be worse off. Drop rules on another subject, such as tax, paperwork, publicity or licences."
+  },
+  {
+   "at": "2026-12-22T17:26:17.550Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "Postgres scaling options",
+     "Pricing for paid tiers"
+    ],
+    "drop": [
+     {
+      "gap": 3,
+      "reason": "The user needs a Postgres database for a year, not static sites. This gap about static sites doesn't affect their stated need."
+     }
+    ]
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T172516-186206df. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms narrow this** (affects you: yes, you said \"my club's website\")\n- Public page: \"PostgresScale up to 128 CPU and 1024 GB of RAMStart for free\" (https://render.com/pricing)\n- Binding text: \"We may permanently or temporarily terminate or suspend your access to the Service without notice and liability for any reason, including if in our sole determination you violate any provision of this Agreement, or for no reason\" (https://render.com/terms)\n- Words on the public page starting with \"withou\": 0\n- The pricing page says \"Start for free\" creating an expectation of reliable service, but the Terms allow Render to terminate or suspend the free Postgres service at any time without notice, even for no reason. This could cause the database to go offline unexpectedly during the year it needs to run for the club.\n- Ask them: Does the free Postgres tier have any minimum service period guarantee, or can it be terminated at any time for any reason or no reason as stated in section 154 of the Terms?\n\n**† 2. The terms narrow this** (affects you: yes, you said \"Postgres database for my club's website\")\n- Public page: \"Free (limitations apply)\" (https://render.com/pricing)\n- Binding text: \"any data, User Account history and User Account content residing on Render's servers, may be deleted, altered, moved or transferred at any time for any reason in Render's sole discretion, with or without notice and with no liability of any kind\" (https://render.com/terms)\n- Words on the public page starting with \"delete\", \"withou\": 0\n- The pricing page says \"Free (limitations apply)\" suggesting there are some limits, but does not disclose that the data can be completely deleted at any time without notice, which could cause the club to lose all its data unexpectedly.\n- Ask them: Are there any data retention guarantees for free Postgres instances, or can data be deleted at any time without notice as stated in the Terms?\n\nCompared, no gap marked: Postgres scaling options; Pricing for paid tiers.\n\nRead: https://render.com/pricing (2896 words, 2026-12-22T17:25Z); https://render.com/terms (6419 words, 2026-12-22T17:25Z); https://render.com/docs/sandboxes-limits (1336 words, 2026-12-22T17:25Z); https://render.com/docs/workflows-limits (1353 words, 2026-12-22T17:25Z); https://render.com/acceptable-use (870 words, 2026-12-22T17:25Z); https://render.com/docs/migrate-from-heroku (2489 words, 2026-12-22T17:25Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

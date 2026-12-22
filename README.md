@@ -44,7 +44,7 @@ echo 'GROQ_API_KEY=your-key' > .env
 
 `openclaw.config.json5` holds the two providers used here. Pick one with `OBELMARK_MODEL`, for example `OBELMARK_MODEL=bedrock/global.moonshotai.kimi-k3.1`. Any OpenAI-compatible provider can be added there.
 
-Already running OpenClaw? Run `openclaw plugins install ./plugin`, allow the `obelmark_*` tools for your agent, and send it the same sentence from whatever chat you use.
+Already running OpenClaw? `openclaw plugins install ./plugin`, allow the `obelmark_*` tools for your agent, and send it the same sentence in chat. OpenClaw warns about plugins from a local folder and asks you to accept its tools; `--force --accept-capabilities` answers both.
 
 If a page needs a login or blocks tools, save its text as `workspace/inputs/form.txt` and write `file:form.txt` in the message. Obelmark does not try to get past a login or a bot check.
 
@@ -68,9 +68,9 @@ If a page needs a login or blocks tools, save its text as `workspace/inputs/form
 ## Repeat the runs
 
 ```
-node check.js            # quote matching self-check, no network
-node bench.js 2          # every case twice, live
-node site/build.js       # rebuild the page and the table above
+node check.js               # quote matching self-check, no network
+node bench.js runs/mine 2   # every case twice, live
+node site/build.js          # rebuild the page and the table above
 ```
 
 The committed transcripts cut other people's page text to the start of each passage. Full text stays on your machine in `workspace/reports/`.

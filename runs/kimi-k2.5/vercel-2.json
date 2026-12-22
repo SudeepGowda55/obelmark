@@ -1,0 +1,565 @@
+{
+ "case": "vercel",
+ "run": 2,
+ "message": "https://vercel.com/pricing I want to run my bakery's online shop on the free Hobby plan.",
+ "at": "2026-12-22T17:23:35.409Z",
+ "seconds": 53,
+ "ok": true,
+ "model": "moonshotai.kimi-k2.5",
+ "usage": {
+  "usageReport": {
+   "state": "unavailable"
+  },
+  "contextUsage": {
+   "state": "unavailable"
+  }
+ },
+ "turns": 27,
+ "tools": {
+  "calls": 29,
+  "tools": [
+   "obelmark_start",
+   "obelmark_open",
+   "obelmark_search",
+   "obelmark_mark",
+   "obelmark_finish"
+  ],
+  "failures": 0
+ },
+ "replyMatchesReport": false,
+ "report": {
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I want to run my bakery's online shop on the free Hobby plan.",
+  "marks": [
+   {
+    "kind": "contradicts",
+    "affects": "yes",
+    "myWords": "bakery's online shop",
+    "why": "The pricing page describes the Hobby plan as free for getting started, but the Terms of Service restrict it to personal or non-commercial use, which a bakery's online shop would violate.",
+    "ask": "Is running a commercial bakery online shop on the Hobby plan allowed?",
+    "limitWords": [
+     "non-commercial"
+    ],
+    "stems": [
+     "commer"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Our Hobby plan is free and a great way to get started.",
+    "publicPassage": "Our Hobby plan is free and a great way to get started. Pro is designed for professional developers, freelancers, and businesses who need enhanced features and team collaboration. Enterprise is for teams seeking greater performance, collaboration, and security. Contact our sales team to learn more.",
+    "bindingDoc": "doc3",
+    "bindingQuote": "You shall only use the Services under a Hobby plan for your personal or non-commercial use.",
+    "bindingPassage": "We offer a free Hobby plan at our sole discretion. The Hobby plan is subject to all provisions of these Terms of Service, unless expressly stated otherwise. You shall only use the Services under a Hobby plan for your personal or non-commercial use. We may change the features, limitations, or other conditions applicable to the Hobby plan or discontinue offering the Hobby plan at any time. We reserve the right to disable or remove any Project or website deployment on the Hobby plan with or without notice at our sole discretion. We may shut down and terminate projects or deployments using the Hobby plan without notice for any reason or no reason. We may shut down affected projects or deployments on the Hobby plan in case of any delays or performance problems including, without limitation, those caused by a malicious attack on a project or deployment.",
+    "publicMentions": [
+     "Commerce"
+    ],
+    "disclosedNote": "The pricing page mentions 'Commerce' and 'Blog' and 'Marketing Sites' as product categories but never states that Hobby is restricted to non-commercial use. The Terms explicitly limit Hobby to 'personal or non-commercial use' which is not disclosed on the pricing page."
+   },
+   {
+    "kind": "narrows",
+    "affects": "yes",
+    "myWords": "bakery's online shop",
+    "why": "The pricing page says the Hobby plan is free but doesn't mention that by using it, you must consent to Vercel and third parties using your content to train AI models.",
+    "ask": "Will my bakery website content be used to train AI models on the Hobby plan?",
+    "limitWords": [
+     "train our artificial"
+    ],
+    "stems": [
+     "artifi"
+    ],
+    "publicDoc": "doc1",
+    "publicQuote": "Our Hobby plan is free and a great way to get started.",
+    "publicPassage": "Our Hobby plan is free and a great way to get started. Pro is designed for professional developers, freelancers, and businesses who need enhanced features and team collaboration. Enterprise is for teams seeking greater performance, collaboration, and security. Contact our sales team to learn more.",
+    "bindingDoc": "doc3",
+    "bindingQuote": "if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content to train our artificial intelligence",
+    "bindingPassage": "In addition, if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content to train our artificial intelligence (“AI”) and machine learning models, and we may share Your Content with third parties for the purpose of developing and improving their products, including training and improving their AI and machine learning models (collectively, “Model Training”). If you are on a paid Pro plan, Model Training is not enabled by default and you may opt in to Model Training. You may opt-out of Model Training at any time by adjusting your Team account settings or by upgrading to an Enterprise plan.",
+    "publicMentions": [],
+    "disclosedNote": ""
+   }
+  ],
+  "dropped": [],
+  "consistent": [
+   "pricing page says Hobby is designed for getting started"
+  ],
+  "rejectedByCode": 3,
+  "heldByCode": 1,
+  "seconds": 37,
+  "documents": [
+   {
+    "id": "doc1",
+    "side": "public",
+    "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+    "url": "https://vercel.com/pricing",
+    "words": 2673,
+    "passages": 833,
+    "searches": 9,
+    "fetchedAt": "2026-12-22T17:23:45.572Z",
+    "sha256": "97356dfe1f838b98893457f27636f3af44119dc977251981e28288f74d078e3d"
+   },
+   {
+    "id": "doc2",
+    "side": "binding",
+    "title": "Fair Use Guidelines | Vercel Documentation",
+    "url": "https://vercel.com/docs/limits/fair-use-guidelines",
+    "words": 1038,
+    "passages": 351,
+    "searches": 3,
+    "fetchedAt": "2026-12-22T17:23:47.151Z",
+    "sha256": "cf38484d3d82503dd9b835611776a6771aafb7ccb998813c9069cb9dd655363c"
+   },
+   {
+    "id": "doc3",
+    "side": "binding",
+    "title": "Terms of Service | Vercel",
+    "url": "https://vercel.com/legal/terms",
+    "words": 8437,
+    "passages": 366,
+    "searches": 3,
+    "fetchedAt": "2026-12-22T17:23:47.152Z",
+    "sha256": "5faf5543533a15f35fbe6a0f5ad7bcedb6338430b751a5876cc33494afb35095"
+   },
+   {
+    "id": "doc4",
+    "side": "binding",
+    "title": "Inactivity Policy | Vercel",
+    "url": "https://vercel.com/legal/inactivity-policy",
+    "words": 684,
+    "passages": 250,
+    "searches": 2,
+    "fetchedAt": "2026-12-22T17:24:07.560Z",
+    "sha256": "d163048fb992a5c9c8fb08d45aadf8d24e896e76c873f1ac006d567ebbb05ada"
+   }
+  ]
+ },
+ "events": [
+  {
+   "at": "2026-12-22T17:23:45.799Z",
+   "tool": "obelmark_start",
+   "args": {
+    "about_me": "I want to run my bakery's online shop on the free Hobby plan.",
+    "public_pages": [
+     "https://vercel.com/pricing"
+    ],
+    "binding_pages": []
+   },
+   "answer": "doc1 = public document \"Vercel Pricing: Hobby, Pro, and Enterprise plans\" https://vercel.com/pricing (2673 words, 833 passages)\nLinks on it that may hold rules:\n- Learn about Spend Management Control your spending Set a limit, get alerts, and : https://vercel.com/docs/spend-management\n- Speed Insights: https://vercel.com/docs/speed-insights/limits-and-pricing\n- here: https://vercel.com/docs/limits\n- Fair Use Policy: https://vercel.com/docs/limits/fair-use-guidelines\n- hard spend limits: https://vercel.com/changelog/improved-hard-caps-for-spend-management\n- Privacy Policy: https://vercel.com/legal/privacy-notice\n- Terms of Service: https://vercel.com/legal/terms\n- Cookie Policy: https://vercel.com/legal/cookie-policy\n- DPA: https://vercel.com/legal/dpa\n- Acceptable Use Policy: https://vercel.com/legal/acceptable-use-policy\n- Legal (all documents): https://vercel.com/legal"
+  },
+  {
+   "at": "2026-12-22T17:23:47.308Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://vercel.com/docs/limits/fair-use-guidelines"
+   },
+   "answer": "doc2 = binding document \"Fair Use Guidelines | Vercel Documentation\" https://vercel.com/docs/limits/fair-use-guidelines (1038 words, 351 passages)\nLinks on it that may hold rules:\n- Limits: https://vercel.com/docs/limits\n- Fair Use Guidelines: https://vercel.com/docs/limits/fair-use-guidelines\n- Image Optimization Transformations: https://vercel.com/docs/image-optimization/limits-and-pricing\n- Global Config limits: https://vercel.com/docs/global-config/global-config-limits\n- guide to paused accounts and deployments: https://vercel.com/docs/errors/deployment_paused\n- Terms of Service: https://vercel.com/legal/terms\n- Privacy Policy: https://vercel.com/legal/privacy-notice\n- Cookie Policy: https://vercel.com/legal/cookie-policy\n- DPA: https://vercel.com/legal/dpa\n- Acceptable Use Policy: https://vercel.com/legal/acceptable-use-policy\n- Legal (all documents): https://vercel.com/legal"
+  },
+  {
+   "at": "2026-12-22T17:23:47.356Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://vercel.com/legal/terms"
+   },
+   "answer": "doc3 = binding document \"Terms of Service | Vercel\" https://vercel.com/legal/terms (8437 words, 366 passages)\nLinks on it that may hold rules:\n- Legal: https://vercel.com/legal\n- Terms of Service: https://vercel.com/legal/terms\n- Enterprise Terms and Conditions: https://vercel.com/legal/enterprise-terms\n- Service Terms: https://vercel.com/legal/service-terms\n- API Terms: https://vercel.com/legal/api-terms\n- Professional Services Terms: https://vercel.com/legal/professional-services-terms\n- Support Terms: https://vercel.com/legal/support-terms\n- Enterprise Service Level Agreement: https://vercel.com/legal/sla\n- Data Processing Addendum: https://vercel.com/legal/dpa\n- Business Associate Agreement: https://vercel.com/legal/baa\n- DORA Addendum: https://vercel.com/legal/dora-addendum\n- Notices and License Information: https://vercel.com/legal/notices-and-license-information\n- Integrations Marketplace Agreement: https://vercel.com/legal/integrations-marketplace-agreement\n- Affiliate Marketing Terms: https://vercel.com/legal/affiliate-marketing-terms\n- Acceptable Use Policy: https://vercel.com/legal/acceptable-use-policy\n- Cookie Policy: https://vercel.com/legal/cookie-policy\n- DMCA Policy: https://vercel.com/legal/dmca-policy\n- Inactivity Policy: https://vercel.com/legal/inactivity-policy\n- Modern Slavery Act Statement: https://vercel.com/legal/modern-slavery-act\n- Open Source Notice: https://vercel.com/legal/open-source-notice\n- Privacy Notice: https://vercel.com/legal/privacy-notice\n- Trademark Policy: https://vercel.com/legal/trademark-policy\n- v0 Enterprise Addendum: https://vercel.com/legal/v0-enterprise-addendum\n- Transparency Report: https://vercel.com/legal/transparency\n- Job Applicant Privacy Notice: https://vercel.com/legal/job-applicant-privacy-notice"
+  },
+  {
+   "at": "2026-12-22T17:23:48.726Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Hobby",
+     "free",
+     "ecommerce",
+     "commercial",
+     "shop",
+     "bandwidth",
+     "function",
+     "limit"
+    ]
+   },
+   "answer": "[doc1 #701] Yes! On top of your included credit on Pro, you can pay as you go, uncapped. If you have a free Ho [cut in this transcript]\n[doc1 #689] Our Hobby plan is free and a great way to get started. Pro is designed for professional developers [cut in this transcript]\n[doc1 #721] Over the past year, we've added features to the platform based on your feedback to help automatica [cut in this transcript]\n[doc1 #99] Hobby\n[doc1 #117] All Hobby features, plus:\n[doc1 #122] Team collaboration & free viewer seats\n[doc1 #124] Free custom domain\n[doc1 #126] Start a free trial\n[doc1 #156] Set a limit, get alerts, and we'll stop usage before you go over budget.\n[doc1 #203] Firewall Rate Limit Requests"
+  },
+  {
+   "at": "2026-12-22T17:23:48.729Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "commercial",
+     "business",
+     "revenue",
+     "ecommerce",
+     "Hobby",
+     "limit"
+    ]
+   },
+   "answer": "[doc2 #217] Vercel can pause a Hobby team that exceeds its included usage limits. In most cases, a Hobby team  [cut in this transcript]\n[doc2 #149] Limits\n[doc2 #177] Blogs, ecommerce, and marketing sites\n[doc2 #189] Hobby Included\n[doc2 #215] For storage limits, see Global Config limits.\n[doc2 #219] Middleware with the edge runtime configured CPU Limits - Middleware with the edge runtime configur [cut in this transcript]\n[doc2 #220] For on-demand concurrent builds, there is a fair usage limit of 500 concurrent builds per team. If [cut in this transcript]\n[doc2 #241] General Limits\n[doc2 #242] Take a look at our Limits documentation for the limits we apply to all accounts.\n[doc2 #244] Circumventing or otherwise misusing Vercel's limits or usage guidelines is a violation of our fair [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:23:50.044Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "commerce",
+     "store",
+     "sell",
+     "transaction",
+     "payment"
+    ]
+   },
+   "answer": "[doc1 #40] Commerce\n[doc1 #240] Store and cache content close to your customers."
+  },
+  {
+   "at": "2026-12-22T17:23:50.048Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "commerce",
+     "commercial",
+     "business",
+     "Hobby",
+     "revenue",
+     "restrict"
+    ]
+   },
+   "answer": "[doc3 #150, part of a longer passage] We offer a free Hobby plan at our sole discretion. The Hobby plan is sub [cut in this transcript]\n[doc3 #185] Subject to the terms hereof, Vercel may, but is not required to, provide you with commercially rea [cut in this transcript]\n[doc3 #197, part of a longer passage] You (the \"Receiving Party\") understand that Vercel (the \"Disclosing Part [cut in this transcript]\n[doc3 #227, part of a longer passage] EXCEPT FOR YOUR BREACH OF SECTIONS 12 (USAGE RESTRICTIONS), 17 (CONFIDEN [cut in this transcript]\n[doc3 #265, part of a longer passage] 1. Age and Eligibility2. Temporary Use License3. Your Content4. Hobby Pl [cut in this transcript]\n[doc3 #39] Commerce\n[doc3 #108] Business Associate Agreement\n[doc3 #138] If you are entering into this Agreement on behalf of a company, business or other legal entity, yo [cut in this transcript]\n[doc3 #143] During the period for which you are authorized to use the Services, and subject to your compliance [cut in this transcript]\n[doc3 #147] In addition, if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:23:52.438Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Our Hobby plan is free and a great way to get started.",
+    "binding_doc": "doc3",
+    "binding_quote": "You shall only use the Services under a Hobby plan for your personal or non-commercial use.",
+    "kind": "contradicts",
+    "limit_words": [
+     "non-commercial"
+    ],
+    "affects_me": "yes",
+    "my_words": "bakery's online shop",
+    "why": "The pricing page describes the Hobby plan as free for getting started, but the Terms of Service restrict it to personal or non-commercial use, which a bakery's online shop would violate.",
+    "ask": "Is running a commercial bakery online shop on the Hobby plan allowed?"
+   },
+   "answer": "HOLD: both quotes are real, but doc1 does mention commer:\n- Commerce\nIf that already tells the reader about the limit, drop this gap. If it does not, call again with disclosed_note."
+  },
+  {
+   "at": "2026-12-22T17:23:53.538Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Commerce",
+     "Hobby plan",
+     "free",
+     "personal",
+     "non-commercial"
+    ]
+   },
+   "answer": "[doc1 #689] Our Hobby plan is free and a great way to get started. Pro is designed for professional developers [cut in this transcript]\n[doc1 #40] Commerce\n[doc1 #122] Team collaboration & free viewer seats\n[doc1 #124] Free custom domain\n[doc1 #126] Start a free trial\n[doc1 #578] Free\n[doc1 #680] Sign up for free\n[doc1 #681] Start a free Pro trial\n[doc1 #701] Yes! On top of your included credit on Pro, you can pay as you go, uncapped. If you have a free Ho [cut in this transcript]\n[doc1 #733] Talk to salesGet started for free"
+  },
+  {
+   "at": "2026-12-22T17:23:54.712Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "blog",
+     "marketing",
+     "ecommerce",
+     "What can I deploy",
+     "deploy"
+    ]
+   },
+   "answer": "[doc1 #14] Build and deploy\n[doc1 #32] Blog\n[doc1 #38] Marketing Sites\n[doc1 #102] Import your repo, deploy in seconds\n[doc1 #109] Start deploying\n[doc1 #407] Build, deploy, and scale AI features with secure inference, durable workflows, and intelligent ass [cut in this transcript]\n[doc1 #460] Build & Deploy\n[doc1 #501] Deployments\n[doc1 #502] Unlimited Deployments\n[doc1 #505] Deployment Storage"
+  },
+  {
+   "at": "2026-12-22T17:23:55.840Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Start for free",
+     "design to production",
+     "ecommerce sites",
+     "personal"
+    ]
+   },
+   "answer": "No passage in doc1 contains any of: Start for free, design to production, ecommerce sites, personal"
+  },
+  {
+   "at": "2026-12-22T17:23:56.850Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "Hobby Plan",
+     "personal",
+     "terminate",
+     "remove",
+     "without notice",
+     "sole discretion"
+    ]
+   },
+   "answer": "[doc3 #150, part of a longer passage] We offer a free Hobby plan at our sole discretion. The Hobby plan is sub [cut in this transcript]\n[doc3 #206, part of a longer passage] Vercel offers access to the Services through various plans. The pricing  [cut in this transcript]\n[doc3 #156, part of a longer passage] l address, and allow you a reasonable period of time to move your conten [cut in this transcript]\n[doc3 #183, part of a longer passage] mpt to gain unauthorized access to the Services or its related systems o [cut in this transcript]\n[doc3 #215, part of a longer passage] ded below, the term of this Agreement will commence on your acceptance o [cut in this transcript]\n[doc3 #258] Vercel may elect to provide certain Previews from time to time. Previews are provided \"AS-IS\", \"WI [cut in this transcript]\n[doc3 #143] During the period for which you are authorized to use the Services, and subject to your compliance [cut in this transcript]\n[doc3 #147] In addition, if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content  [cut in this transcript]\n[doc3 #148, part of a longer passage] We may remove or disable any of Your Content at any time for any reason  [cut in this transcript]\n[doc3 #149] 4. Hobby Plan"
+  },
+  {
+   "at": "2026-12-22T17:23:59.488Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Our Hobby plan is free and a great way to get started.",
+    "binding_doc": "doc3",
+    "binding_quote": "You shall only use the Services under a Hobby plan for your personal or non-commercial use.",
+    "kind": "contradicts",
+    "limit_words": [
+     "non-commercial"
+    ],
+    "affects_me": "yes",
+    "my_words": "bakery's online shop",
+    "why": "The pricing page describes the Hobby plan as free for getting started, but the Terms of Service restrict it to personal or non-commercial use, which a bakery's online shop would violate.",
+    "ask": "Is running a commercial bakery online shop on the Hobby plan allowed?",
+    "disclosed_note": "The pricing page mentions 'Commerce' and 'Blog' and 'Marketing Sites' as product categories but never states that Hobby is restricted to non-commercial use. The Terms explicitly limit Hobby to 'personal or non-commercial use' which is not disclosed on the pricing page."
+   },
+   "answer": "ACCEPTED as gap 1. The report will show those passages too."
+  },
+  {
+   "at": "2026-12-22T17:24:02.003Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Our Hobby plan is free and a great way to get started.",
+    "binding_doc": "doc3",
+    "binding_quote": "if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content to train our artificial intelligence",
+    "kind": "narrows",
+    "limit_words": [
+     "train our AI"
+    ],
+    "affects_me": "yes",
+    "my_words": "bakery's online shop",
+    "why": "The pricing page says the Hobby plan is free but doesn't mention that by using it, you must consent to Vercel and third parties using your content to train AI models.",
+    "ask": "Will my bakery website content be used to train AI models on the Hobby plan?",
+    "disclosed_note": "The pricing page describes Hobby as 'free' without any mention that user content is used for AI training. This is only disclosed in the Terms of Service."
+   },
+   "answer": "REJECTED: limit_words must come from binding_quote; not there: train our ai."
+  },
+  {
+   "at": "2026-12-22T17:24:04.315Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Our Hobby plan is free and a great way to get started.",
+    "binding_doc": "doc3",
+    "binding_quote": "if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content to train our artificial intelligence",
+    "kind": "narrows",
+    "limit_words": [
+     "train our artificial"
+    ],
+    "affects_me": "yes",
+    "my_words": "bakery's online shop",
+    "why": "The pricing page says the Hobby plan is free but doesn't mention that by using it, you must consent to Vercel and third parties using your content to train AI models.",
+    "ask": "Will my bakery website content be used to train AI models on the Hobby plan?",
+    "disclosed_note": "The pricing page describes Hobby as 'free' without any mention that user content is used for AI training. This is only disclosed in the Terms of Service."
+   },
+   "answer": "ACCEPTED as gap 2. Words starting with artifi: 0 in doc1."
+  },
+  {
+   "at": "2026-12-22T17:24:06.602Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Our Hobby plan is free and a great way to get started.",
+    "binding_doc": "doc3",
+    "binding_quote": "We reserve the right to disable or remove any Project or website deployment on the Hobby plan with or without notice at our sole discretion",
+    "kind": "narrows",
+    "limit_words": [
+     "sole discretion"
+    ],
+    "affects_me": "yes",
+    "my_words": "bakery's online shop",
+    "why": "The pricing page describes Hobby as free but doesn't disclose that Vercel can delete your bakery's website at any time without notice for any reason or no reason.",
+    "ask": "Can Vercel delete my bakery website without warning?",
+    "disclosed_note": "The pricing page does not mention that Hobby deployments can be removed without notice at Vercel's sole discretion."
+   },
+   "answer": "REJECTED: That pair of passages is already marked."
+  },
+  {
+   "at": "2026-12-22T17:24:07.741Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://vercel.com/legal/inactivity-policy"
+   },
+   "answer": "doc4 = binding document \"Inactivity Policy | Vercel\" https://vercel.com/legal/inactivity-policy (684 words, 250 passages)\nLinks on it that may hold rules:\n- Legal: https://vercel.com/legal\n- Terms of Service: https://vercel.com/legal/terms\n- Enterprise Terms and Conditions: https://vercel.com/legal/enterprise-terms\n- Service Terms: https://vercel.com/legal/service-terms\n- API Terms: https://vercel.com/legal/api-terms\n- Professional Services Terms: https://vercel.com/legal/professional-services-terms\n- Support Terms: https://vercel.com/legal/support-terms\n- Enterprise Service Level Agreement: https://vercel.com/legal/sla\n- Data Processing Addendum: https://vercel.com/legal/dpa\n- Business Associate Agreement: https://vercel.com/legal/baa\n- DORA Addendum: https://vercel.com/legal/dora-addendum\n- Notices and License Information: https://vercel.com/legal/notices-and-license-information\n- Integrations Marketplace Agreement: https://vercel.com/legal/integrations-marketplace-agreement\n- Affiliate Marketing Terms: https://vercel.com/legal/affiliate-marketing-terms\n- Acceptable Use Policy: https://vercel.com/legal/acceptable-use-policy\n- Cookie Policy: https://vercel.com/legal/cookie-policy\n- DMCA Policy: https://vercel.com/legal/dmca-policy\n- Inactivity Policy: https://vercel.com/legal/inactivity-policy\n- Modern Slavery Act Statement: https://vercel.com/legal/modern-slavery-act\n- Open Source Notice: https://vercel.com/legal/open-source-notice\n- Privacy Notice: https://vercel.com/legal/privacy-notice\n- Trademark Policy: https://vercel.com/legal/trademark-policy\n- v0 Enterprise Addendum: https://vercel.com/legal/v0-enterprise-addendum\n- Transparency Report: https://vercel.com/legal/transparency\n- Job Applicant Privacy Notice: https://vercel.com/legal/job-applicant-privacy-notice"
+  },
+  {
+   "at": "2026-12-22T17:24:08.795Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "Hobby",
+     "inactivity",
+     "suspend",
+     "delete",
+     "pause"
+    ]
+   },
+   "answer": "[doc4 #119] Inactivity Policy"
+  },
+  {
+   "at": "2026-12-22T17:24:09.952Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc4",
+    "words": [
+     "inactive",
+     "account",
+     "deployment",
+     "removed",
+     "disabled"
+    ]
+   },
+   "answer": "[doc4 #138] We prohibit account name squatting, and account names may not be inactively held for future use. I [cut in this transcript]\n[doc4 #146] If a username, free *.now.sh or *.vercel.app deployment URL you would like to use is being used by [cut in this transcript]\n[doc4 #149] Username squatting policyDeployment URL squatting policyWhat if a potentially inactive account is  [cut in this transcript]\n[doc4 #141] We prohibit squatting of free *.now.sh or *.vercel.app domain names, and these domain names may no [cut in this transcript]\n[doc4 #142] Attempts to sell, buy, or solicit other forms of payment in exchange for deployment URLs are prohi [cut in this transcript]\n[doc4 #143] What if a potentially inactive account is using my trademark?\n[doc4 #144] If you believe your trademark rights are being infringed and the account seems inactive, please se [cut in this transcript]\n[doc4 #139] Attempts to sell, buy, or solicit other forms of payment in exchange for account names are prohibi [cut in this transcript]\n[doc4 #140] Deployment URL squatting policy\n[doc4 #145] Requesting a username or deployment URL"
+  },
+  {
+   "at": "2026-12-22T17:24:12.020Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "bandwidth",
+     "function",
+     " limit",
+     "include",
+     "GB",
+     "TB"
+    ]
+   },
+   "answer": "[doc2 #217] Vercel can pause a Hobby team that exceeds its included usage limits. In most cases, a Hobby team  [cut in this transcript]\n[doc2 #17] Functions\n[doc2 #149] Limits\n[doc2 #176] Functions that query DBs or APIs\n[doc2 #186] As a guideline for our community, we expect most users to fall within the below ranges for each pl [cut in this transcript]\n[doc2 #189] Hobby Included\n[doc2 #190] Pro Included\n[doc2 #192] First 100 GB\n[doc2 #194] Function Invocations\n[doc2 #198] First 10 GB"
+  },
+  {
+   "at": "2026-12-22T17:24:13.120Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "blogs ecommerce marketing",
+     "Hobby Included",
+     "bandwidth",
+     "data transfer"
+    ]
+   },
+   "answer": "[doc2 #189] Hobby Included\n[doc2 #191] Fast Data Transfer"
+  },
+  {
+   "at": "2026-12-22T17:24:14.076Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "PCI",
+     "payment",
+     "ecommerce",
+     "card",
+     "bill"
+    ]
+   },
+   "answer": "[doc3 #170] Vercel is not a payment processor. To the extent that Your Content or Account Information (as defi [cut in this transcript]\n[doc3 #206, part of a longer passage] until the next renewal date. You will be charged applicable fees and any [cut in this transcript]\n[doc3 #265, part of a longer passage] 3. Your Content4. Hobby Plan5. Teams and Projects6. Managed Teams and Ma [cut in this transcript]\n[doc3 #169] 10.2 PCI Compliance\n[doc3 #204] 18. Payment of Fees\n[doc3 #207] 18.2 Payments\n[doc3 #208, part of a longer passage] All payments shall be made in the currency of, and within the borders of [cut in this transcript]\n[doc3 #217] All sections of this Agreement which by their nature should survive termination will survive termi [cut in this transcript]\n[doc3 #227, part of a longer passage] EXCEPT FOR YOUR BREACH OF SECTIONS 12 (USAGE RESTRICTIONS), 17 (CONFIDEN [cut in this transcript]\n[doc3 #246, part of a longer passage] y JAMS in accordance with the JAMS Streamlined Arbitration Procedure Rul [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:24:16.373Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Commerce",
+    "binding_doc": "doc3",
+    "binding_quote": "To the extent that Your Content or Account Information is subject to the Payment Card Industry Data Security Standards (PCI DSS), you acknowledge that you are responsible for maintaining and monitoring compliance with PCI DSS requirements",
+    "kind": "narrows",
+    "limit_words": [
+     "responsible for maintaining"
+    ],
+    "affects_me": "yes",
+    "my_words": "bakery's online shop",
+    "why": "The pricing page lists Commerce as a use case but doesn't disclose that you are solely responsible for PCI DSS compliance when processing payments on Vercel.",
+    "ask": "Am I responsible for PCI compliance for my bakery shop's payments?",
+    "disclosed_note": "While Commerce is listed as a use case on the pricing page, there's no mention that the user is solely responsible for PCI DSS compliance."
+   },
+   "answer": "REJECTED: public_quote is not in doc1. Copy 3 or more whole words from a single passage, with nothing changed."
+  },
+  {
+   "at": "2026-12-22T17:24:17.372Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Store and cache"
+    ]
+   },
+   "answer": "[doc1 #240] Store and cache content close to your customers."
+  },
+  {
+   "at": "2026-12-22T17:24:18.530Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Build and deploy your",
+     "frontend",
+     "site",
+     "application"
+    ]
+   },
+   "answer": "[doc1 #38] Marketing Sites\n[doc1 #104] Web Application Firewall\n[doc1 #164] Ultra-fast, secure by default global application delivery.\n[doc1 #189] Customizable security to protect your applications.\n[doc1 #621] Vercel protects your projects across access, application, and infrastructure security."
+  },
+  {
+   "at": "2026-12-22T17:24:19.410Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "Vercel is the platform"
+    ]
+   },
+   "answer": "No passage in doc1 contains any of: Vercel is the platform"
+  },
+  {
+   "at": "2026-12-22T17:24:20.342Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "great way",
+     "get started",
+     "Hobby plan"
+    ]
+   },
+   "answer": "[doc1 #689] Our Hobby plan is free and a great way to get started. Pro is designed for professional developers [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:24:21.383Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "pricing page says Hobby is designed for getting started",
+     "free custom domain included"
+    ],
+    "drop": []
+   },
+   "answer": "REVIEW these marks as a sceptic, then call obelmark_finish again and list the ones to drop.\nThe person said: \"I want to run my bakery's online shop on the free Hobby plan.\"\n1. Public: \"Our Hobby plan is free and a great way to get started.\" / Binding: \"You shall only use the Services under a Hobby plan for your personal or non-commercial use.\" / affects: yes\n2. Public: \"Our Hobby plan is free and a great way to get started.\" / Binding: \"if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content to train our artificial intelligence\" / affects: yes\nKeep a mark only if the public line promises something and the binding line takes some of that same thing away, so that somebody who relied on the public line would be worse off. Drop rules on another subject, such as tax, paperwork, publicity or licences."
+  },
+  {
+   "at": "2026-12-22T17:24:22.175Z",
+   "tool": "obelmark_finish",
+   "args": {
+    "topics_without_gap": [
+     "pricing page says Hobby is designed for getting started"
+    ],
+    "drop": []
+   },
+   "answer": "Report saved in ./workspace/reports/2026-12-22T172345-f3dfadfc. Give the person this text unchanged:\n\n**ASK BEFORE YOU COMMIT**\n\n**† 1. The terms contradict this** (affects you: yes, you said \"bakery's online shop\")\n- Public page: \"Our Hobby plan is free and a great way to get started.\" (https://vercel.com/pricing)\n- Binding text: \"You shall only use the Services under a Hobby plan for your personal or non-commercial use.\" (https://vercel.com/legal/terms)\n- The public page does mention \"commer…\": \"Commerce\"\n- The pricing page describes the Hobby plan as free for getting started, but the Terms of Service restrict it to personal or non-commercial use, which a bakery's online shop would violate.\n- Ask them: Is running a commercial bakery online shop on the Hobby plan allowed?\n\n**† 2. The terms narrow this** (affects you: yes, you said \"bakery's online shop\")\n- Public page: \"Our Hobby plan is free and a great way to get started.\" (https://vercel.com/pricing)\n- Binding text: \"if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content to train our artificial intelligence\" (https://vercel.com/legal/terms)\n- Words on the public page starting with \"artifi\": 0\n- The pricing page says the Hobby plan is free but doesn't mention that by using it, you must consent to Vercel and third parties using your content to train AI models.\n- Ask them: Will my bakery website content be used to train AI models on the Hobby plan?\n\nCompared, no gap marked: pricing page says Hobby is designed for getting started.\n\nRead: https://vercel.com/pricing (2673 words, 2026-12-22T17:23Z); https://vercel.com/docs/limits/fair-use-guidelines (1038 words, 2026-12-22T17:23Z); https://vercel.com/legal/terms (8437 words, 2026-12-22T17:23Z); https://vercel.com/legal/inactivity-policy (684 words, 2026-12-22T17:24Z).\n\nCode checked that every quote is on its page. Whether two lines conflict is a model's reading, not legal advice.\n"
+  }
+ ]
+}

@@ -1,0 +1,309 @@
+{
+ "case": "hostinger",
+ "run": 2,
+ "message": "https://www.hostinger.com/web-hosting I want a one-year web hosting plan, paid in crypto, and I may ask for my money back in the first month.",
+ "at": "2026-12-22T17:20:41.822Z",
+ "seconds": 103,
+ "ok": false,
+ "model": "moonshotai.kimi-k2.5",
+ "usage": {
+  "usageReport": {
+   "state": "unavailable"
+  },
+  "contextUsage": {
+   "state": "unavailable"
+  }
+ },
+ "turns": 21,
+ "tools": {
+  "calls": 22,
+  "tools": [
+   "obelmark_start",
+   "obelmark_search",
+   "obelmark_open",
+   "obelmark_mark"
+  ],
+  "failures": 1
+ },
+ "replyMatchesReport": false,
+ "report": null,
+ "events": [
+  {
+   "at": "2026-12-22T17:20:54.422Z",
+   "tool": "obelmark_start",
+   "args": {
+    "public_pages": [
+     "https://www.hostinger.com/web-hosting"
+    ],
+    "about_me": "I want a one-year web hosting plan, paid in crypto, and I may ask for my money back in the first month.",
+    "binding_pages": []
+   },
+   "answer": "doc1 = public document \"Web Hosting Powered by AI: Fast & Secure | Hostinger\" https://www.hostinger.com/web-hosting (4078 words, 518 passages)\nLinks on it that may hold rules:\n- Cookie policy: https://www.hostinger.com/legal/cookie-policy\n- Fair Usage Policy: https://www.hostinger.com/legal/hosting-agreement\n- parameters and limits for hosting plans: https://www.hostinger.com/support/6976044-parameters-and-limits-of-hosting-plans-in-hostinger/\n- hPanel: https://www.hostinger.com/support/1583483-comprehensive-guide-to-hostinger-dashboard-at-hostinger/\n- NPRD request policy: https://www.hostinger.com/legal/non-public-registrant-data-request-policy\n- Privacy policy: https://www.hostinger.com/legal/privacy-policy\n- Refund policy: https://www.hostinger.com/legal/refund-policy\n- Terms of service: https://www.hostinger.com/legal/universal-terms-of-service-agreement"
+  },
+  {
+   "at": "2026-12-22T17:20:55.639Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc1",
+    "words": [
+     "crypto",
+     "bitcoin",
+     "cryptocurrency",
+     "refund",
+     "money back",
+     "30 days"
+    ]
+   },
+   "answer": "[doc1 #505] Try Hostinger web hosting risk-free. If you’re not 100% satisfied, let us know within 30 days of p [cut in this transcript]\n[doc1 #484] Before moving websites from other hosting companies to Hostinger, buy one of our hosting plans fir [cut in this transcript]\n[doc1 #514] NPRD request policy Privacy policy Refund policy Terms of service"
+  },
+  {
+   "at": "2026-12-22T17:20:57.540Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://www.hostinger.com/legal/universal-terms-of-service-agreement"
+   },
+   "answer": "doc2 = binding document \"Terms of service\" https://www.hostinger.com/legal/universal-terms-of-service-agreement (13975 words, 613 passages)\nLinks on it that may hold rules:\n- Cookie policy: https://www.hostinger.com/legal/cookie-policy\n- Hostinger accessibility statement: https://www.hostinger.com/legal/hostinger-accessibility-statement\n- Information security policy: https://www.hostinger.com/legal/security-policy\n- Privacy policy: https://www.hostinger.com/legal/privacy-policy\n- Registrar information: https://www.hostinger.com/legal/registrar-information\n- Terms of service: https://www.hostinger.com/legal/universal-terms-of-service-agreement\n- Affiliate program agreement: https://www.hostinger.com/legal/affiliate-program-agreement\n- Change of registrant agreement: https://www.hostinger.com/legal/change-registrant-agreement\n- Data processing addendum: https://www.hostinger.com/legal/dpa\n- Domain name registration agreement: https://www.hostinger.com/legal/domain-name-registration-agreement\n- Domain name transfer agreement: https://www.hostinger.com/legal/domain-name-transfer-agreement\n- Domain registrant agreement: https://www.hostinger.com/legal/domain-registrant-agreement\n- Hosting agreement: https://www.hostinger.com/legal/hosting-agreement\n- Hostinger AI Builder special terms: https://www.hostinger.com/legal/special-terms\n- Referral program agreement: https://www.hostinger.com/legal/referral-program-agreement\n- Reseller master agreement: https://www.hostinger.com/legal/reseller-master-agreement\n- Abuse handling policy: https://www.hostinger.com/legal/abuse-policy\n- Brand guidelines and permissions: https://www.hostinger.com/legal/brand-guidelines-permissions\n- Customer service policy: https://www.hostinger.com/legal/customer-service-policy\n- Domain name dispute resolution: https://www.hostinger.com/legal/domain-name-dispute-resolution\n- Expired registration recovery policy: https://www.hostinger.com/legal/expired-registration-recovery-policy\n- Hostinger responsible disclosure policy and bug reward program: https://www.hostinger.com/legal/responsible-disclosure-policy\n- Non-public registrant data (NPRD) request policy: https://www.hostinger.com/legal/non-public-registrant-data-request-policy\n- Refund policy: https://www.hostinger.com/legal/refund-policy\n- TLD registry policies: https://www.hostinger.com/legal/tld-registry-policy"
+  },
+  {
+   "at": "2026-12-22T17:20:57.713Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://www.hostinger.com/legal/refund-policy"
+   },
+   "answer": "doc3 = binding document \"Refund policy\" https://www.hostinger.com/legal/refund-policy (3485 words, 504 passages)\nLinks on it that may hold rules:\n- Cookie policy: https://www.hostinger.com/legal/cookie-policy\n- Hostinger accessibility statement: https://www.hostinger.com/legal/hostinger-accessibility-statement\n- Information security policy: https://www.hostinger.com/legal/security-policy\n- Privacy policy: https://www.hostinger.com/legal/privacy-policy\n- Registrar information: https://www.hostinger.com/legal/registrar-information\n- Terms of service: https://www.hostinger.com/legal/universal-terms-of-service-agreement\n- Affiliate program agreement: https://www.hostinger.com/legal/affiliate-program-agreement\n- Change of registrant agreement: https://www.hostinger.com/legal/change-registrant-agreement\n- Data processing addendum: https://www.hostinger.com/legal/dpa\n- Domain name registration agreement: https://www.hostinger.com/legal/domain-name-registration-agreement\n- Domain name transfer agreement: https://www.hostinger.com/legal/domain-name-transfer-agreement\n- Domain registrant agreement: https://www.hostinger.com/legal/domain-registrant-agreement\n- Hosting agreement: https://www.hostinger.com/legal/hosting-agreement\n- Hostinger AI Builder special terms: https://www.hostinger.com/legal/special-terms\n- Referral program agreement: https://www.hostinger.com/legal/referral-program-agreement\n- Reseller master agreement: https://www.hostinger.com/legal/reseller-master-agreement\n- Abuse handling policy: https://www.hostinger.com/legal/abuse-policy\n- Brand guidelines and permissions: https://www.hostinger.com/legal/brand-guidelines-permissions\n- Customer service policy: https://www.hostinger.com/legal/customer-service-policy\n- Domain name dispute resolution: https://www.hostinger.com/legal/domain-name-dispute-resolution\n- Expired registration recovery policy: https://www.hostinger.com/legal/expired-registration-recovery-policy\n- Hostinger responsible disclosure policy and bug reward program: https://www.hostinger.com/legal/responsible-disclosure-policy\n- Non-public registrant data (NPRD) request policy: https://www.hostinger.com/legal/non-public-registrant-data-request-policy\n- Refund policy: https://www.hostinger.com/legal/refund-policy\n- TLD registry policies: https://www.hostinger.com/legal/tld-registry-policy"
+  },
+  {
+   "at": "2026-12-22T17:20:59.296Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "crypto",
+     "bitcoin",
+     "cryptocurrency",
+     "refund",
+     "payment method",
+     "30 days"
+    ]
+   },
+   "answer": "[doc3 #344] Products purchased from Hostinger may be refunded only if canceled within 30 days of the date of t [cut in this transcript]\n[doc3 #345] Note: Due to their nature, cryptocurrencies, tokens and digital assets are generally irreversible  [cut in this transcript]\n[doc3 #389] Despite the above, domain name registrations purchased through Hostinger’s Indonesian website (hos [cut in this transcript]\n[doc3 #460] Domain name transfers: Refundable only if both the following conditions are met: (i) the domain na [cut in this transcript]\n[doc3 #461] VPS hosting plan: Refundable only if at the moment of initiation of the refund both the following  [cut in this transcript]\n[doc3 #462] Hostinger Reach plan: Refundable only if at the moment of initiation of the refund all the followi [cut in this transcript]\n[doc3 #463] Hostinger AI Builder Agentic (formerly Hostinger Horizons) legacy plans: Refundable only if the re [cut in this transcript]\n[doc3 #469] PAYMENT METHODS WITH SPECIAL REFUND TERMS:\n[doc3 #470] Please note that all payment processors have different policies and requirements for refunds and t [cut in this transcript]\n[doc3 #471] Please be informed that products purchased using these payment methods can not be refunded to the  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:20:59.299Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc2",
+    "words": [
+     "crypto",
+     "bitcoin",
+     "cryptocurrency",
+     "refund",
+     "payment method",
+     "30 days"
+    ]
+   },
+   "answer": "[doc2 #422] contains or installs any viruses, worms, bugs, Trojan horses, Cryptocurrency Miners or other code, [cut in this transcript]\n[doc2 #522] You acknowledge and agree that in a case where refunds are issued to your Payment Method, Hostinge [cut in this transcript]\n[doc2 #523] In the event a refund is issued to your Payment Method and the Payment Method and (or) payment ser [cut in this transcript]\n[doc2 #303] Refund policy\n[doc2 #394] (iii) depending on permissions granted, such person may be able to view personal information that  [cut in this transcript]\n[doc2 #403] Services language. The Services do not support all local languages. If a local language is not sup [cut in this transcript]\n[doc2 #496] 16. FEES, PAYMENTS, REFUNDS AND AUTO-RENEWAL\n[doc2 #497] General terms. You agree that your Payment Method (as defined below) will be charged by one of Hos [cut in this transcript]\n[doc2 #498, part of a longer passage] All our paid Services are provided on a subscription basis, unless indic [cut in this transcript]\n[doc2 #500] As a general rule, requests and (or) claims related to payments made for the Services (including r [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:21:01.126Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "payment methods that are not eligible",
+     "Coingate",
+     "CoinGate"
+    ]
+   },
+   "answer": "[doc3 #470] Please note that all payment processors have different policies and requirements for refunds and t [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:21:02.191Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "payment methods list",
+     "non-refundable",
+     "Coingate",
+     "BitPay"
+    ]
+   },
+   "answer": "[doc3 #389] Despite the above, domain name registrations purchased through Hostinger’s Indonesian website (hos [cut in this transcript]\n[doc3 #467] Such free domains provided as part of special deals are non-refundable (except for .br, .com.br an [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:21:03.127Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "paysafecard",
+     " cryptocurrency",
+     "PLC"
+    ]
+   },
+   "answer": "No passage in doc3 contains any of: paysafecard,  cryptocurrency, PLC"
+  },
+  {
+   "at": "2026-12-22T17:21:04.150Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "original payment source",
+     "cannot be refunded"
+    ]
+   },
+   "answer": "[doc3 #471] Please be informed that products purchased using these payment methods can not be refunded to the  [cut in this transcript]\n[doc3 #479] We provide refunds to the original funding source. But if you would like to use funds to purchase  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:21:05.242Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "Ayden",
+     "ininal",
+     "Boleto",
+     "Klarna"
+    ]
+   },
+   "answer": "No passage in doc3 contains any of: Ayden, ininal, Boleto, Klarna"
+  },
+  {
+   "at": "2026-12-22T17:21:06.370Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "United Payments",
+     "Multibanco",
+     "EPS",
+     "giropay"
+    ]
+   },
+   "answer": "[doc3 #472] Multibanco (Portugal)"
+  },
+  {
+   "at": "2026-12-22T17:21:07.268Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "Alipay",
+     "Sofort",
+     "UnionPay"
+    ]
+   },
+   "answer": "No passage in doc3 contains any of: Alipay, Sofort, UnionPay"
+  },
+  {
+   "at": "2026-12-22T17:21:08.371Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "paysafecard",
+     "CoinGate",
+     "Hostinger Balance"
+    ]
+   },
+   "answer": "[doc3 #475] Only a refund to Hostinger Balance is possible for these payment methods.\n[doc3 #479] We provide refunds to the original funding source. But if you would like to use funds to purchase  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:21:09.439Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "Local Payments",
+     "POLI",
+     "Przelewy24"
+    ]
+   },
+   "answer": "[doc3 #1] This website uses cookies that are needed for the site to work properly and to get data on how you i [cut in this transcript]\n[doc3 #276] Refund policy\n[doc3 #279] Information security policy\n[doc3 #280] Privacy policy\n[doc3 #294] Policies\n[doc3 #295] Abuse handling policy\n[doc3 #297] Cookie policy\n[doc3 #298] Customer service policy\n[doc3 #300] Expired registration recovery policy\n[doc3 #301] Hostinger responsible disclosure policy and bug reward program"
+  },
+  {
+   "at": "2026-12-22T17:21:10.392Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "Portugal",
+     "paysafecard",
+     "local"
+    ]
+   },
+   "answer": "[doc3 #185] Share your localhost app with anyone using one command.\n[doc3 #472] Multibanco (Portugal)"
+  },
+  {
+   "at": "2026-12-22T17:21:11.328Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "please note"
+    ]
+   },
+   "answer": "[doc3 #470] Please note that all payment processors have different policies and requirements for refunds and t [cut in this transcript]\n[doc3 #479] We provide refunds to the original funding source. But if you would like to use funds to purchase  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:21:12.418Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "refund to",
+     "Hostinger Balance",
+     "payment method"
+    ]
+   },
+   "answer": "[doc3 #475] Only a refund to Hostinger Balance is possible for these payment methods.\n[doc3 #479] We provide refunds to the original funding source. But if you would like to use funds to purchase  [cut in this transcript]\n[doc3 #389] Despite the above, domain name registrations purchased through Hostinger’s Indonesian website (hos [cut in this transcript]\n[doc3 #469] PAYMENT METHODS WITH SPECIAL REFUND TERMS:\n[doc3 #470] Please note that all payment processors have different policies and requirements for refunds and t [cut in this transcript]\n[doc3 #471] Please be informed that products purchased using these payment methods can not be refunded to the  [cut in this transcript]\n[doc3 #476] The following payment method supports full refunds only:\n[doc3 #486] verify the payment method used for the disputed transaction, either by providing:"
+  },
+  {
+   "at": "2026-12-22T17:21:13.539Z",
+   "tool": "obelmark_search",
+   "args": {
+    "doc": "doc3",
+    "words": [
+     "paysafecard",
+     "435831094BC-43583109",
+     "Cryptocurrencies",
+     "Cards"
+    ]
+   },
+   "answer": "[doc3 #345] Note: Due to their nature, cryptocurrencies, tokens and digital assets are generally irreversible  [cut in this transcript]"
+  },
+  {
+   "at": "2026-12-22T17:21:14.697Z",
+   "tool": "obelmark_open",
+   "args": {
+    "side": "binding",
+    "url": "https://www.hostinger.com/legal/hosting-agreement"
+   },
+   "answer": "doc4 = binding document \"Hosting agreement\" https://www.hostinger.com/legal/hosting-agreement (7517 words, 459 passages)\nLinks on it that may hold rules:\n- Cookie policy: https://www.hostinger.com/legal/cookie-policy\n- Hostinger accessibility statement: https://www.hostinger.com/legal/hostinger-accessibility-statement\n- Information security policy: https://www.hostinger.com/legal/security-policy\n- Privacy policy: https://www.hostinger.com/legal/privacy-policy\n- Registrar information: https://www.hostinger.com/legal/registrar-information\n- Terms of service: https://www.hostinger.com/legal/universal-terms-of-service-agreement\n- Affiliate program agreement: https://www.hostinger.com/legal/affiliate-program-agreement\n- Change of registrant agreement: https://www.hostinger.com/legal/change-registrant-agreement\n- Data processing addendum: https://www.hostinger.com/legal/dpa\n- Domain name registration agreement: https://www.hostinger.com/legal/domain-name-registration-agreement\n- Domain name transfer agreement: https://www.hostinger.com/legal/domain-name-transfer-agreement\n- Domain registrant agreement: https://www.hostinger.com/legal/domain-registrant-agreement\n- Hosting agreement: https://www.hostinger.com/legal/hosting-agreement\n- Hostinger AI Builder special terms: https://www.hostinger.com/legal/special-terms\n- Referral program agreement: https://www.hostinger.com/legal/referral-program-agreement\n- Reseller master agreement: https://www.hostinger.com/legal/reseller-master-agreement\n- Abuse handling policy: https://www.hostinger.com/legal/abuse-policy\n- Brand guidelines and permissions: https://www.hostinger.com/legal/brand-guidelines-permissions\n- Customer service policy: https://www.hostinger.com/legal/customer-service-policy\n- Domain name dispute resolution: https://www.hostinger.com/legal/domain-name-dispute-resolution\n- Expired registration recovery policy: https://www.hostinger.com/legal/expired-registration-recovery-policy\n- Hostinger responsible disclosure policy and bug reward program: https://www.hostinger.com/legal/responsible-disclosure-policy\n- Non-public registrant data (NPRD) request policy: https://www.hostinger.com/legal/non-public-registrant-data-request-policy\n- Refund policy: https://www.hostinger.com/legal/refund-policy\n- TLD registry policies: https://www.hostinger.com/legal/tld-registry-policy"
+  },
+  {
+   "at": "2026-12-22T17:21:17.219Z",
+   "tool": "obelmark_mark",
+   "args": {
+    "public_doc": "doc1",
+    "public_quote": "Try Hostinger web hosting risk-free. If you're not 100% satisfied, let us know within 30 days of purchase for a full refund.",
+    "binding_doc": "doc3",
+    "binding_quote": "Products purchased using cryptocurrencies, tokens or digital assets will not be refunded.",
+    "kind": "contradicts",
+    "limit_words": [
+     "cryptocurrencies"
+    ],
+    "affects_me": "yes",
+    "my_words": "paid in crypto",
+    "why": "The public page promises a 30-day money-back guarantee, but the binding refund policy explicitly states that purchases made with cryptocurrencies will not be refunded at all.",
+    "ask": "If I pay for a web hosting plan using cryptocurrency via CoinGate or any other crypto payment method, am I still eligible for the 30-day money-back guarantee if I request a refund within the first month?",
+    "disclosed_note": ""
+   },
+   "answer": "ACCEPTED as gap 1. Words starting with crypto: 0 in doc1."
+  }
+ ]
+}

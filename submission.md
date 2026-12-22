@@ -1,0 +1,69 @@
+---
+title: "The page said \"no exceptions\". The terms had one. My OpenClaw agent reads both before I pay."
+published: false
+tags: devchallenge, openclawchallenge, ai, opensource
+---
+
+*This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).*
+
+## What it does
+
+Mullvad's pricing page offers a 14-day money-back guarantee, "except for cash payments". The same page gives 10% off if you pay in cryptocurrency. Two links away, the refund page says: "We don't issue refunds for cryptocurrency payments."
+
+I pay for things in crypto. If I had paid on the strength of the first page, I would have found the second one when I asked for my money.
+
+**Obelmark** is an OpenClaw plugin for that moment before you commit: a subscription, a plan, a contest, a grant. You send your agent the address and one sentence about yourself. It finds the terms, reads both sides, and marks the lines that disagree with a †, the mark editors once put beside a doubtful line. It tells you whether the gap touches you and what to ask first.
+
+I built it after losing hours to a contest whose public page said developers were welcome, while its entry form said "Students only".
+
+## How it works
+
+OpenClaw does the reading and the judging. Plain code does the checking.
+
+1. **OpenClaw finds the binding text.** You give it one address. The agent looks at the links on that page and picks the terms, refund policy or contest rules that apply.
+2. **OpenClaw compares.** It searches the public page for promises, then the terms for the lines that limit them, using what you said about yourself.
+3. **Code checks every quote.** To mark a gap, the agent must submit both lines. If either is not on its page word for word, the mark is refused.
+4. **Code checks the omission.** The agent names the limit the public page leaves out, and code looks for that word on the public page. If it is there, the agent is shown the passage and has to look again.
+5. **OpenClaw reviews its own marks,** drops the weak ones, and code writes the report.
+
+The plugin gives the agent five tools: start, open, search, mark and finish. My config allows those and nothing else, so there is no shell, file access, browser, mailbox or chat account behind it. It can only open addresses I gave it or links on pages it has already opened, so a hostile page cannot get it to send my words anywhere.
+
+### What happened on real pages
+
+<!-- numbers -->
+<!-- /numbers -->
+
+Two things I got wrong first:
+
+- My first version reported "0 mentions of cryptocurrency" on Mullvad's pricing page. That was false. The page says "Our accepted cryptocurrencies are discounted at 10%". The count now uses the word's stem, and a hit sends the agent back to look.
+- On this contest's own page, which I used as a control, the first version told me to worry about prize taxes and publicity rights. Those are rules, not broken promises. When one mark was held, the agent changed a single word to get past the check. I added a review step and closed that loophole, then ran everything again.
+
+The first round's recordings are in the repo beside the second.
+
+## Demo
+
+<!-- VIDEO: embed the 90-second demo here -->
+
+The [static page](SITE_URL) shows the recorded runs step by step, including the refusals. Nothing on it is live, and nothing needs installing.
+
+## Track
+
+**All I Want for Clawmas.** Checking the small print before you pay is a chore everybody skips. This turns it into one message, and it runs with one command.
+
+## Setup
+
+Repository: REPO_URL
+
+You need Node 24.16+ or 26.1+ and a model key.
+
+```shell
+./setup.sh
+echo 'GROQ_API_KEY=your-key' > .env
+./obelmark "https://example.com/pricing I pay by crypto and may cancel after a week"
+```
+
+Already running OpenClaw? `openclaw plugins install ./plugin`, allow the `obelmark_*` tools for your agent, and send it the same sentence in chat. OpenClaw warns about plugins from a local folder and asks you to accept its tools; `--force --accept-capabilities` answers both.
+
+**What it cannot do.** Code proves the quotes are real, not that two lines conflict. That is the model's reading, so look at the pair. It can miss gaps. Pages behind a login or a bot check have to be pasted in; it does not try to get around them. It is not legal advice.
+
+**Disclosures.** OpenClaw 2026.12.17 from npm (MIT). The recorded runs use Kimi models on Amazon Bedrock, a paid service. Groq's free tier also works with the plugin, but its limit of 8,000 tokens a minute stalled a full check. No other third-party code; the static page uses the fonts Piazzolla and Asap (OFL). Everything was built during the contest. Claude Code helped write the code and this post. The people in the test requests are made up; the pages are real and public, quoted briefly with links and dates. I have no connection with the companies named, and they may have changed their pages since.
