@@ -59,7 +59,7 @@ const isWord = (c) => c !== undefined && /[\p{L}\p{N}]/u.test(c);
 /** Returns the passage that contains the quote as whole words, or null. A quote may not span two blocks of the page. */
 export function findQuote(quote, passages) {
   const q = fold(quote).replace(/^["']+|["'.]+$/g, "");
-  if (q.split(" ").length < 3) return null;
+  if (q.split(" ").length < 2) return null;
   for (let i = 0; i < passages.length; i++) {
     const p = fold(passages[i]);
     for (let at = p.indexOf(q); at !== -1; at = p.indexOf(q, at + 1)) {

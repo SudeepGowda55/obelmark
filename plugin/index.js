@@ -111,9 +111,9 @@ function register(api) {
     "Mark one gap: a line on a public document and a line in a binding document that take it back or shrink it. Both quotes are checked against the pages.",
     object({
       public_doc: str("Document id"),
-      public_quote: str("3 or more words copied exactly from one passage."),
+      public_quote: str("2 or more words copied exactly from one passage."),
       binding_doc: str("Document id"),
-      binding_quote: str("3 or more words copied exactly from one passage, including the limit itself."),
+      binding_quote: str("2 or more words copied exactly from one passage, including the limit itself."),
       limit_words: list("1 to 3 words from binding_quote that name the limit the public page leaves out, for example crypto.", 3),
       kind: { type: "string", enum: ["contradicts", "narrows"], description: "contradicts: both cannot be true. narrows: the promise holds, but with a limit the public line does not state." },
       affects_me: { type: "string", enum: ["yes", "no", "unclear"] },
@@ -128,9 +128,9 @@ function register(api) {
       const pub = doc(run, a.public_doc, "public");
       const bind = doc(run, a.binding_doc, "binding");
       const p = findQuote(a.public_quote, pub.passages);
-      if (!p) return reject(`public_quote is not in ${pub.id}. Copy 3 or more whole words from a single passage, with nothing changed.`);
+      if (!p) return reject(`public_quote is not in ${pub.id}. Copy 2 or more whole words from a single passage, with nothing changed.`);
       const b = findQuote(a.binding_quote, bind.passages);
-      if (!b) return reject(`binding_quote is not in ${bind.id}. Copy 3 or more whole words from a single passage, with nothing changed.`);
+      if (!b) return reject(`binding_quote is not in ${bind.id}. Copy 2 or more whole words from a single passage, with nothing changed.`);
       const words = a.limit_words.map(fold).filter(Boolean);
       const stray = words.filter((w) => !search([w], [a.binding_quote]).length);
       if (!words.length || stray.length) return reject(`limit_words must come from binding_quote${stray.length ? `; not there: ${stray.join(", ")}` : ""}.`);

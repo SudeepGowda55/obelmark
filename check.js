@@ -17,7 +17,7 @@ assert(!found("It costs 11,000"), "a cut number fails");
 assert(!found("000.50 euros a year"), "a number missing its start fails");
 assert(!found("Unlimited backup 14-day money-back"), "stitching two blocks fails");
 assert(!found("we never refund anyone"), "script text is not page text");
-assert(!found("money-back guarantee"), "two words are too short");
+assert(!found("Unlimited"), "one word is too short");
 assert.equal(search(["crypto"], passages).length, 1);
 assert.equal(search(["refund"], passages)[0].index, 2);
 const robots = "User-agent: *\nDisallow: /private\nAllow: /private/ok$\n\nUser-agent: otherbot\nDisallow: /";

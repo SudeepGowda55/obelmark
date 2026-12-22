@@ -1,0 +1,60 @@
+{
+  "verdict": "ASK BEFORE YOU COMMIT",
+  "aboutMe": "I am a working developer, not a student.",
+  "marks": [
+    {
+      "kind": "narrows",
+      "affects": "yes",
+      "myWords": "working developer, not a student",
+      "why": "The public page says all developers are welcome, but the entry form limits eligibility to students only, excluding working professionals.",
+      "ask": "Is there any way for non-students to enter this contest?",
+      "limitWords": [
+        "student"
+      ],
+      "stems": [
+        "studen"
+      ],
+      "publicDoc": "doc1",
+      "publicQuote": "Developers are welcome from everywhere, with any level of experience, and entry is free for all",
+      "publicPassage": "Developers are welcome from everywhere, with any level of experience, and entry is free for all.",
+      "bindingDoc": "doc2",
+      "bindingQuote": "I confirm that I am a student at a university or college. Students only.",
+      "bindingPassage": "I confirm that I am a student at a university or college. Students only.",
+      "publicMentions": [],
+      "disclosedNote": ""
+    }
+  ],
+  "dropped": [],
+  "consistent": [
+    "prize amount (€500)",
+    "winner announcement timing (first week of May by email)",
+    "entry fee (free)"
+  ],
+  "rejectedByCode": 0,
+  "heldByCode": 0,
+  "seconds": 6,
+  "documents": [
+    {
+      "id": "doc1",
+      "side": "public",
+      "title": "contest-page.txt",
+      "url": "file:contest-page.txt",
+      "words": 51,
+      "passages": 5,
+      "searches": 1,
+      "fetchedAt": "2026-12-22T17:57:08.035Z",
+      "sha256": "4ee0b2d68824e252531e3aa5443a9f4381a737cabc0660b71e2bd030a325c60f"
+    },
+    {
+      "id": "doc2",
+      "side": "binding",
+      "title": "contest-form.txt",
+      "url": "file:contest-form.txt",
+      "words": 56,
+      "passages": 4,
+      "searches": 1,
+      "fetchedAt": "2026-12-22T17:57:08.035Z",
+      "sha256": "0b1269e5b54b2d31943cedf988a2fb3a954e301eae74948e4d889186d938aad1"
+    }
+  ]
+}
