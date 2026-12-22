@@ -43,7 +43,8 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin:0 0 1rem;font-weig
 .block{padding-block:clamp(2rem,5vw,4rem)}
 .case{padding:2.4rem 0;border-top:2px solid var(--ink)}
 .case h3{font-size:clamp(1.4rem,2.4vw,1.8rem);margin:0 0 .3rem;line-height:1.2}
-.said{margin:0 0 .8rem;max-width:66ch}
+.said{margin:0 0 .3rem;max-width:66ch}
+.with{margin:0 0 .8rem;font-size:.95rem}
 .verdict{font-weight:700;margin:0 0 1rem;font-size:1.15rem;color:#7a2306}
 .pair{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:1.4rem}
 .pair>div{padding:1.3rem clamp(1.1rem,3vw,2.4rem) 1.2rem;min-width:0}
@@ -106,7 +107,7 @@ footer{padding:2rem 0 3rem;font-size:.95rem}
 </div>
 <div class="wrap block" id="numbers">
  <h2>Every run, good and bad</h2>
- <p>Nine cases, two of them controls where the honest answer is that nothing stops the person. The gap to look for was written down before a case was first run. No recorded run was replaced to get a better result.</p>
+ <p>Nine cases, two of them controls where the honest answer is that nothing stops the person. The gap to look for was written down before a case was first run. Two cases turned out to have a second line that says the same thing, and I accepted either afterwards. Counting only the line first written down, the two K3.1 rounds score 9 of 12 and the K2.5 round 11 of 12 on the first six cases. One run that stopped on a wrong setting before reading anything was run again; no other run was replaced.</p>
  <div class="scroll" tabindex="0" role="region" aria-label="Totals for each round">{{summary}}</div>
  <p>The first version raised false alarms on this contest's own rules, so it got a review step and one loophole closed. “Fair, weak, wrong” is a reading of each pair by the AI assistant that helped build this, not by an independent judge.</p>
  <div class="scroll" tabindex="0" role="region" aria-label="Outcome of every case">{{byCase}}</div>
@@ -115,7 +116,7 @@ footer{padding:2rem 0 3rem;font-size:.95rem}
  <h2>How it works</h2>
  <div class="cols prose">
  <div><p><b>OpenClaw does the reading.</b> The agent picks which linked page holds the real rules, chooses what to search for, pairs a promise with the line that limits it, and decides whether that touches you.</p>
- <p><b>It has five tools and nothing else.</b> Start, open, search, mark and finish. It has no shell, files, browser, mailbox or chat account. It can only open addresses you gave it or links on pages it has already opened, so a hostile page cannot make it send your words anywhere.</p></div>
+ <p><b>It has five tools and nothing else.</b> Start, open, search, mark and finish. That is the full list in the request OpenClaw sends to the model. It has no shell, browser, mailbox or chat account, and the only files it reads are ones you put in its input folder. It can only open addresses you gave it or links on pages it has already opened, so a hostile page cannot make it send your words anywhere.</p></div>
  <div><p><b>Code does the checking.</b> Both quotes must be on their pages as whole words, from one passage each. The missing word is counted on the public page. If the page does mention it, the agent is shown where and must look again.</p>
  <p><b>Code writes the report.</b> What remains the model's opinion is whether two real lines conflict, and the report says so.</p></div>
  </div>
@@ -124,8 +125,8 @@ footer{padding:2rem 0 3rem;font-size:.95rem}
  <h2>Try it</h2>
  <p>You need Node 26 and a model key. Everything stays inside the project folder.</p>
 <pre>./setup.sh
-echo 'GROQ_API_KEY=your-key' > .env
-./obelmark "https://example.com/pricing I pay by crypto and may cancel after a week"</pre>
+echo 'AWS_BEARER_TOKEN_BEDROCK=your-key' > .env
+./obelmark "https://mullvad.net/en/pricing I want to pay with Bitcoin, and I want my money back if it does not suit me."</pre>
  <p>Already running OpenClaw? <code>openclaw plugins install ./plugin</code>, then send your agent the same sentence in chat.</p>
  <h2>What it cannot do</h2>
  <ul>

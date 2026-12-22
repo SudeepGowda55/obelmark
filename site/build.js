@@ -9,6 +9,7 @@ const load = (dir) => readdirSync(dir).filter((f) => f.endsWith(".json")).map((f
 const expectedMark = (r, c) => (r.report?.marks ?? []).filter((m) => c.expected_any.some((w) => m.bindingPassage.toLowerCase().includes(w)));
 function outcome(r, c) {
   if (!r.ok) return "failed";
+  if (r.report.verdict.startsWith("NOT CHECKED")) return "not checked";
   if (!c.expect_affects) return r.report.marks.some((m) => m.affects === "yes") ? "false alarm" : "quiet";
   const hit = expectedMark(r, c);
   return hit.some((m) => m.affects === "yes") ? "found" : hit.length ? "found, effect unclear" : "missed";
@@ -76,7 +77,7 @@ function mark(m, r, note) {
   return `<div class="pair">${side("pub", "The public page", m.publicDoc, m.publicQuote, m.publicPassage)}<span class="dagger" aria-hidden="true">†</span>${side("bind", m.kind === "contradicts" ? "The terms contradict it" : "The terms narrow it", m.bindingDoc, m.bindingQuote, m.bindingPassage)}</div>
 <div class="note"><p>${esc(m.why)}</p><p><b>Touches this person:</b> ${m.affects}${m.myWords ? `, because they said “${esc(m.myWords)}”` : ""}</p>
 <p>${m.publicMentions.length ? `<b>The public page does say:</b> “${esc(m.publicMentions[0].slice(0, 240))}” <b>The agent's reason to keep the mark:</b> ${esc(m.disclosedNote)}` : `<b>Counted by code:</b> no word on that public page starts with “${m.stems.map(esc).join("” or “")}”.`}</p>
-<p><b>Ask before paying:</b> ${esc(m.ask)}</p>${note && note.verdict !== "fair" ? `<p class="flag">${REVIEW[note.verdict]}${esc(note.note)}</p>` : ""}</div>`;
+<p><b>Ask first:</b> ${esc(m.ask)}</p>${note && note.verdict !== "fair" ? `<p class="flag">${REVIEW[note.verdict]}${esc(note.note)}</p>` : ""}</div>`;
 }
 
 const step = (e) => {
@@ -86,20 +87,23 @@ const step = (e) => {
   return `<li${bad ? ' class="bad"' : ""}><p>${esc(what)}</p><pre>${esc(reply.slice(0, 700))}</pre></li>`;
 };
 
+// A case the last round did not reach shows the round before it; every section names its model.
+const shown = (c) => [...ROUNDS].reverse().slice(0, 2).flatMap((r) => r.rows).find((y) => y.c.id === c.id && y.r.run === 1);
+const modelName = (m) => m.replace(/^.*kimi-k/, "Kimi K");
 const section = (c) => {
-  const x = rows.find((y) => y.c.id === c.id && y.r.run === 1);
-  if (!x) return "";
+  const x = shown(c);
   const notes = x.notes;
   const u = x.r.usage ?? {};
   const order = { yes: 0, unclear: 1, no: 2 };
   const marks = x.marks.map((m, i) => ({ m, n: notes[i] })).sort((p, q) => order[p.m.affects] - order[q.m.affects]);
   return `<section class="case" id="${c.id}"><h3>${esc(c.title)}</h3><p class="said">The request: “${esc(c.message.replace(/^\S+ /, ""))}”</p>
+<p class="with">Recorded ${local(x.r.at)} with ${modelName(x.r.model)}</p>
 <p class="verdict">${esc(x.r.report?.verdict ?? "The run failed: " + (x.r.error?.message ?? ""))}</p>
 ${marks.map(({ m, n }) => mark(m, x.r, n)).join("\n") || `<p class="none">No mark. The agent read ${x.r.report?.documents.length ?? 0} documents and found nothing on them that takes back what the public page tells this person.</p>`}
-<details><summary>Every step of this recorded run (${x.r.events.length} tool calls, ${x.r.seconds} seconds)</summary><p>Recorded ${local(x.r.at)}. Model ${esc(x.r.model)}, ${(u.total ?? 0).toLocaleString("en")} tokens, most of them cached. Passages are cut short here.</p><ol>${x.r.events.map(step).join("")}</ol></details></section>`;
+<details><summary>Every step of this recorded run (${x.r.events.length} tool calls, ${x.r.seconds} seconds)</summary><p>Model ${esc(x.r.model)}, ${(u.total ?? 0).toLocaleString("en")} tokens, most of them cached. Passages are cut short here.</p><ol>${x.r.events.map(step).join("")}</ol></details></section>`;
 };
 
-const heroCase = rows.find((x) => x.c.id === "backblaze" && x.right === "found") ?? rows.find((x) => x.right === "found");
+const heroCase = rows.find((x) => x.c.id === "mullvad" && x.right === "found") ?? rows.find((x) => x.right === "found");
 const hero = expectedMark(heroCase.r, heroCase.c).find((m) => m.affects === "yes");
 const heroDoc = (id) => heroCase.r.report.documents.find((d) => d.id === id);
 
