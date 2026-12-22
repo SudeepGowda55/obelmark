@@ -48,7 +48,7 @@ The plugin gives the agent five tools: start, open, search, mark and finish. My 
 Two things I got wrong first:
 
 - My first version reported "0 mentions of cryptocurrency" on Mullvad's pricing page. That was false. The page says "Our accepted cryptocurrencies are discounted at 10%". The count now uses the word's stem, and a hit sends the agent back to look.
-- On this contest's own page, which I used as a control, the first version told me to worry about prize taxes and publicity rights. Those are rules, not broken promises. When one mark was held, the agent changed a single word to get past the check. I added a review step and closed that loophole, then ran everything again. With the same model, both runs of that control now come back quiet. The other control, a grant page, still gave one false alarm on each model: on Kimi K3.1 the agent marked a rule about using AI that the page already states, for a person who never mentioned AI.
+- On this contest's own page, which I used as a control, the first version told me to worry about prize taxes and publicity rights. Those are rules, not broken promises. When one mark was held, the agent changed a single word to get past the check. I added a review step and closed that loophole, then ran everything again. With the same model, both runs of that control now come back quiet. The other control, a grant page, is still a weak spot. On each model one of its two runs ended "not checked", and the other raised a false alarm: on Kimi K3.1 the agent marked a rule about using AI that the page already states, for a person who never mentioned AI.
 
 The first round's recordings are in the repo beside the second.
 

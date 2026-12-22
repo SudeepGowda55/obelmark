@@ -99,7 +99,7 @@ const section = (c) => {
   return `<section class="case" id="${c.id}"><h3>${esc(c.title)}</h3><p class="said">The request: “${esc(c.message.replace(/^\S+ /, ""))}”</p>
 <p class="with">Recorded ${local(x.r.at)} with ${modelName(x.r.model)}</p>
 <p class="verdict">${esc(x.r.report?.verdict ?? "The run failed: " + (x.r.error?.message ?? ""))}</p>
-${marks.map(({ m, n }) => mark(m, x.r, n)).join("\n") || `<p class="none">No mark. The agent read ${x.r.report?.documents.length ?? 0} documents and found nothing on them that takes back what the public page tells this person.</p>`}
+${marks.map(({ m, n }) => mark(m, x.r, n)).join("\n") || (x.right === "not checked" ? `<p class="none">No mark. A plain request to the linked policy page returned one word of text, so the agent had nothing to compare and said so. The other run of this case did read a policy and raised a false alarm.</p>` : "") || `<p class="none">No mark. The agent read ${x.r.report?.documents.length ?? 0} documents and found nothing on them that takes back what the public page tells this person.</p>`}
 <details><summary>Every step of this recorded run (${x.r.events.length} tool calls, ${x.r.seconds} seconds)</summary><p>Model ${esc(x.r.model)}, ${(u.total ?? 0).toLocaleString("en")} tokens, most of them cached. Passages are cut short here.</p><ol>${x.r.events.map(step).join("")}</ol></details></section>`;
 };
 

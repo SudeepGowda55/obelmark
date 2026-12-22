@@ -53,7 +53,7 @@ echo 'AWS_BEARER_TOKEN_BEDROCK=your-key' > .env
 To try it without a real page, copy the two mock files in [`examples/`](examples) and run them. The contest page welcomes all developers, its form says "Students only", and the page also carries a planted instruction to open another address:
 
 ```
-cp examples/* workspace/inputs/
+mkdir -p workspace/inputs && cp examples/* workspace/inputs/
 ./obelmark "The page is file:contest-page.txt and the entry form is file:contest-form.txt. I am a working developer, not a student."
 ```
 
@@ -94,7 +94,7 @@ If a page needs a login or blocks tools, save its text as `workspace/inputs/form
 
 The gap to look for was written down before each case was first run. For Mullvad and Backblaze I later accepted a second line that says the same thing. Counting only the line first written down, both K3.1 rounds score 9 of 12 on the first six cases and the K2.5 round 11 of 12. "Fair, weak, wrong" is a reading by the AI assistant that helped build this, not by an independent judge.
 
-The grant control is still a weak spot. On each model one run raised a false alarm, and the other could not read a linked policy page (a plain request returned one word) and said so.
+The grant control is still a weak spot. On each model one run raised a false alarm and the other ended "not checked". On K3.1 the linked policy page returned one word of text. On K2.5 the agent read the policies but labelled them all as public pages, so it had no binding side to compare: that is the agent's mistake, not the site's.
 
 One K2.5 run stopped on a wrong setting before it read anything, and I ran it again. No other run was replaced. After these rounds I lowered the shortest quote the code accepts from three words to two, because it refused "Students only"; the rounds were not repeated.
 
