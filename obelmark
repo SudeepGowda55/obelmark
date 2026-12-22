@@ -20,7 +20,7 @@ function fail(text) {
 }
 
 // The agent process sees the model keys and nothing else from your shell.
-const { PATH, TMPDIR = "/tmp", GROQ_API_KEY = "", AWS_BEARER_TOKEN_BEDROCK = "", OBELMARK_MODEL = "groq/openai/gpt-oss-120b", OBELMARK_THINKING = "low", OBELMARK_JSON } = process.env;
+const { PATH, TMPDIR = "/tmp", GROQ_API_KEY = "", AWS_BEARER_TOKEN_BEDROCK = "", OBELMARK_MODEL = "bedrock/global.moonshotai.kimi-k3.1", OBELMARK_THINKING = "low", OBELMARK_JSON } = process.env;
 const node = [at(".cache/node/bin"), path.dirname(process.execPath)].filter((d) => existsSync(d)).join(":");
 const config = at("openclaw.config.json5");
 const before = new Set(readdirSync(at("workspace/reports")));
