@@ -6,6 +6,10 @@
 
 An obelus (†) is the mark editors once put beside a doubtful line. This puts one beside a doubtful promise.
 
+https://github.com/user-attachments/assets/5b3438dd-cf5f-4a10-afb9-30efc06fef55
+
+The terminal scenes are real runs with the waits cut. The contest page in the second half is mock data written for the demo.
+
 ![Obelmark: a public promise beside the line in the terms that limits it](site/og.png)
 
 ## Who it is for
